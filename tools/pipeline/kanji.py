@@ -67,10 +67,20 @@ def load_unihan_variants(path: Path) -> dict[str, dict[str, list[str]]]:
     return out
 
 
+# 2010년 이전 4~1급 → 새 N 급수. 새 목록에서 빠진 글자(分 등)를 채우는 데만 쓴다.
+# 옛 2급은 N3·N2로 갈렸으므로 보수적으로 N2로 본다.
+JLPT_OLD_TO_NEW = {4: 5, 3: 4, 2: 2, 1: 1}
+
+
 def load_jlpt(path: Path) -> dict[str, int]:
-    """{'学': 5, ...}  값은 N 급수 숫자(5 = N5)."""
+    """{'学': 5, ...}  값은 N 급수 숫자(5 = N5). jlpt_new가 없으면 jlpt_old로 채운다."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    return {ch: v["jlpt_new"] for ch, v in data.items() if v.get("jlpt_new")}
+    out = {}
+    for ch, v in data.items():
+        level = v.get("jlpt_new") or JLPT_OLD_TO_NEW.get(v.get("jlpt_old"))
+        if level:
+            out[ch] = level
+    return out
 
 
 def parse_hun(meaning: str) -> list[str]:
