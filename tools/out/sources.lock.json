@@ -1,0 +1,90 @@
+{
+  "kanjidic2": {
+    "url": "https://www.edrdg.org/kanjidic/kanjidic2.xml.gz",
+    "file": "kanjidic2.xml.gz",
+    "license": "CC BY-SA 4.0 (EDRDG)",
+    "bytes": 1488577,
+    "sha256": "f6fedeb29c5dee8897ad6ede300dcb3bdc8959ee3893486e9eb1de5c25e525a6",
+    "fetchedAt": "2026-11-30T12:21:36+00:00"
+  },
+  "jmdict": {
+    "url": "http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz",
+    "file": "JMdict_e.gz",
+    "license": "CC BY-SA 4.0 (EDRDG)",
+    "bytes": 10625272,
+    "sha256": "ca40219291c574e1aa90c941717f225dd0e75568a2996ef887973dee163a2bd3",
+    "fetchedAt": "2026-11-30T12:21:38+00:00"
+  },
+  "jmdict_furigana": {
+    "url": "https://github.com/Doublevil/JmdictFurigana/releases/download/2.3.1%2B2026-11-25/JmdictFurigana.json",
+    "file": "JmdictFurigana.json",
+    "license": "CC BY-SA 4.0 (JmdictFurigana)",
+    "bytes": 34812258,
+    "sha256": "5367799e77eb385f037d52d2c1778efc0fc0d350aefa7c7fad4ac01e37a59bd4",
+    "fetchedAt": "2026-11-30T12:21:41+00:00"
+  },
+  "kanjivg": {
+    "url": "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714.xml.gz",
+    "file": "kanjivg.xml.gz",
+    "license": "CC BY-SA 3.0 (KanjiVG)",
+    "bytes": 3608635,
+    "sha256": "d4a8e5e11533fe6a5d81a158b2c153964322641d2982c90a919461f3c06dca6b",
+    "fetchedAt": "2026-11-30T12:21:42+00:00"
+  },
+  "unihan": {
+    "url": "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
+    "file": "Unihan.zip",
+    "license": "Unicode License v3",
+    "bytes": 8340649,
+    "sha256": "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
+    "fetchedAt": "2026-11-30T12:22:20+00:00"
+  },
+  "jlpt_kanji": {
+    "url": "https://raw.githubusercontent.com/davidluzgouveia/kanji-data/00fd7079c3890f430759536f91aa5e854ec0ca4f/kanji.json",
+    "file": "kanji-data.json",
+    "license": "JLPT 급수: CC BY (Jonathan Waller), 저장소: MIT. jlpt_new 필드만 사용",
+    "bytes": 5508152,
+    "sha256": "561b72ea9df703c58fae0c68585812e172aaa7611d2fcee6719d55fd2dfd4fa4",
+    "fetchedAt": "2026-11-30T12:22:21+00:00"
+  },
+  "ko_hanja": {
+    "url": "https://raw.githubusercontent.com/libhangul/libhangul/717409ce61524bb3d8426060a384822f21354c62/data/hanja/hanja.txt",
+    "file": "libhangul-hanja.txt",
+    "license": "BSD-3-Clause (libhangul, Choe Hwanjin)",
+    "bytes": 6452537,
+    "sha256": "b1004034589f1357daaea3534a6136f6b5ef825afa8779886b20f0b7908bbe3b",
+    "fetchedAt": "2026-11-30T12:22:21+00:00"
+  },
+  "tatoeba_jpn": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences.tsv.bz2",
+    "file": "tatoeba-jpn_sentences.tsv.bz2",
+    "license": "CC BY 2.0 FR (Tatoeba)",
+    "bytes": 3419139,
+    "sha256": "ef6fb586c43ff35fdae75cbb43a07ecd49b1795a1ba547d080df50189a8a9cee",
+    "fetchedAt": "2026-11-30T12:22:24+00:00"
+  },
+  "tatoeba_kor": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/kor/kor_sentences.tsv.bz2",
+    "file": "tatoeba-kor_sentences.tsv.bz2",
+    "license": "CC BY 2.0 FR (Tatoeba)",
+    "bytes": 194375,
+    "sha256": "453d31fcd3e0b70b113f18048d143352dc2582a5aeb5981c50eb2f0246ef652c",
+    "fetchedAt": "2026-11-30T12:22:27+00:00"
+  },
+  "tatoeba_jpn_kor_links": {
+    "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-kor_links.tsv.bz2",
+    "file": "tatoeba-jpn-kor_links.tsv.bz2",
+    "license": "CC BY 2.0 FR (Tatoeba)",
+    "bytes": 14061,
+    "sha256": "3eead5683ddee16af7f3e0ed302add9aa50aff5623a542cdd5592d777db36fbc",
+    "fetchedAt": "2026-11-30T12:22:28+00:00"
+  },
+  "tatoeba_jpn_indices": {
+    "url": "https://downloads.tatoeba.org/exports/jpn_indices.tar.bz2",
+    "file": "tatoeba-jpn_indices.tar.bz2",
+    "license": "CC BY 2.0 FR (Tatoeba)",
+    "bytes": 2863615,
+    "sha256": "301f93ad48285ca1fdb566e322b29980ee0c2ccf9a2c2c0e73d0f5aab52d1765",
+    "fetchedAt": "2026-11-30T12:22:32+00:00"
+  }
+}

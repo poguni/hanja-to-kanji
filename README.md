@@ -26,6 +26,14 @@ npm install
 npx playwright install chromium
 ```
 
+## 원본 데이터 내려받기
+
+```bash
+python tools/fetch_sources.py   # tools/raw/에 약 77MB, 이미 받은 파일은 건너뜀 (--force로 다시 받기)
+```
+
+받은 파일의 해시는 `tools/out/sources.lock.json`에 기록됩니다. 출처와 라이선스는 [ATTRIBUTION.md](ATTRIBUTION.md)를 보세요.
+
 ## 실행
 
 ES 모듈을 쓰므로 파일을 직접 열지 말고 로컬 서버로 엽니다.
@@ -48,6 +56,7 @@ npm run serve                   # http://localhost:8000
 |---|---|
 | `design/` | 디자인 가이드와 시안 |
 | `docs/` | 기획서, 구현 계획 |
+| `tools/` | 데이터 빌드 스크립트 (`raw/`는 git 제외, `out/`은 리포트) |
 | `tests/py`, `tests/unit`, `tests/e2e` | 테스트 |
 
-앱 코드(`js/`, `css/`, `themes/`)와 데이터(`data/`, `tools/`)는 구현 계획의 단계마다 추가됩니다.
+앱 코드(`js/`, `css/`, `themes/`)와 데이터(`data/`)는 구현 계획의 단계마다 추가됩니다.
