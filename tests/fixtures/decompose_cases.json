@@ -1,0 +1,33 @@
+{
+  "_comment": "Python(tools/pipeline/phonology.py)과 JS(js/core/hangul.js, kana.js)가 함께 쓰는 분해 케이스. final·ending의 빈 값은 \"\"",
+  "hangul": [
+    { "in": "학", "initial": "ㅎ", "medial": "ㅏ", "final": "ㄱ" },
+    { "in": "항", "initial": "ㅎ", "medial": "ㅏ", "final": "ㅇ" },
+    { "in": "발", "initial": "ㅂ", "medial": "ㅏ", "final": "ㄹ" },
+    { "in": "법", "initial": "ㅂ", "medial": "ㅓ", "final": "ㅂ" },
+    { "in": "삼", "initial": "ㅅ", "medial": "ㅏ", "final": "ㅁ" },
+    { "in": "가", "initial": "ㄱ", "medial": "ㅏ", "final": "" },
+    { "in": "의", "initial": "ㅇ", "medial": "ㅢ", "final": "" },
+    { "in": "외", "initial": "ㅇ", "medial": "ㅚ", "final": "" },
+    { "in": "력", "initial": "ㄹ", "medial": "ㅕ", "final": "ㄱ" },
+    { "in": "쾌", "initial": "ㅋ", "medial": "ㅙ", "final": "" },
+    { "in": "청", "initial": "ㅊ", "medial": "ㅓ", "final": "ㅇ" }
+  ],
+  "kana": [
+    { "in": "がっこう", "morae": ["が", "っ", "こ", "う"], "row": "が", "vowel": "a", "glide": "", "ending": "う" },
+    { "in": "がく", "morae": ["が", "く"], "row": "が", "vowel": "a", "glide": "", "ending": "く" },
+    { "in": "きょう", "morae": ["きょ", "う"], "row": "か", "vowel": "o", "glide": "y", "ending": "う" },
+    { "in": "じゅう", "morae": ["じゅ", "う"], "row": "ざ", "vowel": "u", "glide": "y", "ending": "う" },
+    { "in": "しゅ", "morae": ["しゅ"], "row": "さ", "vowel": "u", "glide": "y", "ending": "" },
+    { "in": "き", "morae": ["き"], "row": "か", "vowel": "i", "glide": "", "ending": "" },
+    { "in": "かい", "morae": ["か", "い"], "row": "か", "vowel": "a", "glide": "", "ending": "い" },
+    { "in": "はつ", "morae": ["は", "つ"], "row": "は", "vowel": "a", "glide": "", "ending": "つ" },
+    { "in": "さん", "morae": ["さ", "ん"], "row": "さ", "vowel": "a", "glide": "", "ending": "ん" },
+    { "in": "よ", "morae": ["よ"], "row": "や", "vowel": "o", "glide": "y", "ending": "" },
+    { "in": "い", "morae": ["い"], "row": "あ", "vowel": "i", "glide": "", "ending": "" },
+    { "in": "ぴょう", "morae": ["ぴょ", "う"], "row": "ぱ", "vowel": "o", "glide": "y", "ending": "う" },
+    { "in": "わ", "morae": ["わ"], "row": "わ", "vowel": "a", "glide": "", "ending": "" },
+    { "in": "ちゃく", "morae": ["ちゃ", "く"], "row": "た", "vowel": "a", "glide": "y", "ending": "く" },
+    { "in": "ふう", "morae": ["ふ", "う"], "row": "は", "vowel": "u", "glide": "", "ending": "う" }
+  ]
+}

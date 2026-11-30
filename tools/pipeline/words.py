@@ -11,6 +11,7 @@ from __future__ import annotations
 import gzip
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 from lxml import etree
@@ -180,12 +181,16 @@ def build_words(candidates, readings_by_keb, furigana, kanji_table, limit):
             "jlpt": word_jlpt(word, kanji_table),
         }
 
-    # 대표 음독: 그 한자가 음독으로 쓰인 단어 중 가장 자주 쓰는 단어의 음독(PRD 5.1)
-    rep = {}
+    # 대표 음독: 그 한자가 음독으로 쓰인 단어 수가 가장 많은 음독. 동점이면 더 자주 쓰는 단어에 먼저 나온 음독.
+    # (PRD 5.1의 "가장 자주 쓰는 단어 하나" 기준은 作業 하나 때문에 作이 さ가 되는 식으로 흔들려 바꿈)
+    counts: dict[str, Counter] = {}
+    first_seen: dict[tuple[str, str], int] = {}
     for word in table.values():  # freq 순서
         for ruby, _, base in word["seg"] or []:
             if base and ruby != ITERATION_MARK:
-                rep.setdefault(ruby, base)
+                counts.setdefault(ruby, Counter())[base] += 1
+                first_seen.setdefault((ruby, base), word["freq"])
+    rep = {ch: min(c, key=lambda b: (-c[b], first_seen[(ch, b)])) for ch, c in counts.items()}
     report["rep_from_words"] = len(rep)
     for ch, ons in kanji_on.items():
         if ch not in rep:

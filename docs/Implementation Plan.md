@@ -160,9 +160,9 @@ Hanja to Kanji/
 | | `fin_b_u` | 받침 ㅂ → う | 3호선 `#1864AB` |
 | | `fin_ng_u` | 받침 ㅇ → う·い | 4호선 `#6741D9` |
 | | `fin_nm_n` | 받침 ㄴ·ㅁ → ん | 5호선 `#C92A2A` |
-| 초성 | `ini_h_k` · `ini_zero_g` · `ini_gk_k` · `ini_dt_t` · `ini_s_s` · `ini_jch_s` · `ini_bp_h` · `ini_m_mb` · `ini_n_nd` · `ini_r_r` | ㅎ→か행, ㅇ→が행 … | 초성선 `#0B7285` + 문자 배지 H·O·G·D·S·J·B·M·N·R |
+| 초성 | `ini_h_k` · `ini_zero_g` · `ini_zero_zn`(ㅇ→ざ·な행, `ini_zero_g`의 갈래) · `ini_gk_k` · `ini_dt_t` · `ini_s_s` · `ini_jch_s` · `ini_bp_h` · `ini_m_mb` · `ini_n_nd` · `ini_r_r` | ㅎ→か행, ㅇ→が행 … | 초성선 `#0B7285` + 문자 배지 H·O·Z·G·D·S·J·B·M·N·R |
 | 모음(참고) | `vow_ae_ai` · `vow_eo_yo` · `vow_o_o` · `vow_u_u` · `vow_ui_i` · `vow_oe_ai` | ㅐ → あい … | 참고선 `#8A9099` 점선 |
-| 결합(F12) | `cmb_sokuon_k` · `cmb_sokuon_l` · `cmb_sokuon_b` · `cmb_handaku` · `cmb_rendaku` | 촉음화·반탁음화·연탁 | 환승 경로 |
+| 결합(F12) | `cmb_sokuon_k` · `cmb_sokuon_l` · `cmb_sokuon_b`(참고) · `cmb_handaku` · `cmb_rendaku`(참고) | 촉음화·반탁음화·연탁 | 환승 경로 |
 
 - 응답 기록의 `rules` 필드에는 이 ID를 그대로 씁니다(PRD 9.2절 예시 `fin_b_u`, `fin_ng_u`와 맞춤).
 - 받침 없음은 규칙 카드 "참고 정보"로만 보여 주고 노선은 만들지 않습니다.
@@ -256,7 +256,7 @@ Hanja to Kanji/
 |---|---|
 | 추출 | **상용한자(+々)로만 된 2자 이상** JMdict 표제어 중 빈도 표시가 있는 단어 → 빈도순 **8,000개**(2026-11-30 결정: 오쿠리가나 단어 제외). 같은 표기의 다른 정식 읽기는 `alt`로 저장(오답 보기 제외용) |
 | 분할 | JmdictFurigana로 `学校 = 学[がっ ← がく] + 校[こう ← こう]`. 조각마다 바탕 음독(촉음화·연탁·반탁음화·연성 역추적, 훈독이면 null)을 기록. 실패한 단어는 `seg: null` → 규칙 해설에서 제외 |
-| 대표 음독 | 한자가 음독으로 쓰인 단어 중 가장 자주 쓰는 단어의 음독 → kanji.json `rep` |
+| 대표 음독 | 한자가 음독으로 쓰인 **단어 수가 가장 많은 음독**(동점이면 더 자주 쓰는 단어 쪽) → kanji.json `rep`. PRD 5.1의 "최빈 단어 하나" 기준은 作業 때문에 作이 さ가 되는 식으로 흔들려 M0-4에서 바꿈 |
 | 단어 급수 | 구성 한자 중 가장 높은 급수(추정) |
 | 출력 | `data/words.json` |
 

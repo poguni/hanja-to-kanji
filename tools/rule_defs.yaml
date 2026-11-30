@@ -1,0 +1,195 @@
+# 한국 한자음 → 일본 음독 대응 규칙 (PRD 5장, 구현 계획 2.3절)
+#
+# 한 글자 규칙(group: fin·ini·vow)
+#   when   : 한국 대표음(ko[0])의 조건. initial·medial·final 은 자모 목록, final 의 '없음'은 none
+#   expect : 일본 대표 음독(rep)의 기대 결과. 나열한 항목을 모두 만족해야 규칙형
+#            row     첫 음절의 행(あ か が さ ざ た だ な は ば ぱ ま や ら わ)
+#            vowel   첫 음절의 모음(a i u e o, 요음이면 작은 ゃゅょ의 모음)
+#            glide   y = 요음(きょ)이거나 や행
+#            ending  둘째 음절 이후의 끝소리(ん く き つ ち う い), 1음절이면 none
+#            not_ending  이 끝소리가 아니어야 함
+#   ref    : true면 참고 규칙(노선 없음, 해설·오답 보기용. 집중 퀴즈·약점 집계에서 제외)
+#   branch_of : 갈래 규칙(아래 ini_zero_zn 참고)
+#
+# 결합 규칙(group: cmb) — 2자 한자어에서 판정. 조건과 결과는 tools/pipeline/rules.py의 COMBINATION 참고
+#
+# line·badge·color 는 노선도 테마 표시용(DESIGN 3.2절)
+
+rules:
+  # ---- 받침 (1~5호선) ----
+  - id: fin_k
+    group: fin
+    name: 받침 ㄱ → く·き
+    line: 1
+    badge: "1"
+    when: { final: [ㄱ] }
+    expect: { ending: [く, き] }
+  - id: fin_l
+    group: fin
+    name: 받침 ㄹ → つ·ち
+    line: 2
+    badge: "2"
+    when: { final: [ㄹ] }
+    expect: { ending: [つ, ち] }
+  - id: fin_b_u
+    group: fin
+    name: 받침 ㅂ → う
+    line: 3
+    badge: "3"
+    when: { final: [ㅂ] }
+    expect: { ending: [う] }
+  - id: fin_ng_u
+    group: fin
+    name: 받침 ㅇ → う·い
+    line: 4
+    badge: "4"
+    when: { final: [ㅇ] }
+    expect: { ending: [う, い] }
+  - id: fin_nm_n
+    group: fin
+    name: 받침 ㄴ·ㅁ → ん
+    line: 5
+    badge: "5"
+    when: { final: [ㄴ, ㅁ] }
+    expect: { ending: [ん] }
+  - id: fin_none
+    group: fin
+    name: 받침 없음 → ん·く·き·つ·ち로 끝나지 않음
+    ref: true
+    badge: 참고
+    when: { final: [none] }
+    expect: { not_ending: [ん, く, き, つ, ち] }
+
+  # ---- 초성 (초성선, 문자 배지) ----
+  - id: ini_gk_k
+    group: ini
+    name: 초성 ㄱ·ㅋ → か·が행
+    badge: G
+    when: { initial: [ㄱ, ㅋ] }
+    expect: { row: [か, が] }
+  - id: ini_h_k
+    group: ini
+    name: 초성 ㅎ → か·が행
+    badge: H
+    when: { initial: [ㅎ] }
+    expect: { row: [か, が] }
+  - id: ini_zero_g
+    group: ini
+    name: 초성 ㅇ → あ·や·わ행 또는 が행
+    badge: O
+    when: { initial: [ㅇ] }
+    expect: { row: [あ, や, わ, が] }
+  # 갈래 규칙: branch_of 규칙의 조건에 해당하지만 그 기대 결과가 아니고 이 기대 결과이면 이 규칙으로 판정한다.
+  # (옛 한국어 ㅿ·ㄴ 초성이 ㅇ으로 바뀐 글자들. 2026-11-30 M0-4 검토에서 추가)
+  - id: ini_zero_zn
+    group: ini
+    name: 초성 ㅇ → ざ·な행 (日 にち, 人 じん)
+    badge: Z
+    branch_of: ini_zero_g
+    when: { initial: [ㅇ] }
+    expect: { row: [ざ, な] }
+  - id: ini_dt_t
+    group: ini
+    name: 초성 ㄷ·ㅌ → た·だ행
+    badge: D
+    when: { initial: [ㄷ, ㅌ] }
+    expect: { row: [た, だ] }
+  - id: ini_s_s
+    group: ini
+    name: 초성 ㅅ → さ·ざ행
+    badge: S
+    when: { initial: [ㅅ] }
+    expect: { row: [さ, ざ] }
+  - id: ini_jch_s
+    group: ini
+    name: 초성 ㅈ·ㅊ → さ·ざ행(일부 た행)
+    badge: J
+    when: { initial: [ㅈ, ㅊ] }
+    expect: { row: [さ, ざ, た, だ] }
+  - id: ini_bp_h
+    group: ini
+    name: 초성 ㅂ·ㅍ → は·ば행
+    badge: B
+    when: { initial: [ㅂ, ㅍ] }
+    expect: { row: [は, ば, ぱ] }
+  - id: ini_m_mb
+    group: ini
+    name: 초성 ㅁ → ま·ば행
+    badge: M
+    when: { initial: [ㅁ] }
+    expect: { row: [ま, ば] }
+  - id: ini_n_nd
+    group: ini
+    name: 초성 ㄴ → な·だ행
+    badge: N
+    when: { initial: [ㄴ] }
+    expect: { row: [な, だ] }
+  - id: ini_r_r
+    group: ini
+    name: 초성 ㄹ → ら행
+    badge: R
+    when: { initial: [ㄹ] }
+    expect: { row: [ら] }
+
+  # ---- 모음 (참고선) ----
+  - id: vow_ae_ai
+    group: vow
+    name: 모음 ㅐ → あい
+    ref: true
+    badge: 참고
+    when: { medial: [ㅐ], final: [none] }
+    expect: { vowel: [a], ending: [い] }
+  - id: vow_eo_yo
+    group: vow
+    name: 모음 ㅓ·ㅕ → 요음(ょ)
+    ref: true
+    badge: 참고
+    when: { medial: [ㅓ, ㅕ], final: [none] }
+    expect: { glide: [y] }
+  - id: vow_o_o
+    group: vow
+    name: 모음 ㅗ → お·おう
+    ref: true
+    badge: 참고
+    when: { medial: [ㅗ] }
+    expect: { vowel: [o] }
+  - id: vow_u_u
+    group: vow
+    name: 모음 ㅜ → う·ゅ
+    ref: true
+    badge: 참고
+    when: { medial: [ㅜ] }
+    expect: { vowel: [u] }
+  - id: vow_ui_i
+    group: vow
+    name: 모음 ㅢ → い
+    ref: true
+    badge: 참고
+    when: { medial: [ㅢ] }
+    expect: { vowel: [i] }
+  - id: vow_oe_ai
+    group: vow
+    name: 모음 ㅚ → あい
+    ref: true
+    badge: 참고
+    when: { medial: [ㅚ] }
+    expect: { vowel: [a], ending: [い] }
+
+  # ---- 결합 (F12) ----
+  - id: cmb_sokuon_k
+    group: cmb
+    name: ㄱ 받침 촉음화 (く·き + か행 → っ)
+  - id: cmb_sokuon_l
+    group: cmb
+    name: ㄹ 받침 촉음화 (つ·ち + か·さ·た·は행 → っ)
+  - id: cmb_sokuon_b
+    group: cmb
+    name: ㅂ 받침 촉음화 (ㅂ 받침 + か·さ·た·は행 → っ)
+    ref: true  # 十·合·立 등 일부 한자만 (M0-4 검토에서 참고 규칙으로)
+  - id: cmb_handaku
+    group: cmb
+    name: 반탁음화 (っ·ん + は행 → ぱ행)
+  - id: cmb_rendaku
+    group: cmb
+    name: 연탁 (ん + か·さ·た·は행 → 탁음)
+    ref: true

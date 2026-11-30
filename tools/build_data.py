@@ -5,7 +5,7 @@
     python tools/build_data.py
 
 단계(구현 계획 M0): ① 한자 → ② 어휘 → ③ 읽기 분할 → ④ 음부 가족 → ⑤ 규칙 → ⑦ 한국어 뜻 → ⑧ 출력
-지금은 ③까지 구현되어 있다.
+지금은 ⑤까지 구현되어 있다(④ 음부 가족은 M0-5).
 """
 
 from __future__ import annotations
@@ -16,11 +16,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pipeline import kanji, words  # noqa: E402
+from pipeline import kanji, rules, words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "tools" / "raw"
 DATA = ROOT / "data"
+REPORT = ROOT / "tools" / "out" / "rule_report.md"
 DATA_VERSION = "2026.11"
 WORD_LIMIT = 8000
 
@@ -71,9 +72,22 @@ def main() -> int:
     print(f"   분할 실패 예: {' '.join(no_seg[:20])}")
     print(f"   대표 음독을 단어에서 정한 한자: {wreport['rep_from_words']}자, 단어에 음독으로 나오지 않아 KANJIDIC2 첫 음독을 쓴 한자: {len(kanji_table) - wreport['rep_from_words']}자")
 
+    print("⑤ 대응 규칙")
+    defs = rules.load_rule_defs(ROOT / "tools" / "rule_defs.yaml")
+    per_kanji, single_stats = rules.evaluate_kanji(kanji_table, defs)
+    comb_stats = rules.evaluate_combinations(word_table, kanji_table, defs)
+    for ch, v in kanji_table.items():
+        v.update(per_kanji[ch])
+    for d in defs:
+        s = single_stats.get(d["id"]) or comb_stats[d["id"]]
+        print(f"   {d['id']:<14} {rules.pct(s['hit'], s['total']):>4} ({s['hit']}/{s['total']}) {d['name']}")
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text(rules.render_report(defs, single_stats, comb_stats), encoding="utf-8", newline="\n")
+
     write_json(DATA / "kanji.json", {"v": DATA_VERSION, "k": kanji_table})
     write_json(DATA / "words.json", {"v": DATA_VERSION, "w": word_table})
-    print("   → data/kanji.json, data/words.json")
+    write_json(DATA / "rules.json", {"v": DATA_VERSION, "r": rules.build_rules_json(defs, single_stats, comb_stats)})
+    print("   → data/kanji.json, data/words.json, data/rules.json, tools/out/rule_report.md")
     return 0
 
 
