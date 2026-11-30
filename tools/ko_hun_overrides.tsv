@@ -1,0 +1,24 @@
+# 원본(KANJIDIC2·libhangul·Unihan 이체자)으로 찾지 못하거나 잘못 고른 한국 한자음과 훈을 보충한다.
+# ko·hun은 쉼표로 구분하고 ko의 첫 값이 대표음. 빈칸이면 원본 값을 그대로 둔다.
+# status: draft(Claude 초안) | ok(사용자 검수)
+char	ko	hun	status	note
+著	저,착		draft	한국어 단어 빈도로는 '착'이 골라짐(옛 표기에서 着 대신 著를 쓴 단어 때문). 현저·저자의 '저'
+拓	척,탁		draft	빈도로는 '탁'(탁본)이 골라짐. 개척의 '척'
+頰	협	뺨	draft	KANJIDIC2에 한국 한자음 없음
+丼	정	우물	draft	일본어에서는 덮밥 그릇(どんぶり)
+働		일할	draft	일본에서 만든 한자(국자)
+内		안	draft
+姫		계집	draft
+尚		오히려	draft
+捗		나아갈	draft	사전 확인 필요
+既		이미	draft
+毀		헐	draft
+没		빠질	draft
+清		맑을	draft
+舎		집	draft
+舗		펼,가게	draft
+込		들	draft	일본에서 만든 한자(국자). 사전 확인 필요
+閲		볼	draft
+闘		싸울	draft
+青		푸를	draft
+駄		짐 실을	draft
