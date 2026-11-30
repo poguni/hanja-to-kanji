@@ -44,3 +44,17 @@ export function decomposeKana(kana) {
   const ending = ms.length >= 2 && ENDINGS.has(last) ? last : '';
   return { morae: ms, row, vowel, glide, ending };
 }
+
+const I_COLUMN = new Set('きぎしじちぢにひびぴみり');
+const AFTER_SOKUON = new Set(['か', 'が', 'さ', 'ざ', 'た', 'だ', 'は', 'ば', 'ぱ']);
+
+/** 일본어 음운상 가능한 히라가나 읽기인가: ん·っ·작은 글자로 시작 금지, っ로 끝 금지, っ 뒤는 자음 모라, ゃゅょ 앞은 い단 */
+export function isValidReading(s) {
+  if (!/^[ぁ-ゖ]+$/.test(s)) return false;
+  if ('んっゃゅょぁぃぅぇぉ'.includes(s[0]) || s.at(-1) === 'っ') return false;
+  for (let i = 1; i < s.length; i++) {
+    if (s[i - 1] === 'っ' && !AFTER_SOKUON.has(ROW_OF[s[i]])) return false;
+    if (s[i] in SMALL_Y && !I_COLUMN.has(s[i - 1])) return false;
+  }
+  return true;
+}

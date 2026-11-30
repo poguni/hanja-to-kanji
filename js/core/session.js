@@ -1,0 +1,59 @@
+// 오늘의 학습 큐 구성과 진행 (PRD F1·F3·7.2). 세션 상태는 JSON으로 저장해 이어 할 수 있다.
+
+import { now as clockNow } from './clock.js';
+import { isDue, studyDay } from './srs.js';
+
+export const REVIEW_SEC = 8;
+export const NEW_SEC = 60;
+
+/**
+ * 오늘 할 일. cards: 카드 ID → SRS 상태, newCandidates: 새 한자 카드 ID(우선순위 순, 호출하는 쪽에서 정렬).
+ * 복습은 가장 오래 밀린 순으로 상한까지. 복습이 상한의 80%를 넘으면 새 한자 최대 1개,
+ * 밀린 복습이 상한의 2배를 넘으면 새 한자 0개 + 따라잡기 모드.
+ */
+export function planToday({ cards, now = clockNow(), newPerDay = 4, reviewCap = 30, newCandidates = [] }) {
+  const due = Object.entries(cards)
+    .filter(([, c]) => isDue(c, now))
+    .sort(([, a], [, b]) => Date.parse(a.due) - Date.parse(b.due))
+    .map(([id]) => id);
+  const reviews = due.slice(0, reviewCap);
+  const catchUp = due.length > reviewCap * 2;
+  let newCount = newPerDay;
+  if (catchUp) newCount = 0;
+  else if (reviews.length > reviewCap * 0.8) newCount = Math.min(1, newPerDay);
+  const news = newCandidates.filter((id) => !(id in cards)).slice(0, newCount);
+  const estimateSec = reviews.length * REVIEW_SEC + news.length * NEW_SEC;
+  return { reviews, news, overdue: due.length, catchUp, estimateSec, estimateMin: Math.ceil(estimateSec / 60) };
+}
+
+/** 복습 → 새 한자 순서의 세션 */
+export function startSession(plan, now = clockNow()) {
+  return {
+    day: studyDay(now),
+    items: [
+      ...plan.reviews.map((card) => ({ card, kind: 'review', retry: false })),
+      ...plan.news.map((card) => ({ card, kind: 'new', retry: false })),
+    ],
+    pos: 0,
+  };
+}
+
+/** 지금 풀 문제. 끝났으면 null */
+export function currentItem(state) {
+  return state.items[state.pos] ?? null;
+}
+
+/**
+ * 현재 문제에 답한다. 처음 틀린 카드는 세션 끝에 한 번 더 넣는다.
+ * first: 이 카드의 첫 답인지(SRS 단계는 첫 답만 반영)
+ */
+export function recordAnswer(state, ok) {
+  const item = currentItem(state);
+  const items = !ok && !item.retry ? [...state.items, { ...item, retry: true }] : state.items;
+  return { state: { ...state, items, pos: state.pos + 1 }, first: !item.retry };
+}
+
+/** 같은 학습일에 끝나지 않은 세션이면 이어 한다 */
+export function canResume(state, now = clockNow()) {
+  return Boolean(state) && state.day === studyDay(now) && currentItem(state) !== null;
+}

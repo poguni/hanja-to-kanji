@@ -1,0 +1,120 @@
+// 학습 기록 저장 (PRD 9장). backend는 localStorage와 같은 모양(getItem·setItem·removeItem).
+
+import { isoLocal, now as clockNow } from './clock.js';
+import { studyDay } from './srs.js';
+
+export const APP = 'hanja-to-kanji';
+export const SCHEMA = 1;
+export const KEYS = {
+  version: 'h2k.version',
+  settings: 'h2k.settings',
+  cards: 'h2k.cards',
+  log: 'h2k.log',
+  daily: 'h2k.daily',
+  session: 'h2k.session',
+  userFalseFriends: 'h2k.user.falsefriends',
+  placement: 'h2k.placement',
+};
+export const DEFAULT_SETTINGS = {
+  theme: 'transit', newPerDay: 4, reviewCap: 30, meaningLang: 'ko', furigana: 'auto', tts: { voice: 'ja-JP', rate: 1.0 },
+};
+const EMPTY = { cards: {}, log: [], daily: {}, session: null, userFalseFriends: [], placement: null };
+const LOG_KEEP_MS = 365 * 24 * 3600e3;
+
+export function openStore(backend) {
+  if (backend.getItem(KEYS.version) === null) backend.setItem(KEYS.version, String(SCHEMA));
+  return {
+    read(name) {
+      const raw = backend.getItem(KEYS[name]);
+      const value = raw === null ? structuredClone(EMPTY[name] ?? null) : JSON.parse(raw);
+      return name === 'settings' ? { ...DEFAULT_SETTINGS, ...value } : value;
+    },
+    write(name, value) {
+      backend.setItem(KEYS[name], JSON.stringify(value));
+    },
+    remove(name) {
+      backend.removeItem(KEYS[name]);
+    },
+  };
+}
+
+/** 내보내기 JSON (PRD 9.2) */
+export function exportData(store, { now = clockNow(), dataVersion }) {
+  return {
+    app: APP,
+    schema: SCHEMA,
+    exportedAt: isoLocal(now),
+    dataVersion,
+    settings: store.read('settings'),
+    placement: store.read('placement'),
+    cards: store.read('cards'),
+    log: store.read('log'),
+    daily: store.read('daily'),
+    userFalseFriends: store.read('userFalseFriends'),
+  };
+}
+
+/** 가져오기 전에 보여 줄 요약. 이 앱의 파일이 아니거나 스키마가 다르면 ok: false */
+export function previewImport(obj) {
+  if (!obj || obj.app !== APP || typeof obj.cards !== 'object') return { ok: false, error: 'notBackup' };
+  if (obj.schema !== SCHEMA) return { ok: false, error: 'schema' };
+  const days = [...Object.keys(obj.daily ?? {}), ...(obj.log ?? []).map((e) => studyDay(new Date(e.t)))];
+  return {
+    ok: true,
+    cards: Object.keys(obj.cards).length,
+    lastStudied: days.sort().at(-1) ?? null,
+    exportedAt: obj.exportedAt,
+    dataVersion: obj.dataVersion,
+  };
+}
+
+const lastTime = (card) => (card?.last ? Date.parse(card.last) : -Infinity);
+
+/** 덮어쓰기(replace) 또는 병합(merge: 같은 카드는 더 최근에 학습한 쪽, 설정은 지금 것 유지) */
+export function importData(store, obj, mode) {
+  if (mode === 'replace') {
+    for (const name of ['settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends']) store.write(name, obj[name] ?? EMPTY[name]);
+    return;
+  }
+  const cards = { ...store.read('cards') };
+  for (const [id, card] of Object.entries(obj.cards)) {
+    if (!(id in cards) || lastTime(card) > lastTime(cards[id])) cards[id] = card;
+  }
+  store.write('cards', cards);
+
+  const log = new Map(store.read('log').map((e) => [`${e.t}|${e.card}`, e]));
+  for (const e of obj.log ?? []) if (!log.has(`${e.t}|${e.card}`)) log.set(`${e.t}|${e.card}`, e);
+  store.write('log', [...log.values()].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)));
+
+  // 같은 날 요약이 양쪽에 있으면 학습량이 많은 쪽
+  const daily = { ...store.read('daily') };
+  const size = (d) => (d ? d.reviews + d.new : -1);
+  for (const [day, d] of Object.entries(obj.daily ?? {})) if (size(d) > size(daily[day])) daily[day] = d;
+  store.write('daily', daily);
+
+  const mine = store.read('placement');
+  if (obj.placement && (!mine || obj.placement.takenAt > mine.takenAt)) store.write('placement', obj.placement);
+
+  const ff = new Map(store.read('userFalseFriends').map((f) => [f.w, f]));
+  for (const f of obj.userFalseFriends ?? []) if (!ff.has(f.w)) ff.set(f.w, f);
+  store.write('userFalseFriends', [...ff.values()]);
+}
+
+/** 1년 지난 응답 기록을 지우고, 그날 요약이 없으면 기록으로 만든다 */
+export function compactLog(log, daily, now = clockNow()) {
+  const cutoff = now.getTime() - LOG_KEEP_MS;
+  const keep = [];
+  const made = {};
+  for (const e of log) {
+    if (Date.parse(e.t) >= cutoff) {
+      keep.push(e);
+      continue;
+    }
+    const day = studyDay(new Date(e.t));
+    if (day in daily) continue;
+    made[day] ??= { reviews: 0, new: 0, correct: 0, minutes: 0 };
+    made[day].reviews += 1;
+    if (e.ok) made[day].correct += 1;
+  }
+  return { log: keep, daily: { ...daily, ...made } };
+}
