@@ -284,7 +284,7 @@ Hanja to Kanji/
 #### M0-5. 음부 가족 (파이프라인 ④)
 | 작업 | 내용 |
 |---|---|
-| 생성 | KanjiVG `kvg:phon` → 음부. 없으면 "같은 음독 한자 수가 가장 많은 구성 요소"를 후보로, `phonetic_overrides.tsv`로 확정 |
+| 생성 | KanjiVG `kvg:phon` → 음부(음부의 음부까지 따라감: 港 → 巷 → 共). 없으면 대표 음독이 같은 구성 요소를 후보로 추정하고, `phonetic_overrides.tsv`로 바로잡음. 각 한자는 상용한자 2자 이상이 모이는 첫 음부의 가족에 소속. 리포트 `tools/out/family_report.md` |
 | 조건 | 구성원 2자 이상만 가족, 가족 안 음독 일치율 계산 |
 | 출력 | `data/families.json`, kanji.json의 `fam` |
 
