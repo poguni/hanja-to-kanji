@@ -1,0 +1,32 @@
+# 원본 사전 데이터 (tools/fetch_sources.py로 다시 받음)
+tools/raw/
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 에디터·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 로컬 설정·도구 상태
+.env
+.env.*
+.claude/settings.local.json
+.omc/
+
+# 로그
+*.log

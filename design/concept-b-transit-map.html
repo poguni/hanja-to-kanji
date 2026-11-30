@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 B · 음운 노선도</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;family=IBM+Plex+Sans+JP:wght@500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E7E5E0;--panel:#FFFFFF;--text:#1F2328;--muted:#5C6470;--line:#D3D0C8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16171A;--panel:#202227;--text:#E8E8E6;--muted:#A0A6AE;--line:#33363C}}
+:root[data-theme=dark]{--bg:#16171A;--panel:#202227;--text:#E8E8E6;--muted:#A0A6AE;--line:#33363C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{max-width:1520px;margin:0 auto;padding:32px 16px 80px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.top h1{margin:0;font-size:30px}
+.top p{margin:8px 0 0;color:var(--muted);max-width:760px;line-height:1.7}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;background:var(--panel)}
+.tabs a[aria-current]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+h2.sec{font-size:18px;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
+h2.sec span{font-size:13px;font-weight:400;color:var(--muted)}
+.cap{font-size:15px;margin:22px 0 10px;color:var(--muted);font-weight:500}
+.desk{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.12);background:#F2F2EE}
+.desk-bar{height:34px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px}
+.desk-bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.desk-body{overflow-x:auto}
+.phones{display:flex;flex-wrap:wrap;gap:40px}
+.phone{display:flex;flex-direction:column;gap:12px;align-items:center}
+.phone-frame{width:410px;max-width:100%;padding:10px;border-radius:52px;background:#111;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.phone-frame>div{border-radius:42px;overflow:hidden;width:390px;max-width:100%}
+.phone-cap{font-size:14px;color:var(--muted)}
+@media (max-width:440px){.phone-frame{padding:6px;border-radius:40px}.phone-frame>div{border-radius:34px;overflow-x:auto}}
+.b-jp{font-family:'IBM Plex Sans JP',sans-serif}
+.b-num{font-family:'Space Grotesk',sans-serif}
+.b-st{position:absolute;width:20px;height:20px;border-radius:50%;background:#FFFFFF;border:5px solid;box-sizing:border-box;transform:translate(-50%,-50%)}
+.b-x{position:absolute;width:34px;height:34px;border-radius:10px;background:#FFFFFF;border:4px solid #121417;box-sizing:border-box;transform:translate(-50%,-50%)}
+.b-lb{position:absolute;font-size:12px;color:#4F5560;white-space:nowrap;line-height:1.2}
+.b-lb b{display:block;font-family:'IBM Plex Sans JP',sans-serif;font-size:19px;color:#121417}
+.b-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:999px;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;box-sizing:border-box}
+.b-w{position:absolute;transform:translate(-50%,-50%);height:40px;padding:0 14px;border-radius:999px;border:4px solid #121417;box-sizing:border-box;display:flex;align-items:center;font-family:'IBM Plex Sans JP',sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
+.b-k{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:4px solid #121417;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Sans JP',sans-serif;font-weight:700;font-size:18px}
+.b-lb{position:absolute;font-size:12px;color:#4F5560;white-space:nowrap}
+.b-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;box-sizing:border-box}
+.b-badge{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;color:#FFFFFF;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div style="font-size:13px;color:var(--muted);letter-spacing:1px">한자음으로 읽는 일본어 (Hanja to Kanji) · 디자인 시안</div>
+      <h1>시안 B · 음운 노선도</h1>
+      <p><b>기본 테마.</b> 대응 규칙을 지하철 노선으로, 한자를 역으로 그립니다. 두 규칙이 겹치는 한자는 환승역, 약한 규칙은 "지연 안내"로 알려 줍니다. 역 모양으로 학습 상태(꽉 찬 역·테두리 역·점선 역)를 표시합니다.</p>
+    </div>
+    <nav class="tabs" aria-label="시안 이동"><a href="concept-a-ink-seal.html">시안 A</a> <a href="concept-b-transit-map.html" aria-current="page">시안 B</a> <a href="concept-c-constellation.html">시안 C</a></nav>
+  </header>
+  <h2 class="sec">데스크톱 <span>너비 1440px 기준, 창 크기에 맞춰 늘어남</span></h2>
+  <h3 class="cap">노선도 · 규칙으로 보기</h3>
+  <div class="desk"><div class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="desk-body">
+<div style="min-height: 1120px; background: #F2F2EE; color: #121417; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column">
+
+  <header style="background: #121417; color: #FFFFFF; padding: 0 40px; min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 40px; height: 40px; border-radius: 50%; border: 6px solid #FFC93C; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700" class="b-jp">音</div>
+      <div style="line-height: 1.2"><div style="font-weight: 700; font-size: 17px">한자음으로 읽는 일본어</div><div class="b-num" style="font-size: 11px; color: #B8BEC8; letter-spacing: 2px">HANJA TO KANJI</div></div>
+    </div>
+    <nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1">
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">오늘</a>
+      <a href="#" aria-current="page" style="color: #121417; background: #FFC93C; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px; font-weight: 700">노선도</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">노선 안내</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">정복 지도</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">주의 어휘</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">운행 기록</a>
+    </nav>
+    <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #23262B; border-radius: 10px; min-width: 240px; box-sizing: border-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8BEC8" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">역 검색</span>
+      <input type="search" placeholder="역(한자)·한자음 검색" style="border: 0; background: transparent; color: #FFFFFF; font: inherit; font-size: 14px; outline: none; flex: 1">
+    </label>
+  </header>
+
+  <section aria-label="오늘의 노선" style="background: #FFFFFF; border-bottom: 1px solid #DADAD3; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+    <div style="flex: 0 0 auto">
+      <p style="margin: 0; font-size: 13px; color: #4F5560">11월 30일 · 연속 <b class="b-num" style="color: #121417">23</b>일째 운행</p>
+      <h1 style="margin: 2px 0 0; font-size: 28px; font-weight: 700">오늘의 노선 <span class="b-num" style="font-size: 18px; color: #4F5560; font-weight: 500">약 7분</span></h1>
+    </div>
+    <div style="flex: 1 1 520px; position: relative; height: 64px; min-width: 0">
+      <div style="position: absolute; left: 12px; right: 12px; top: 18px; height: 8px; border-radius: 4px; background: #DADAD3"></div>
+      <div style="position: absolute; left: 12px; width: 20%; top: 18px; height: 8px; border-radius: 4px; background: #121417"></div>
+      <div style="position: absolute; inset: 0; display: flex; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px"><i style="width: 24px; height: 24px; margin-top: 10px; border-radius: 50%; background: #121417; box-sizing: border-box"></i><span style="font-size: 12px; white-space: nowrap">출발</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px"><i style="width: 32px; height: 32px; margin-top: 6px; border-radius: 50%; background: #FFC93C; border: 5px solid #121417; box-sizing: border-box"></i><span style="font-size: 12px; font-weight: 700; white-space: nowrap">복습 18</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px"><i style="width: 24px; height: 24px; margin-top: 10px; border-radius: 50%; background: #FFFFFF; border: 5px solid #6741D9; box-sizing: border-box"></i><span class="b-jp" style="font-size: 14px; font-weight: 700">港</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px"><i style="width: 24px; height: 24px; margin-top: 10px; border-radius: 50%; background: #FFFFFF; border: 5px solid #C92A2A; box-sizing: border-box"></i><span class="b-jp" style="font-size: 14px; font-weight: 700">浸</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px"><i style="width: 24px; height: 24px; margin-top: 10px; border-radius: 50%; background: #FFFFFF; border: 5px solid #DADAD3; box-sizing: border-box"></i><span class="b-jp" style="font-size: 14px; font-weight: 700">透</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px"><i style="width: 24px; height: 24px; margin-top: 10px; border-radius: 50%; background: #FFFFFF; border: 5px solid #C92A2A; box-sizing: border-box"></i><span class="b-jp" style="font-size: 14px; font-weight: 700">湾</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 24px"><i style="width: 24px; height: 24px; margin-top: 10px; border-radius: 4px; background: #121417; box-sizing: border-box"></i><span style="font-size: 12px; white-space: nowrap">도착</span></div>
+      </div>
+    </div>
+    <button type="button" style="height: 56px; padding: 0 32px; border: 0; border-radius: 12px; background: #FFC93C; color: #121417; font: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 10px">승차하기
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 40px 40px; align-items: flex-start">
+
+    <section style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border-radius: 18px; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 22px">규칙 노선도</h2>
+          <div role="tablist" aria-label="탐색 보기" style="display: flex; padding: 4px; background: #F2F2EE; border-radius: 10px">
+            <button type="button" role="tab" aria-selected="true" style="height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: #121417; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700">규칙으로 보기</button>
+            <button type="button" role="tab" aria-selected="false" style="height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; color: #121417; font: inherit; font-size: 13px">단어로 보기</button>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #4F5560">받침·초성 규칙이 노선, 한자가 역입니다. 두 규칙이 겹치는 한자는 <b style="color: #121417">환승역</b>.</p>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="position: relative; width: 860px; height: 500px; margin: 0 auto">
+          <div style="position: absolute; left: 140px; width: 600px; top: 86px; height: 8px; border-radius: 4px; background: #C2410C"></div>
+          <div style="position: absolute; left: 140px; width: 600px; top: 246px; height: 8px; border-radius: 4px; background: #6741D9"></div>
+          <div style="position: absolute; left: 140px; width: 600px; top: 416px; height: 8px; border-radius: 4px; background: #1864AB"></div>
+          <div style="position: absolute; left: 416px; top: 40px; width: 8px; height: 430px; border-radius: 4px; background: #0B7285"></div>
+          <div style="position: absolute; left: 56px; top: 120px; width: 8px; height: 330px; border-radius: 4px; background: #237032"></div>
+          <div style="position: absolute; left: 796px; top: 90px; width: 8px; height: 360px; border-radius: 4px; background: #C92A2A"></div>
+
+          <i class="b-st" style="left: 220px; top: 90px; border-color: #C2410C; background: #C2410C"></i><span class="b-lb" style="left: 206px; top: 106px"><b>石</b>석 せき</span>
+          <i class="b-st" style="left: 560px; top: 90px; border-color: #C2410C; background: #C2410C"></i><span class="b-lb" style="left: 546px; top: 106px"><b>力</b>력 りょく</span>
+          <i class="b-st" style="left: 700px; top: 90px; border-color: #C2410C; border-style: dotted"></i><span class="b-lb" style="left: 686px; top: 106px"><b>駅</b>역 えき</span>
+
+          <i class="b-st" style="left: 200px; top: 250px; border-color: #6741D9; background: #6741D9"></i><span class="b-lb" style="left: 186px; top: 266px"><b>公</b>공 こう</span>
+          <i class="b-st" style="left: 300px; top: 250px; border-color: #6741D9; background: #6741D9"></i><span class="b-lb" style="left: 286px; top: 266px"><b>生</b>생 せい</span>
+          <i class="b-st" style="left: 560px; top: 250px; border-color: #6741D9"></i><span class="b-lb" style="left: 546px; top: 266px"><b>京</b>경 きょう</span>
+          <i class="b-st" style="left: 700px; top: 250px; border-color: #6741D9; background: #6741D9"></i><span class="b-lb" style="left: 686px; top: 266px"><b>東</b>동 とう</span>
+
+          <i class="b-st" style="left: 200px; top: 420px; border-color: #1864AB; background: #1864AB"></i><span class="b-lb" style="left: 186px; top: 436px"><b>法</b>법 ほう</span>
+          <i class="b-st" style="left: 300px; top: 420px; border-color: #1864AB; background: #1864AB"></i><span class="b-lb" style="left: 286px; top: 436px"><b>十</b>십 じゅう</span>
+          <i class="b-st" style="left: 560px; top: 420px; border-color: #1864AB"></i><span class="b-lb" style="left: 546px; top: 436px"><b>協</b>협 きょう</span>
+          <i class="b-st" style="left: 700px; top: 420px; border-color: #1864AB; border-style: dotted"></i><span class="b-lb" style="left: 686px; top: 436px"><b>業</b>업 ぎょう</span>
+
+          <i class="b-st" style="left: 420px; top: 170px; border-color: #0B7285; background: #0B7285"></i><span class="b-lb" style="left: 438px; top: 152px"><b>海</b>해 かい</span>
+          <i class="b-st" style="left: 420px; top: 335px; border-color: #0B7285"></i><span class="b-lb" style="left: 438px; top: 317px"><b>火</b>화 か</span>
+
+          <i class="b-st" style="left: 60px; top: 160px; border-color: #237032; background: #237032"></i><span class="b-lb" style="left: 78px; top: 142px"><b>一</b>일 いち</span>
+          <i class="b-st" style="left: 60px; top: 290px; border-color: #237032"></i><span class="b-lb" style="left: 78px; top: 272px"><b>発</b>발 はつ</span>
+          <i class="b-st" style="left: 60px; top: 400px; border-color: #237032"></i><span class="b-lb" style="left: 78px; top: 382px"><b>月</b>월 げつ</span>
+
+          <i class="b-st" style="left: 800px; top: 130px; border-color: #C92A2A; background: #C92A2A"></i><span class="b-lb" style="left: 760px; top: 30px"><b>山</b>산 さん</span>
+          <i class="b-st" style="left: 800px; top: 340px; border-color: #C92A2A"></i><span class="b-lb" style="left: 818px; top: 322px"><b>文</b>문 ぶん</span>
+
+          <i class="b-x" style="left: 420px; top: 90px"></i><span class="b-lb" style="left: 442px; top: 40px"><b>學</b>학 がく</span>
+          <i class="b-x" style="left: 420px; top: 420px"></i><span class="b-lb" style="left: 442px; top: 446px"><b>合</b>합 ごう</span>
+          <i class="b-x" style="left: 420px; top: 250px; width: 46px; height: 46px; border-color: #FFC93C; border-width: 6px; background: #121417"></i>
+          <span style="position: absolute; left: 420px; top: 250px; transform: translate(-50%, -50%); color: #FFFFFF; font-size: 20px; font-weight: 700" class="b-jp">港</span>
+          <span style="position: absolute; left: 446px; top: 202px; background: #121417; color: #FFC93C; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700">오늘의 환승역</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px">
+        <span style="display: flex; align-items: center; gap: 8px"><span class="b-badge" style="background: #C2410C">1</span>받침 ㄱ → く·き</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span class="b-badge" style="background: #237032">2</span>받침 ㄹ → つ·ち</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span class="b-badge" style="background: #1864AB">3</span>받침 ㅂ → う</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span class="b-badge" style="background: #6741D9">4</span>받침 ㅇ → う·い</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span class="b-badge" style="background: #C92A2A">5</span>받침 ㄴ·ㅁ → ん</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span class="b-badge" style="background: #0B7285">H</span>초성 ㅎ → か행</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; color: #4F5560; border-top: 1px solid #ECECE6; padding-top: 12px">
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 18px; height: 18px; border-radius: 50%; background: #121417; border: 4px solid #121417; box-sizing: border-box"></i>꽉 찬 역 · 익숙함</span>
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 4px solid #121417; box-sizing: border-box"></i>테두리 역 · 학습 중</span>
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; border: 4px dotted #121417; box-sizing: border-box"></i>점선 역 · 아직 모름</span>
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 18px; height: 18px; border-radius: 5px; background: #121417; border: 3px solid #FFC93C; box-sizing: border-box"></i>오늘의 환승역</span>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section style="background: #121417; color: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 12px; letter-spacing: 2px; color: #B8BEC8">역 정보</span>
+          <button type="button" aria-label="港 발음 듣기" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #3A3F47; background: transparent; color: #FFC93C; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 010 6"></path></svg></button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 18px">
+          <span class="b-jp" style="font-size: 88px; font-weight: 700; line-height: 1">港</span>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 15px; color: #B8BEC8">항구 <b style="color: #FFFFFF">항</b></span>
+            <span class="b-jp" style="font-size: 30px; font-weight: 700; color: #FFC93C">こう</span>
+            <span class="b-jp" style="font-size: 13px; color: #B8BEC8">훈독 みなと · N2</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+          <div style="display: flex; align-items: center; gap: 10px"><span class="b-badge" style="background: #6741D9">4</span>받침 ㅇ → う <span style="margin-left: auto; color: #B8BEC8">항 → こう</span></div>
+          <div style="display: flex; align-items: center; gap: 10px"><span class="b-badge" style="background: #0B7285">H</span>초성 ㅎ → か행 <span style="margin-left: auto; color: #B8BEC8">ㅎ → こ</span></div>
+        </div>
+        <div style="border-top: 1px dashed #3A3F47; padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; letter-spacing: 2px; color: #B8BEC8">이 역에서 출발하는 단어</span>
+          <div style="display: grid; grid-template-columns: auto auto 1fr; gap: 8px 14px; align-items: baseline">
+            <span class="b-jp" style="font-size: 22px; font-weight: 700">空港</span><span class="b-jp" style="color: #FFC93C">くうこう</span><span style="font-size: 13px; color: #B8BEC8">공항</span>
+            <span class="b-jp" style="font-size: 22px; font-weight: 700">港湾</span><span class="b-jp" style="color: #FFC93C">こうわん</span><span style="font-size: 13px; color: #B8BEC8">항만</span>
+            <span class="b-jp" style="font-size: 22px; font-weight: 700">出港</span><span class="b-jp" style="color: #FFC93C">しゅっこう</span><span style="font-size: 13px; color: #B8BEC8">출항 · 촉음화</span>
+          </div>
+        </div>
+        <div style="background: #23262B; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #D4D8DF">같은 음부 가족 <b class="b-jp" style="color: #FFFFFF; font-size: 16px">巷</b> 항 こう · 함께 내리면 좋아요</div>
+      </section>
+
+      <section style="background: #FFFFFF; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 18px">급수 노선 진행</h2>
+        <div style="position: relative; height: 54px">
+          <div style="position: absolute; left: 10px; right: 10px; top: 10px; height: 8px; border-radius: 4px; background: #DADAD3"></div>
+          <div style="position: absolute; left: 10px; width: 62%; top: 10px; height: 8px; border-radius: 4px; background: #121417"></div>
+          <div style="position: absolute; inset: 0; display: flex; justify-content: space-between">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><i style="width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: #121417"></i><span class="b-num" style="font-size: 13px; font-weight: 700">N5</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><i style="width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: #121417"></i><span class="b-num" style="font-size: 13px; font-weight: 700">N4</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><i style="width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: #FFFFFF; border: 5px solid #121417; box-sizing: border-box"></i><span class="b-num" style="font-size: 13px; font-weight: 700">N3 78%</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><i style="width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: #FFFFFF; border: 5px solid #DADAD3; box-sizing: border-box"></i><span class="b-num" style="font-size: 13px; color: #4F5560">N2</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><i style="width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: #FFFFFF; border: 5px solid #DADAD3; box-sizing: border-box"></i><span class="b-num" style="font-size: 13px; color: #4F5560">N1</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="background: #FFF4D6; border: 2px solid #121417; border-radius: 18px; padding: 18px 22px; display: flex; align-items: center; gap: 14px">
+        <span class="b-badge" style="background: #1864AB; min-width: 40px; height: 40px; font-size: 18px">3</span>
+        <div style="flex: 1">
+          <p style="margin: 0; font-weight: 700; font-size: 15px">3호선 지연 안내</p>
+          <p style="margin: 2px 0 0; font-size: 13px; color: #4F5560">받침 ㅂ → う 정답률 <b class="b-num" style="color: #121417">62%</b> · 장음을 자주 빠뜨려요</p>
+        </div>
+        <a href="#" style="font-size: 14px; font-weight: 700; min-height: 44px; display: flex; align-items: center">집중 운행</a>
+      </section>
+    </aside>
+  </div>
+</div>
+  </div></div>
+  <h3 class="cap">노선도 · 단어로 보기(단어 노선)</h3>
+  <div class="desk"><div class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="desk-body">
+<div style="min-height: 1120px; background: #F2F2EE; color: #121417; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column">
+
+  <header style="background: #121417; color: #FFFFFF; padding: 0 40px; min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div class="b-jp" style="width: 40px; height: 40px; border-radius: 50%; border: 6px solid #FFC93C; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">音</div>
+      <div style="line-height: 1.2"><div style="font-weight: 700; font-size: 17px">한자음으로 읽는 일본어</div><div class="b-num" style="font-size: 11px; color: #B8BEC8; letter-spacing: 2px">HANJA TO KANJI</div></div>
+    </div>
+    <nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1">
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">오늘</a>
+      <a href="#" aria-current="page" style="color: #121417; background: #FFC93C; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px; font-weight: 700">노선도</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">노선 안내</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">정복 지도</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">주의 어휘</a>
+      <a href="#" style="color: #FFFFFF; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 15px">운행 기록</a>
+    </nav>
+    <label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: #23262B; border-radius: 10px; min-width: 240px; box-sizing: border-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B8BEC8" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">역 검색</span>
+      <input type="search" value="生" style="border: 0; background: transparent; color: #FFFFFF; font: inherit; font-size: 14px; outline: none; flex: 1">
+    </label>
+  </header>
+
+  <div style="padding: 18px 40px 0; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #4F5560; flex-wrap: wrap">
+    <span>탐색 경로</span>
+    <a href="#" class="b-jp" style="font-weight: 700">港</a><span aria-hidden="true">›</span>
+    <a href="#" class="b-jp" style="font-weight: 700">空港</a><span aria-hidden="true">›</span>
+    <span class="b-jp" style="font-weight: 700; color: #121417; background: #FFC93C; padding: 2px 8px; border-radius: 6px">生</span>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 18px 40px 40px; align-items: flex-start">
+    <section style="flex: 999 1 640px; min-width: 0; background: #FFFFFF; border-radius: 18px; padding: 24px 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+          <h2 style="margin: 0; font-size: 22px">단어 노선 · <span class="b-jp">生</span> 출발</h2>
+          <div role="tablist" aria-label="탐색 보기" style="display: flex; padding: 4px; background: #F2F2EE; border-radius: 10px">
+            <button type="button" role="tab" aria-selected="false" style="height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; color: #121417; font: inherit; font-size: 13px">규칙으로 보기</button>
+            <button type="button" role="tab" aria-selected="true" style="height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: #121417; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700">단어로 보기</button>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #4F5560">단어가 역, 단어를 타고 다음 한자로 갈아탑니다.</p>
+      </div>
+      <div style="overflow-x: auto">
+        <div style="position: relative; width: 860px; height: 500px; margin: 0 auto">
+          <div style="position: absolute; left: 430px; width: 200px; top: 246px; height: 8px; border-radius: 4px; background: #121417"></div>
+          <div style="position: absolute; left: 630px; width: 190px; top: 246px; height: 8px; border-radius: 4px; background: #B8BEC8"></div>
+          <div style="position: absolute; left: 230px; width: 200px; top: 246px; height: 8px; border-radius: 4px; background: #121417"></div>
+          <div style="position: absolute; left: 40px; width: 190px; top: 246px; height: 8px; border-radius: 4px; background: #B8BEC8"></div>
+          <div style="position: absolute; left: 426px; top: 60px; width: 8px; height: 190px; border-radius: 4px; background: #121417"></div>
+          <div style="position: absolute; left: 426px; top: 250px; width: 8px; height: 220px; border-radius: 4px; background: #121417"></div>
+
+          <div style="position: absolute; left: 430px; top: 250px; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 22px; background: #121417; border: 6px solid #FFC93C; box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1">
+            <span class="b-jp" style="font-size: 40px; font-weight: 700">生</span><span style="font-size: 11px; color: #FFC93C">출발역</span>
+          </div>
+
+          <div class="b-w" style="left: 560px; top: 250px; background: #121417; color: #FFFFFF">生活</div>
+          <div class="b-k" style="left: 690px; top: 250px; background: #121417; color: #FFFFFF">活</div>
+          <div class="b-w" style="left: 800px; top: 250px; background: #FFFFFF; border-color: #B8BEC8; color: #4F5560; border-style: dotted">活動</div>
+          <span class="b-lb" style="left: 532px; top: 276px">せいかつ</span>
+          <span class="b-lb" style="left: 676px; top: 276px">활 かつ</span>
+
+          <div class="b-w" style="left: 300px; top: 250px; background: #121417; color: #FFFFFF">学生</div>
+          <div class="b-k" style="left: 170px; top: 250px; background: #121417; color: #FFFFFF">学</div>
+          <div class="b-w" style="left: 66px; top: 250px; background: #FFFFFF; border-color: #B8BEC8; color: #4F5560">学校</div>
+          <span class="b-lb" style="left: 270px; top: 276px">がくせい</span>
+          <span class="b-lb" style="left: 154px; top: 276px">학 がく</span>
+
+          <div class="b-w" style="left: 430px; top: 150px; background: #121417; color: #FFFFFF">先生</div>
+          <div class="b-k" style="left: 430px; top: 60px; background: #121417; color: #FFFFFF">先</div>
+          <span class="b-lb" style="left: 476px; top: 142px">せんせい</span>
+          <span class="b-lb" style="left: 456px; top: 52px">선 せん</span>
+
+          <div class="b-w" style="left: 430px; top: 360px; background: #FFFFFF; box-shadow: 0 0 0 5px #FFC93C">生命</div>
+          <div class="b-k" style="left: 430px; top: 462px; background: #FFFFFF; border-style: dotted">命</div>
+          <span class="b-lb" style="left: 478px; top: 352px; color: #121417; font-weight: 700">せいめい · 배우기 좋은 단어</span>
+          <span class="b-lb" style="left: 456px; top: 454px">명 めい · 아직 모름</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px; color: #4F5560; border-top: 1px solid #ECECE6; padding-top: 12px">
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 30px; height: 18px; border-radius: 999px; background: #121417"></i>아는 단어·한자</span>
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 30px; height: 18px; border-radius: 999px; background: #FFFFFF; border: 3px solid #121417; box-sizing: border-box"></i>학습 중</span>
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 30px; height: 18px; border-radius: 999px; background: #FFFFFF; border: 3px dotted #121417; box-sizing: border-box"></i>아직 모름</span>
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 30px; height: 18px; border-radius: 999px; background: #FFFFFF; border: 3px solid #121417; box-shadow: 0 0 0 3px #FFC93C; box-sizing: border-box"></i>배우기 좋은 단어</span>
+        <span style="display: flex; align-items: center; gap: 8px"><i style="width: 30px; height: 6px; border-radius: 3px; background: #B8BEC8"></i>2단계(흐리게)</span>
+        <span>단어 노선에는 규칙 색을 쓰지 않아요</span>
+      </div>
+    </section>
+
+    <aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <section style="background: #121417; color: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 12px; letter-spacing: 2px; color: #B8BEC8">단어 정보</span>
+          <button type="button" aria-label="生活 발음 듣기" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #3A3F47; background: transparent; color: #FFC93C; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 010 6"></path></svg></button>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+          <span class="b-jp" style="font-size: 54px; font-weight: 700; line-height: 1">生活</span>
+          <span class="b-jp" style="font-size: 24px; font-weight: 700; color: #FFC93C">せいかつ</span>
+        </div>
+        <p style="margin: 0; font-size: 15px; color: #D4D8DF">생활 · 살림 · N4</p>
+        <div style="border-top: 1px dashed #3A3F47; padding-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+          <span style="font-size: 12px; letter-spacing: 2px; color: #B8BEC8">구성 한자와 규칙</span>
+          <div style="display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 24px; font-weight: 700">生</span><span>생 → <b class="b-jp">せい</b></span><span style="margin-left: auto; background: #6741D9" class="b-badge">4</span></div>
+          <div style="display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 24px; font-weight: 700">活</span><span>활 → <b class="b-jp">かつ</b></span><span style="margin-left: auto; display: flex; gap: 4px"><span class="b-badge" style="background: #237032">2</span><span class="b-badge" style="background: #0B7285">H</span></span></div>
+        </div>
+      </section>
+
+      <section style="background: #FFFFFF; border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 18px">배우기 좋은 단어</h2>
+        <p style="margin: 0; font-size: 13px; color: #4F5560">모르는 한자가 딱 하나 들어 있는 단어예요.</p>
+        <div style="display: grid; grid-template-columns: auto auto 1fr; gap: 10px 14px; align-items: baseline">
+          <span class="b-jp" style="font-size: 22px; font-weight: 700">生命</span><span class="b-jp">せいめい</span><span style="font-size: 13px; color: #4F5560">생명 · 命 학습 중</span>
+          <span class="b-jp" style="font-size: 22px; font-weight: 700">発生</span><span class="b-jp">はっせい</span><span style="font-size: 13px; color: #4F5560">발생 · 촉음화</span>
+          <span class="b-jp" style="font-size: 22px; font-weight: 700">生徒</span><span class="b-jp">せいと</span><span style="font-size: 13px; color: #4F5560">학생 · 徒 새 역</span>
+        </div>
+        <button type="button" style="height: 48px; border: 2px solid #121417; border-radius: 12px; background: #FFC93C; color: #121417; font: inherit; font-size: 15px; font-weight: 700">3개 모두 오늘 노선에 추가</button>
+      </section>
+    </aside>
+  </div>
+</div>
+  </div></div>
+
+  <h2 class="sec">스마트폰 <span>390 × 844</span></h2>
+  <div class="phones">
+    <div class="phone"><div class="phone-frame"><div>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F2F2EE; color: #121417; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="background: #121417; color: #FFFFFF; padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div class="b-jp" style="width: 34px; height: 34px; border-radius: 50%; border: 5px solid #FFC93C; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">音</div>
+        <span style="font-size: 13px; color: #B8BEC8">11월 30일 · 연속 <b class="b-num" style="color: #FFFFFF">23</b>일</span>
+      </div>
+      <button type="button" aria-label="검색" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+    </div>
+    <h1 style="margin: 0; font-size: 28px">오늘의 노선</h1>
+    <div style="display: flex; gap: 22px">
+      <div><div class="b-num" style="font-size: 34px; font-weight: 700; line-height: 1">18</div><div style="font-size: 12px; color: #B8BEC8">복습</div></div>
+      <div><div class="b-num" style="font-size: 34px; font-weight: 700; line-height: 1; color: #FFC93C">4</div><div style="font-size: 12px; color: #B8BEC8">새 역(한자)</div></div>
+      <div><div class="b-num" style="font-size: 34px; font-weight: 700; line-height: 1">7</div><div style="font-size: 12px; color: #B8BEC8">분 소요</div></div>
+    </div>
+  </header>
+
+  <section aria-label="오늘의 정차역" style="flex: 1; padding: 20px 22px 0; display: flex; flex-direction: column">
+    <div style="display: grid; grid-template-columns: 30px 1fr; column-gap: 14px">
+      <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 26px; height: 26px; border-radius: 50%; background: #FFC93C; border: 5px solid #121417; box-sizing: border-box"></i><i style="width: 6px; flex: 1; background: #121417"></i></div>
+      <div style="padding-bottom: 14px"><p style="margin: 2px 0 0; font-weight: 700; font-size: 16px">복습 18개</p><p style="margin: 0; font-size: 12px; color: #4F5560">지금 정차 중 · 3호선 집중 문항 3개</p></div>
+
+      <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 26px; height: 26px; border-radius: 7px; background: #FFFFFF; border: 4px solid #121417; box-sizing: border-box"></i><i style="width: 6px; flex: 1; background: #DADAD3"></i></div>
+      <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 30px; font-weight: 700; line-height: 1">港</span><span style="font-size: 14px">항 → <b class="b-jp">こう</b></span><span style="margin-left: auto; display: flex; gap: 4px"><span class="b-badge" style="background: #6741D9">4</span><span class="b-badge" style="background: #0B7285">H</span></span></div>
+
+      <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: #FFFFFF; border: 5px solid #C92A2A; box-sizing: border-box"></i><i style="width: 6px; flex: 1; background: #DADAD3"></i></div>
+      <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 30px; font-weight: 700; line-height: 1">浸</span><span style="font-size: 14px">침 → <b class="b-jp">?</b></span><span style="margin-left: auto"><span class="b-badge" style="background: #C92A2A">5</span></span></div>
+
+      <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: #FFFFFF; border: 5px solid #8A9099; box-sizing: border-box"></i><i style="width: 6px; flex: 1; background: #DADAD3"></i></div>
+      <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 30px; font-weight: 700; line-height: 1">透</span><span style="font-size: 14px">투 → <b class="b-jp">?</b></span><span style="margin-left: auto; font-size: 12px; color: #4F5560">참고 규칙</span></div>
+
+      <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: #FFFFFF; border: 5px solid #C92A2A; box-sizing: border-box"></i><i style="width: 6px; flex: 1; background: #DADAD3"></i></div>
+      <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 30px; font-weight: 700; line-height: 1">湾</span><span style="font-size: 14px">만 → <b class="b-jp">?</b></span><span style="margin-left: auto"><span class="b-badge" style="background: #C92A2A">5</span></span></div>
+
+      <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 22px; height: 22px; margin-top: 2px; border-radius: 5px; background: #121417"></i></div>
+      <div><p style="margin: 2px 0 0; font-size: 14px; color: #4F5560">도착 · 오늘 결과 보기</p></div>
+    </div>
+
+    <button type="button" style="margin-top: 18px; height: 56px; border: 0; border-radius: 12px; background: #FFC93C; color: #121417; font: inherit; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">승차하기 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+
+    <div style="margin-top: 14px; background: #FFF4D6; border: 2px solid #121417; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+      <span class="b-badge" style="background: #1864AB; min-width: 34px; height: 34px; font-size: 16px">3</span>
+      <p style="margin: 0; font-size: 13px; flex: 1"><b>3호선 지연</b> · 받침 ㅂ → う 정답률 <b class="b-num">62%</b></p>
+    </div>
+  </section>
+
+  <nav aria-label="하단 메뉴" style="height: 76px; margin-top: 16px; background: #121417; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; font-weight: 700; color: #FFC93C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>오늘</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 17h16M9 3v18"></path></svg>노선도</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>노선 안내</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>정복 지도</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>더보기</a>
+  </nav>
+</div>
+    </div></div><div class="phone-cap">홈 · 오늘의 노선</div></div>
+    <div class="phone"><div class="phone-frame"><div>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F2F2EE; color: #121417; font-family: 'IBM Plex Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <header style="background: #121417; color: #FFFFFF; padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 22px">노선도</h1>
+      <button type="button" aria-label="역 검색" style="width: 44px; height: 44px; border: 0; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; margin-right: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+    </div>
+    <div role="tablist" aria-label="탐색 보기" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #23262B; border-radius: 10px">
+      <button type="button" role="tab" aria-selected="true" style="height: 38px; border: 0; border-radius: 7px; background: #FFC93C; color: #121417; font: inherit; font-size: 14px; font-weight: 700">규칙으로 보기</button>
+      <button type="button" role="tab" aria-selected="false" style="height: 38px; border: 0; border-radius: 7px; background: transparent; color: #D4D8DF; font: inherit; font-size: 14px">단어로 보기</button>
+    </div>
+  </header>
+
+  <div role="tablist" aria-label="노선 선택" style="display: flex; gap: 8px; padding: 14px 18px 4px">
+    <button type="button" role="tab" aria-selected="true" style="height: 40px; padding: 0 12px 0 8px; border: 2px solid #6741D9; border-radius: 999px; background: #6741D9; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px"><span class="b-badge" style="background: #FFFFFF; color: #6741D9">4</span>받침 ㅇ → う·い</button>
+    <button type="button" role="tab" aria-selected="false" style="height: 40px; padding: 0 12px 0 8px; border: 2px solid #0B7285; border-radius: 999px; background: #FFFFFF; color: #0B7285; font: inherit; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px"><span class="b-badge" style="background: #0B7285">H</span>초성 ㅎ</button>
+  </div>
+  <p style="margin: 4px 18px 0; font-size: 12px; color: #4F5560">港을 지나는 노선 2개 · 적중률과 내 정답률은 노선 안내에서</p>
+
+  <section aria-label="4호선 정차역" style="padding: 14px 18px 0; display: grid; grid-template-columns: 34px 1fr; column-gap: 12px">
+    <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 24px; height: 24px; border-radius: 50%; background: #6741D9; border: 5px solid #6741D9; box-sizing: border-box"></i><i style="width: 8px; flex: 1; background: #6741D9"></i></div>
+    <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 28px; font-weight: 700; line-height: 1">公</span><span style="font-size: 14px">공 → <b class="b-jp">こう</b></span><span style="margin-left: auto; font-size: 12px; color: #4F5560">익숙함</span></div>
+
+    <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 8px; height: 4px; background: #6741D9"></i><i style="width: 24px; height: 24px; border-radius: 50%; background: #6741D9; border: 5px solid #6741D9; box-sizing: border-box"></i><i style="width: 8px; flex: 1; background: #6741D9"></i></div>
+    <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 28px; font-weight: 700; line-height: 1">生</span><span style="font-size: 14px">생 → <b class="b-jp">せい</b></span><span style="margin-left: auto; font-size: 12px; color: #4F5560">익숙함</span></div>
+
+    <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 8px; height: 4px; background: #6741D9"></i><i style="width: 34px; height: 34px; border-radius: 9px; background: #121417; border: 5px solid #FFC93C; box-sizing: border-box"></i><i style="width: 8px; flex: 1; background: #6741D9"></i></div>
+    <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 32px; font-weight: 700; line-height: 1">港</span><div style="font-size: 14px; line-height: 1.3">항 → <b class="b-jp">こう</b><br><span style="font-size: 12px; color: #4F5560">오늘의 환승역</span></div><span style="margin-left: auto; display: flex; gap: 4px"><span class="b-badge" style="background: #6741D9">4</span><span class="b-badge" style="background: #0B7285">H</span></span></div>
+
+    <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 8px; height: 4px; background: #6741D9"></i><i style="width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 5px solid #6741D9; box-sizing: border-box"></i><i style="width: 8px; flex: 1; background: #6741D9"></i></div>
+    <div style="padding-bottom: 14px; display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 28px; font-weight: 700; line-height: 1">京</span><span style="font-size: 14px">경 → <b class="b-jp">きょう</b></span><span style="margin-left: auto; font-size: 12px; color: #4F5560">학습 중</span></div>
+
+    <div style="display: flex; flex-direction: column; align-items: center"><i style="width: 8px; height: 4px; background: #6741D9"></i><i style="width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF; border: 5px dotted #6741D9; box-sizing: border-box"></i></div>
+    <div style="display: flex; align-items: center; gap: 10px"><span class="b-jp" style="font-size: 28px; font-weight: 700; line-height: 1">鉱</span><span style="font-size: 14px">광 → <b class="b-jp">こう</b></span><span style="margin-left: auto; font-size: 12px; color: #4F5560">아직 모름</span></div>
+  </section>
+
+  <section aria-label="역 정보 미리 보기" style="position: absolute; left: 0; right: 0; bottom: 76px; background: #FFFFFF; border-radius: 20px 20px 0 0; box-shadow: 0 -8px 24px rgba(18,20,23,.12); padding: 10px 18px 16px; display: flex; flex-direction: column; gap: 10px">
+    <i style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #DADAD3"></i>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span class="b-jp" style="font-size: 40px; font-weight: 700; line-height: 1">港</span>
+      <div style="flex: 1; font-size: 13px; line-height: 1.5"><b style="font-size: 15px">항구 항 · <span class="b-jp">こう</span></b><br><span style="color: #4F5560">출발 단어 <span class="b-jp">空港 · 港湾 · 出港</span></span></div>
+      <a href="#" style="min-height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 700">역 정보</a>
+    </div>
+  </section>
+
+  <nav aria-label="하단 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #121417; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg>오늘</a>
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; font-weight: 700; color: #FFC93C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 17h16M9 3v18"></path></svg>노선도</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>노선 안내</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>정복 지도</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #D4D8DF"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>더보기</a>
+  </nav>
+</div>
+    </div></div><div class="phone-cap">노선도 · 규칙으로 보기</div></div>
+    <div class="phone"><div class="phone-frame"><div>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F2F2EE; color: #121417; font-family: 'IBM Plex Sans KR', sans-serif; padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 10px">
+    <button type="button" aria-label="학습 닫기" style="width: 44px; height: 44px; border: 0; background: transparent; color: #121417; display: flex; align-items: center; justify-content: center; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div style="flex: 1; display: flex; gap: 3px" aria-label="22문항 중 9번째">
+      <i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #121417"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #FFC93C"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #DADAD3"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #DADAD3"></i><i style="flex: 1; height: 8px; border-radius: 2px; background: #DADAD3"></i>
+    </div>
+    <span class="b-num" style="font-size: 14px; font-weight: 700">9/22</span>
+  </header>
+
+  <section style="background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 2px solid #121417">
+    <div style="background: #121417; color: #FFFFFF; padding: 10px 16px; display: flex; justify-content: space-between; font-size: 13px"><span>다음 역의 읽기는?</span><span style="color: #FFC93C">처음 보는 단어</span></div>
+    <div style="padding: 18px 16px 16px; display: flex; justify-content: center; gap: 26px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span class="b-jp" style="font-size: 76px; font-weight: 700; line-height: 1">出</span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px"><span class="b-badge" style="background: #237032">2</span>출</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px"><span class="b-jp" style="font-size: 76px; font-weight: 700; line-height: 1">港</span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px"><span class="b-badge" style="background: #6741D9">4</span><span class="b-badge" style="background: #0B7285">H</span>항</span></div>
+    </div>
+  </section>
+
+  <div role="radiogroup" aria-label="보기" style="display: flex; flex-direction: column; gap: 10px">
+    <button type="button" role="radio" aria-checked="true" style="height: 58px; border: 0; border-radius: 12px; background: #121417; color: #FFFFFF; display: flex; align-items: center; gap: 14px; padding: 0 16px; font: inherit"><span class="b-num" style="width: 30px; height: 30px; border-radius: 50%; background: #FFC93C; color: #121417; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><span class="b-jp" style="font-size: 20px; font-weight: 700">しゅっこう</span><span style="margin-left: auto; font-size: 13px; color: #FFC93C; font-weight: 700">정답</span></button>
+    <button type="button" role="radio" aria-checked="false" style="height: 58px; border: 1px solid #DADAD3; border-radius: 12px; background: #FFFFFF; color: #121417; display: flex; align-items: center; gap: 14px; padding: 0 16px; font: inherit"><span class="b-num" style="width: 30px; height: 30px; border-radius: 50%; background: #F2F2EE; display: flex; align-items: center; justify-content: center; font-weight: 700">2</span><span class="b-jp" style="font-size: 20px">しゅつこう</span><span style="margin-left: auto; font-size: 12px; color: #4F5560">촉음화 안 함</span></button>
+    <button type="button" role="radio" aria-checked="false" style="height: 58px; border: 1px solid #DADAD3; border-radius: 12px; background: #FFFFFF; color: #121417; display: flex; align-items: center; gap: 14px; padding: 0 16px; font: inherit"><span class="b-num" style="width: 30px; height: 30px; border-radius: 50%; background: #F2F2EE; display: flex; align-items: center; justify-content: center; font-weight: 700">3</span><span class="b-jp" style="font-size: 20px">しゅこう</span><span style="margin-left: auto; font-size: 12px; color: #4F5560">받침 탈락</span></button>
+    <button type="button" role="radio" aria-checked="false" style="height: 58px; border: 1px solid #DADAD3; border-radius: 12px; background: #FFFFFF; color: #121417; display: flex; align-items: center; gap: 14px; padding: 0 16px; font: inherit"><span class="b-num" style="width: 30px; height: 30px; border-radius: 50%; background: #F2F2EE; display: flex; align-items: center; justify-content: center; font-weight: 700">4</span><span class="b-jp" style="font-size: 20px">しゅっごう</span><span style="margin-left: auto; font-size: 12px; color: #4F5560">탁음 혼동</span></button>
+  </div>
+
+  <section style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+    <p style="margin: 0; font-size: 13px; font-weight: 700">환승 경로</p>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px">
+      <span class="b-badge" style="background: #237032">2</span><span>출 → <b class="b-jp">しゅつ</b></span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F5560" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      <span style="background: #121417; color: #FFC93C; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700">촉음화 つ+こ → っこ</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px"><span class="b-badge" style="background: #6741D9">4</span><span>항 → <b class="b-jp">こう</b></span></div>
+  </section>
+
+  <button type="button" style="margin-top: auto; height: 56px; border: 0; border-radius: 12px; background: #FFC93C; color: #121417; font: inherit; font-size: 17px; font-weight: 700">다음 역으로</button>
+</div>
+    </div></div><div class="phone-cap">읽기 추측 퀴즈 · 오답 유형 꼬리표</div></div>
+  </div>
+</div>
+</body>
+</html>

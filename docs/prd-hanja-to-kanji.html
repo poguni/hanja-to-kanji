@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한자음으로 읽는 일본어 (Hanja to Kanji): 제품 기획서(PRD)</title>
+<style>
+:root{--bg:#fafaf8;--panel:#f1f0ec;--text:#1f2328;--muted:#656d76;--line:#dcdad3;--accent:#2f6fed;--accent-bg:#e6eefe;--code:#eceae4;--star:#d98a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17181a;--panel:#1f2124;--text:#e6e6e3;--muted:#9aa0a6;--line:#33363a;--accent:#7aa2ff;--accent-bg:#26324d;--code:#2a2c30;--star:#f0b43c}}
+:root[data-theme=dark]{--bg:#17181a;--panel:#1f2124;--text:#e6e6e3;--muted:#9aa0a6;--line:#33363a;--accent:#7aa2ff;--accent-bg:#26324d;--code:#2a2c30;--star:#f0b43c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+#side{position:fixed;inset:0 auto 0 0;width:300px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;transition:transform .2s}
+.side-top{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.side-top h2{font-size:15px;margin:0 0 10px;line-height:1.4}
+#q{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;font-size:14px}
+.dl{display:flex;gap:6px;margin-top:10px}
+.dl a{flex:1;text-align:center;font-size:13px;padding:6px 4px;border:1px solid var(--line);border-radius:8px;color:var(--text);text-decoration:none;background:var(--bg)}
+.dl a:hover{border-color:var(--accent);color:var(--accent)}
+#nav{overflow-y:auto;padding:8px 8px 40px;flex:1}
+.grp{margin:2px 0}
+.grp-h{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;color:var(--text);font:inherit;font-size:14px;font-weight:700;padding:8px;border-radius:6px;cursor:pointer;text-align:left}
+.grp-h.static{cursor:default;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.grp-h a{color:inherit;text-decoration:none;flex:1}
+.grp-h:hover:not(.static){background:var(--accent-bg)}
+.chev{transition:transform .15s;color:var(--muted)}
+.grp:not(.open) .chev{transform:rotate(-90deg)}
+.grp:not(.open) ul{display:none}
+.grp ul{list-style:none;margin:0 0 6px;padding:0}
+.grp li a{display:block;padding:5px 10px 5px 18px;font-size:13px;line-height:1.45;color:var(--muted);text-decoration:none;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+.grp li a:hover{color:var(--text);background:var(--accent-bg)}
+.grp li a.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-bg);font-weight:600}
+li.hide{display:none}
+main{margin-left:300px;padding:40px 32px 120px}
+article{max-width:820px;margin:0 auto}
+h1{font-size:28px;line-height:1.35;margin:1.6em 0 .6em;padding-bottom:.3em;border-bottom:2px solid var(--line)}
+article>h1:first-child{margin-top:0}
+h2{font-size:21px;margin:2em 0 .6em}
+h3{font-size:18px;margin:2em 0 .5em;padding:10px 14px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;line-height:1.5}
+blockquote{margin:1em 0;padding:.4em 1em;border-left:4px solid var(--line);color:var(--muted);background:var(--panel);border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:.9em}
+hr{border:0;border-top:1px solid var(--line);margin:2.5em 0}
+ul,ol{padding-left:1.4em}
+li{margin:.2em 0}
+.stars{color:var(--star);letter-spacing:1px;font-weight:700}
+#menu,#top{position:fixed;z-index:30;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;cursor:pointer;font-size:16px}
+#menu{display:none;top:12px;left:12px;width:42px;height:42px}
+#top{right:16px;bottom:16px;width:42px;height:42px;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;cursor:pointer;padding:6px 8px;font-size:13px;margin-left:6px}
+#scrim{display:none}
+@media (max-width:900px){
+ #side{transform:translateX(-100%);width:min(320px,86vw)}
+ body.open #side{transform:none}
+ body.open #scrim{display:block;position:fixed;inset:0;background:#0006;z-index:15}
+ #menu{display:block}
+ body.open #menu{display:none}
+ main{margin-left:0;padding:70px 16px 100px}
+ h1{font-size:23px}
+}
+@media print{#side,#menu,#top{display:none}main{margin:0}}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0;font-size:inherit}
+</style>
+</head>
+<body>
+<button id="menu" aria-label="목차 열기">☰</button>
+<div id="scrim"></div>
+<aside id="side">
+ <div class="side-top">
+  <h2>한자음으로 읽는 일본어 PRD v0.3 <button id="theme" title="테마 전환">🌓</button></h2>
+  <input id="q" type="search" placeholder="목차 검색 (예: SRS, 규칙, 그래프)" aria-label="목차 검색">
+  <div class="dl">
+   <a href="prd-hanja-to-kanji.md" download="prd-hanja-to-kanji.md">⬇ MD</a>
+   <a id="dlhtml" href="prd-hanja-to-kanji.html" download="prd-hanja-to-kanji.html">⬇ HTML</a>
+  </div>
+ </div>
+ <nav id="nav"><div class="grp"><button class="grp-h" aria-expanded="false"><a href="#변경-이력">변경 이력</a></button><ul></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#1-개요">1. 개요</a><span class=chev>▾</span></button><ul><li><a href="#1-1-배경">1.1 배경</a></li><li><a href="#1-2-목표">1.2 목표</a></li><li><a href="#1-3-차별점">1.3 차별점</a></li><li><a href="#1-4-범위에서-제외하는-것-non-goals">1.4 범위에서 제외하는 것 (Non-goals)</a></li></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#2-사용자와-사용-시나리오">2. 사용자와 사용 시나리오</a><span class=chev>▾</span></button><ul><li><a href="#2-1-주-사용자">2.1 주 사용자</a></li><li><a href="#2-2-인터뷰로-확정한-요구사항">2.2 인터뷰로 확정한 요구사항</a></li><li><a href="#2-3-대표-시나리오">2.3 대표 시나리오</a></li></ul></div><div class="grp"><button class="grp-h" aria-expanded="false"><a href="#3-전체-사용-흐름">3. 전체 사용 흐름</a></button><ul></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#4-기능-요구사항">4. 기능 요구사항</a><span class=chev>▾</span></button><ul><li><a href="#f1-오늘의-학습-홈-p0">F1. 오늘의 학습(홈) (P0)</a></li><li><a href="#f2-수준-진단-테스트-p0-추천-1">F2. 수준 진단 테스트 (P0, 추천 1)</a></li><li><a href="#f3-srs-복습-엔진-p0">F3. SRS 복습 엔진 (P0)</a></li><li><a href="#f4-한자-상세와-탐색-규칙으로-보기-단어로-보기-p0-추천-5">F4. 한자 상세와 탐색: 규칙으로 보기·단어로 보기 (P0, 추천 5)</a></li><li><a href="#f5-음부-성부-가족-p0-추천-2">F5. 음부(성부) 가족 (P0, 추천 2)</a></li><li><a href="#f6-대응-규칙-카드와-적중률-p0">F6. 대응 규칙 카드와 적중률 (P0)</a></li><li><a href="#f7-읽기-추측-퀴즈와-규칙-기반-오답-보기-p0-추천-3">F7. 읽기 추측 퀴즈와 규칙 기반 오답 보기 (P0, 추천 3)</a></li><li><a href="#f8-다음에-배우기-좋은-단어-추천-p0-추천-4">F8. 다음에 배우기 좋은 단어 추천 (P0, 추천 4)</a></li><li><a href="#f9-뜻이-다른-한자어-목록-p0">F9. 뜻이 다른 한자어 목록 (P0)</a></li><li><a href="#f10-jlpt-정복-지도-p0">F10. JLPT 정복 지도 (P0)</a></li><li><a href="#f11-규칙별-약점-대시보드-p1-추천-6">F11. 규칙별 약점 대시보드 (P1, 추천 6)</a></li><li><a href="#f12-촉음화-연탁-규칙-카드-p1-추천-7">F12. 촉음화·연탁 규칙 카드 (P1, 추천 7)</a></li><li><a href="#f13-자형-비교-p1-추천-8">F13. 자형 비교 (P1, 추천 8)</a></li><li><a href="#f14-예문-후리가나-자동-조절-p1-추천-9">F14. 예문 후리가나 자동 조절 (P1, 추천 9)</a></li><li><a href="#f15-연속-학습일과-학습-히트맵-p2-추천-10">F15. 연속 학습일과 학습 히트맵 (P2, 추천 10)</a></li><li><a href="#f16-착각-문장-퀴즈-p2-추천-11">F16. 착각 문장 퀴즈 (P2, 추천 11)</a></li><li><a href="#f17-발음-듣기-tts-p0">F17. 발음 듣기(TTS) (P0)</a></li><li><a href="#f18-설정-저장-내보내기-p0">F18. 설정·저장·내보내기 (P0)</a></li><li><a href="#f19-테마-전환-p1-v0-3">F19. 테마 전환 (P1, v0.3)</a></li></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#5-한국-한자음-일본-음독-대응-규칙">5. 한국 한자음 ↔ 일본 음독 대응 규칙</a><span class=chev>▾</span></button><ul><li><a href="#5-1-설계-원칙">5.1 설계 원칙</a></li><li><a href="#5-2-받침-규칙-가장-신뢰도가-높아-먼저-배움">5.2 받침 규칙 (가장 신뢰도가 높아 먼저 배움)</a></li><li><a href="#5-3-초성-규칙">5.3 초성 규칙</a></li><li><a href="#5-4-모음-규칙-적중률이-상대적으로-낮아-참고용">5.4 모음 규칙 (적중률이 상대적으로 낮아 참고용)</a></li><li><a href="#5-5-결합-규칙-촉음화-연탁-f12">5.5 결합 규칙: 촉음화·연탁 (F12)</a></li><li><a href="#5-6-규칙-학습-경로">5.6 규칙 학습 경로</a></li></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#6-데이터-설계">6. 데이터 설계</a><span class=chev>▾</span></button><ul><li><a href="#6-1-데이터-출처와-라이선스">6.1 데이터 출처와 라이선스</a></li><li><a href="#6-2-데이터-빌드-파이프라인-오프라인-python">6.2 데이터 빌드 파이프라인 (오프라인, Python)</a></li><li><a href="#6-3-규칙-판정과-적중률-계산">6.3 규칙 판정과 적중률 계산</a></li><li><a href="#6-4-음부-가족-생성">6.4 음부 가족 생성</a></li></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#7-srs-알고리즘">7. SRS 알고리즘</a><span class=chev>▾</span></button><ul><li><a href="#7-1-단계와-간격">7.1 단계와 간격</a></li><li><a href="#7-2-하루-학습량-조절">7.2 하루 학습량 조절</a></li><li><a href="#7-3-확장-여지">7.3 확장 여지</a></li></ul></div><div class="grp"><button class="grp-h" aria-expanded="false"><a href="#8-4지선다-오답-보기-생성-알고리즘">8. 4지선다 오답 보기 생성 알고리즘</a></button><ul></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#9-학습-기록-데이터-모델">9. 학습 기록 데이터 모델</a><span class=chev>▾</span></button><ul><li><a href="#9-1-저장소-키-구성">9.1 저장소 키 구성</a></li><li><a href="#9-2-내보내기-json-구조">9.2 내보내기 JSON 구조</a></li></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#10-기술-스택">10. 기술 스택</a><span class=chev>▾</span></button><ul><li><a href="#10-1-폴더-구조-안">10.1 폴더 구조(안)</a></li></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#11-테마-시스템-v0-3">11. 테마 시스템 (v0.3)</a><span class=chev>▾</span></button><ul><li><a href="#11-1-구조">11.1 구조</a></li><li><a href="#11-2-테마별-문구-표">11.2 테마별 문구 표</a></li><li><a href="#11-3-색-인코딩-규칙">11.3 색 인코딩 규칙</a></li><li><a href="#11-4-테마-전용-부품">11.4 테마 전용 부품</a></li><li><a href="#11-5-탐색-그림-배치-규칙">11.5 탐색 그림 배치 규칙</a></li><li><a href="#11-6-글꼴">11.6 글꼴</a></li><li><a href="#11-7-테마-일관성-점검-목록">11.7 테마 일관성 점검 목록</a></li></ul></div><div class="grp"><button class="grp-h" aria-expanded="false"><a href="#12-화면-구성">12. 화면 구성</a></button><ul></ul></div><div class="grp"><button class="grp-h" aria-expanded="false"><a href="#13-비기능-요구사항">13. 비기능 요구사항</a></button><ul></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#14-개발-단계-마일스톤">14. 개발 단계 (마일스톤)</a><span class=chev>▾</span></button><ul><li><a href="#m0-데이터-파이프라인">M0. 데이터 파이프라인</a></li><li><a href="#m1-학습-핵심-mvp">M1. 학습 핵심 (MVP)</a></li><li><a href="#m2-진단과-지도">M2. 진단과 지도</a></li><li><a href="#m3-네트워크-탐색">M3. 네트워크 탐색</a></li><li><a href="#m4-2차-버전-p1">M4. 2차 버전(P1)</a></li><li><a href="#m5-다듬기-p2">M5. 다듬기(P2)</a></li></ul></div><div class="grp"><button class="grp-h" aria-expanded="false"><a href="#15-위험-요소와-대응">15. 위험 요소와 대응</a></button><ul></ul></div><div class="grp"><button class="grp-h" aria-expanded="false"><a href="#16-성공-지표-개인-사용-기준">16. 성공 지표 (개인 사용 기준)</a></button><ul></ul></div><div class="grp open"><button class="grp-h" aria-expanded="true"><a href="#17-결정된-사항과-남은-확인-사항">17. 결정된 사항과 남은 확인 사항</a><span class=chev>▾</span></button><ul><li><a href="#17-1-결정된-사항-v0-3">17.1 결정된 사항 (v0.3)</a></li><li><a href="#17-2-개발-시작-시-확인할-사항">17.2 개발 시작 시 확인할 사항</a></li></ul></div></nav>
+</aside>
+<main><article id="doc"><h1 id="한자음으로-읽는-일본어-hanja-to-kanji-제품-기획서-prd">한자음으로 읽는 일본어 (Hanja to Kanji): 제품 기획서(PRD)</h1>
+<blockquote>
+<p>한국 한자음으로 푸는 일본어 어휘 네트워크</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>문서 버전</td>
+<td>v0.3</td>
+</tr>
+<tr>
+<td>작성일</td>
+<td>2026-11-30</td>
+</tr>
+<tr>
+<td>앱 이름</td>
+<td><strong>한자음으로 읽는 일본어 (Hanja to Kanji)</strong></td>
+</tr>
+<tr>
+<td>형태</td>
+<td>단일 HTML 웹 앱(데이터 JSON 별도), GitHub Pages 배포, 개인 전용(로그인 없음)</td>
+</tr>
+<tr>
+<td>테마</td>
+<td>기본: <strong>음운 노선도</strong>(시안 B) · 선택: <strong>한자 별자리</strong>(시안 C)</td>
+</tr>
+<tr>
+<td>관련 문서</td>
+<td><code>design/DESIGN.md</code>(디자인 가이드), <code>design/concept-b-transit-map.html</code>, <code>design/concept-c-constellation.html</code></td>
+</tr>
+<tr>
+<td>원 아이디어</td>
+<td>Claude 제안 아이디어 3-7 "일본어·어휘: 한국 한자음으로 푸는 일본어 어휘 네트워크"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="변경-이력">변경 이력</h2>
+<table>
+<thead>
+<tr>
+<th>버전</th>
+<th>날짜</th>
+<th>주요 변경</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.1</td>
+<td>2026-11-30</td>
+<td>최초 작성. 사용자 인터뷰 결과와 유사 앱 조사에서 나온 추천 기능 11개(우선순위 높음 1~5, 중간 6~9, 낮음 10~11)를 모두 반영</td>
+</tr>
+<tr>
+<td>v0.2</td>
+<td>2026-11-30</td>
+<td>앱 이름 확정: 가칭 "한자다리(KanjiBridge)" → <strong>한자음으로 읽는 일본어 (Hanja to Kanji)</strong>. 백업 파일명, 저장소 키, 폴더 이름을 새 이름에 맞춰 변경</td>
+</tr>
+<tr>
+<td>v0.3</td>
+<td>2026-11-30</td>
+<td>테마 시스템 추가: 기본 테마 B "음운 노선도", 선택 테마 C "한자 별자리"(F19, 11장). 탐색 화면을 "규칙으로 보기·단어로 보기" 두 보기로 정리하고 노선도 자동 배치 규칙 추가(F4, 11.5절). 오답 유형 꼬리표를 두 테마 공통 기능으로 지정(F7). 색 인코딩 규칙, 메뉴 구성 통일, 마일스톤·위험 요소 갱신. 장 번호 11~16 → 12~17</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-개요">1. 개요</h2>
+<h3 id="1-1-배경">1.1 배경</h3>
+<p>한국어 화자는 일본어 한자어를 배울 때 큰 이점이 있습니다. 한국 한자음과 일본 음독은 같은 중국 중고음에서 갈라져 나와 규칙적으로 대응합니다.</p>
+<ul>
+<li>받침 ㄱ → く/き: 學 학 → がく, 石 석 → せき</li>
+<li>받침 ㄹ → つ/ち: 發 발 → はつ, 一 일 → いち</li>
+<li>받침 ㅂ → う(장음): 法 법 → ほう, 十 십 → じゅう</li>
+<li>받침 ㅇ → う/い(장음): 公 공 → こう, 生 생 → せい</li>
+<li>받침 ㄴ·ㅁ → ん: 山 산 → さん, 三 삼 → さん</li>
+</ul>
+<p>그런데 기존 한국어 일본어 앱은 한국 한자음과 일본 음독을 <strong>나란히 보여 주기만</strong> 할 뿐, 이 대응을 규칙으로 가르치거나 모르는 단어의 읽기를 추측하는 연습을 시키지 않습니다. 또 한자를 낱개로 외우게 할 뿐, 같은 한자나 같은 음부를 공유하는 단어를 그물처럼 넓혀 가는 경험은 주지 않습니다.</p>
+<h3 id="1-2-목표">1.2 목표</h3>
+<ul>
+<li>한국 한자음을 실마리로 <strong>처음 보는 한자어의 음독을 추측하는 능력</strong>을 기릅니다.</li>
+<li>같은 한자·같은 음부를 공유하는 어휘를 그래프로 탐색하며 어휘를 넓힙니다.</li>
+<li>하루 5~10분, 간격 반복(SRS)으로 상용한자 2,136자와 핵심 어휘를 N5부터 N1까지 다시 다집니다.</li>
+<li>이미 아는 한자는 진단 테스트로 건너뛰어, N1을 오래전에 딴 사용자도 지루하지 않게 합니다.</li>
+<li>한국어와 뜻이 다른 한자어(勉強, 大丈夫, 結構 등)를 따로 모아 오용을 막습니다.</li>
+</ul>
+<h3 id="1-3-차별점">1.3 차별점</h3>
+<table>
+<thead>
+<tr>
+<th>비교 대상</th>
+<th>기존 앱</th>
+<th>한자음으로 읽는 일본어</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한국 한자음</td>
+<td>참고 정보로 옆에 표시</td>
+<td>대응 <strong>규칙 카드</strong>와 <strong>적중률</strong>, 규칙 기반 읽기 추측 퀴즈</td>
+</tr>
+<tr>
+<td>어휘 확장</td>
+<td>한자별 예시 단어 목록</td>
+<td>같은 한자·같은 음부로 연결된 <strong>어휘 그래프</strong></td>
+</tr>
+<tr>
+<td>아는 항목 처리</td>
+<td>처음부터 순서대로 학습(WaniKani 등)</td>
+<td><strong>수준 진단 테스트</strong>로 건너뛰기</td>
+</tr>
+<tr>
+<td>퀴즈 오답 보기</td>
+<td>무작위</td>
+<td>장음·탁음·촉음처럼 <strong>규칙상 헷갈리는 보기</strong></td>
+</tr>
+<tr>
+<td>약점 분석</td>
+<td>한자 단위</td>
+<td><strong>규칙 단위</strong> 오답률</td>
+</tr>
+<tr>
+<td>화면 표현</td>
+<td>목록과 카드</td>
+<td>규칙을 <strong>지하철 노선도</strong>로(기본 테마), 어휘를 <strong>별자리</strong>로(선택 테마) 보여 주는 두 가지 테마</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-4-범위에서-제외하는-것-non-goals">1.4 범위에서 제외하는 것 (Non-goals)</h3>
+<ul>
+<li>로그인, 회원가입, 서버 백엔드, 클라우드 자동 동기화(기기 간 이동은 JSON 파일로 함)</li>
+<li>손글씨 입력, 획순 판정</li>
+<li>문법·회화·청해 학습</li>
+<li>훈독 중심 학습(훈독은 정보로 보여 주지만 퀴즈의 주 대상은 음독)</li>
+<li>직접 입력식 답안(1차 범위는 4지선다 객관식만)</li>
+<li>고저 악센트 표시(브라우저 TTS 발음만 제공)</li>
+</ul>
+<hr />
+<h2 id="2-사용자와-사용-시나리오">2. 사용자와 사용 시나리오</h2>
+<h3 id="2-1-주-사용자">2.1 주 사용자</h3>
+<ul>
+<li><strong>본인(개발자 겸 유일한 사용자)</strong>: JLPT N1을 오래전에 땄지만 지금은 실력이 많이 녹슨 상태입니다. N5부터 N1까지 폭넓게 다시 공부하려 합니다. PC와 스마트폰을 비슷하게 쓰고, 하루 5~10분씩 짧게 공부하는 것을 선호합니다.</li>
+</ul>
+<h3 id="2-2-인터뷰로-확정한-요구사항">2.2 인터뷰로 확정한 요구사항</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>결정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수준</td>
+<td>N1 보유(오래전), N5~N1 전체 복습</td>
+</tr>
+<tr>
+<td>첫 화면</td>
+<td>오늘의 학습·퀴즈</td>
+</tr>
+<tr>
+<td>하루 학습량</td>
+<td>5~10분: 새 한자 3~5개와 복습 위주</td>
+</tr>
+<tr>
+<td>복습 방식</td>
+<td>간격 반복(SRS) 자동 출제</td>
+</tr>
+<tr>
+<td>퀴즈 형식</td>
+<td>4지선다 객관식</td>
+</tr>
+<tr>
+<td>데이터 범위</td>
+<td>상용한자 2,136자 전체와 빈도 상위 어휘</td>
+</tr>
+<tr>
+<td>기기</td>
+<td>PC와 스마트폰 모두(반응형)</td>
+</tr>
+<tr>
+<td>기록 저장</td>
+<td>브라우저 저장과 JSON 내보내기·가져오기</td>
+</tr>
+<tr>
+<td>1차 범위</td>
+<td>단어 그래프, 대응 규칙 카드와 읽기 추측 퀴즈, 뜻이 다른 한자어, JLPT 정복 지도 모두</td>
+</tr>
+<tr>
+<td>음성</td>
+<td>브라우저 내장 TTS</td>
+</tr>
+<tr>
+<td>예외 규칙</td>
+<td>규칙 적중률을 표시하고 예외 한자를 따로 모음</td>
+</tr>
+<tr>
+<td>뜻 표기</td>
+<td>한국어 우선(없으면 영어)</td>
+</tr>
+<tr>
+<td>테마 (v0.3)</td>
+<td>기본은 B 음운 노선도, 설정에서 C 한자 별자리로 전환</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-3-대표-시나리오">2.3 대표 시나리오</h3>
+<p><strong>첫날</strong>
+1. GitHub Pages 주소로 앱을 엽니다. 처음이라 <strong>수준 진단 테스트</strong> 안내가 나옵니다.
+2. 급수별 표본 한자 4지선다를 10분 정도 풉니다. N5·N4는 거의 다 맞히고, N3은 80%, N2는 60%, N1은 35%를 맞힙니다.
+3. 결과에 따라 N5·N4 한자 전체와 N3·N2에서 맞힌 한자가 '이미 앎'으로 표시됩니다. <strong>JLPT 정복 지도</strong>가 첫날부터 꽤 칠해집니다.</p>
+<p><strong>평일 출근길(스마트폰, 7분)</strong>
+1. 앱을 열면 <strong>오늘의 학습</strong> 화면에 "복습 18개 · 새 한자 4개 · 예상 7분"이 보입니다.
+2. 복습 18개를 4지선다로 풉니다. 「協力」의 보기 きょうりょく / きょりょく / きょうりき / こうりょく 중에서 장음 여부를 고민하다 맞힙니다.
+3. 새 한자 「港」를 배웁니다. 한국 한자음 '항'이 보이고 "<strong>받침 ㅇ → う(장음)</strong>", "<strong>초성 ㅎ → か행</strong>" 규칙 카드가 나옵니다. 읽기를 추측해 こう를 고릅니다.
+4. 같은 음부 「巷」 계열과 이 한자가 들어간 단어 중 <strong>이미 아는 한자와 짝을 이룬 단어</strong>(空港, 港湾)가 추천됩니다.
+5. TTS로 くうこう 발음을 듣고 끝냅니다. 연속 학습 23일째가 표시됩니다.</p>
+<p><strong>주말(PC, 30분)</strong>
+1. <strong>노선도</strong> 화면(규칙으로 보기)에서 「港」을 고릅니다. 港을 환승역으로 "4호선 받침 ㅇ → う·い"와 "H선 초성 ㅎ → か행"이 지나갑니다. 같은 노선의 公·生·海를 눌러 가며 규칙이 같은 한자를 넓힙니다.
+2. <strong>단어로 보기</strong>로 바꾸고 「生」을 고르면 生을 출발역으로 生活 → 活 → 活動, 学生 → 学 → 学校처럼 단어 노선이 펼쳐집니다.
+3. <strong>노선 안내</strong>(규칙) 화면의 지연 안내에서 "3호선 받침 ㅂ → う"의 정답률이 62%로 가장 낮은 것을 확인하고, 그 규칙만 모은 집중 퀴즈를 풉니다.
+4. <strong>주의 어휘</strong> 목록에서 「結構です」를 거절 표현으로 고르는 <strong>착각 문장 퀴즈</strong>를 풉니다.
+5. 기분 전환으로 설정에서 테마를 <strong>한자 별자리</strong>로 바꿔 봅니다. 같은 기록이 밤하늘의 별로 다시 그려집니다.
+6. 학습 기록을 JSON으로 내보내 스마트폰에서 가져옵니다.</p>
+<hr />
+<h2 id="3-전체-사용-흐름">3. 전체 사용 흐름</h2>
+<pre><code>[첫 실행]  데이터 로드 → 수준 진단 테스트(F2) → 아는 한자 일괄 표시
+    │
+[오늘의 학습(F1)]  ← 앱을 열 때마다 첫 화면
+    ├─ 복습: SRS 기한이 된 카드(F3), 규칙 기반 오답 보기(F7)
+    ├─ 새 한자 3~5개: 규칙 카드(F6) → 읽기 추측(F7) → 음부 가족(F5) → 추천 단어(F8)
+    └─ 마무리: 오늘 결과, 연속 학습일(F15)
+    │
+[자유 탐색]
+    ├─ 탐색: 규칙으로 보기·단어로 보기(F4), 한자 상세, 자형 비교(F13), 예문(F14)
+    ├─ 규칙: 대응 규칙 카드와 적중률(F6), 촉음화·연탁(F12), 규칙 약점(F11)
+    ├─ 지도: JLPT 정복 지도(F10)
+    ├─ 주의 어휘: 뜻이 다른 한자어(F9), 착각 문장 퀴즈(F16)
+    └─ 기록: 히트맵·통계(F15)
+    │
+[설정(F18)]  하루 학습량, TTS, 테마(F19), 내보내기·가져오기, 초기화
+</code></pre>
+<hr />
+<h2 id="4-기능-요구사항">4. 기능 요구사항</h2>
+<p>우선순위는 P0(1차 버전 필수), P1(2차 버전), P2(선택)로 표시합니다. 괄호 안의 "추천 n"은 유사 앱 조사에서 나온 추천 기능 번호입니다.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>기능</th>
+<th>우선순위</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>오늘의 학습(홈)</td>
+<td>P0</td>
+<td>인터뷰</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>수준 진단 테스트</td>
+<td>P0</td>
+<td>추천 1</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>SRS 복습 엔진</td>
+<td>P0</td>
+<td>인터뷰</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>한자 상세와 탐색(규칙으로 보기·단어로 보기)</td>
+<td>P0</td>
+<td>핵심 기능, 추천 5, v0.3</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>음부(성부) 가족</td>
+<td>P0</td>
+<td>추천 2</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>대응 규칙 카드와 적중률</td>
+<td>P0</td>
+<td>핵심 기능, 인터뷰</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>읽기 추측 퀴즈와 규칙 기반 오답 보기</td>
+<td>P0</td>
+<td>핵심 기능, 추천 3</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>다음에 배우기 좋은 단어 추천</td>
+<td>P0</td>
+<td>추천 4</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>뜻이 다른 한자어 목록</td>
+<td>P0</td>
+<td>핵심 기능</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>JLPT 정복 지도</td>
+<td>P0</td>
+<td>핵심 기능</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>규칙별 약점 대시보드</td>
+<td>P1</td>
+<td>추천 6</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>촉음화·연탁 규칙 카드</td>
+<td>P1</td>
+<td>추천 7</td>
+</tr>
+<tr>
+<td>F13</td>
+<td>자형 비교(일본 신자체·한국 정자체)</td>
+<td>P1</td>
+<td>추천 8</td>
+</tr>
+<tr>
+<td>F14</td>
+<td>예문 후리가나 자동 조절</td>
+<td>P1</td>
+<td>추천 9</td>
+</tr>
+<tr>
+<td>F15</td>
+<td>연속 학습일과 학습 히트맵</td>
+<td>P2</td>
+<td>추천 10</td>
+</tr>
+<tr>
+<td>F16</td>
+<td>착각 문장 퀴즈</td>
+<td>P2</td>
+<td>추천 11</td>
+</tr>
+<tr>
+<td>F17</td>
+<td>발음 듣기(TTS)</td>
+<td>P0</td>
+<td>인터뷰</td>
+</tr>
+<tr>
+<td>F18</td>
+<td>설정·저장·내보내기</td>
+<td>P0</td>
+<td>인터뷰</td>
+</tr>
+<tr>
+<td>F19</td>
+<td>테마 전환(기본 노선도, 선택 별자리)</td>
+<td>P1</td>
+<td>v0.3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="f1-오늘의-학습-홈-p0">F1. 오늘의 학습(홈) (P0)</h3>
+<ul>
+<li>앱을 열면 가장 먼저 보이는 화면입니다.</li>
+<li>상단에 오늘 할 일을 요약합니다: "복습 n개 · 새 한자 m개 · 예상 k분".<ul>
+<li>예상 시간 = 복습 수 × 8초 + 새 한자 수 × 60초(실제 기록이 쌓이면 개인 평균으로 보정)</li>
+</ul>
+</li>
+<li><strong>학습 순서</strong>: 복습 → 새 한자 → 마무리 요약. 복습이 많으면 새 한자를 자동으로 줄입니다(복습이 상한의 80%를 넘으면 새 한자 0~1개).</li>
+<li><strong>새 한자 선택 기준</strong>(위에서부터 우선):<ol>
+<li>사용자가 탐색 화면에서 "학습 목록에 추가"한 한자</li>
+<li>이미 아는 한자와 같은 음부를 공유하는 한자(F5와 연계)</li>
+<li>낮은 JLPT 급수, 같은 급수 안에서는 빈도순</li>
+</ol>
+</li>
+<li>새 한자 하나를 배우는 단계: 한자·한국 한자음 → 해당 규칙 카드(F6) → 읽기 추측 4지선다(F7) → 정답과 음독·훈독·뜻 → 음부 가족(F5) → 추천 단어 1~2개(F8) → TTS(F17)</li>
+<li>중간에 앱을 닫아도 진행 상태를 저장하고, 다시 열면 이어서 합니다.</li>
+<li><strong>수용 기준</strong>: 기본 설정(새 한자 4개, 복습 상한 30개)에서 한 세션이 10분 이내에 끝납니다.</li>
+</ul>
+<h3 id="f2-수준-진단-테스트-p0-추천-1">F2. 수준 진단 테스트 (P0, 추천 1)</h3>
+<ul>
+<li>첫 실행 시 안내하며, 설정에서 언제든 다시 할 수 있습니다. 건너뛰기도 가능합니다.</li>
+<li><strong>방식</strong>: 급수별 적응형 표본 테스트<ol>
+<li>N5부터 급수마다 한자 15개를 무작위로 뽑아 음독 4지선다로 출제합니다(뜻 문제 일부 섞음).</li>
+<li>정답률 90% 이상: 그 급수 <strong>전체</strong>를 '이미 앎'으로 표시하고 다음 급수로 넘어갑니다.</li>
+<li>정답률 50~90%: 맞힌 한자만 '이미 앎'으로 표시하고, 그 급수에서 15개를 더 출제해 표본을 넓힌 뒤 다음 급수로 넘어갑니다.</li>
+<li>정답률 50% 미만: 맞힌 한자만 표시하고 테스트를 끝냅니다.</li>
+</ol>
+</li>
+<li>"모르겠음" 버튼을 두어 찍기로 맞히는 것을 줄입니다.</li>
+<li>'이미 앎'으로 표시한 한자는 SRS 단계 5(F3의 '익숙함')에서 시작해, 몇 주 뒤 한 번씩 확인 문제로 나옵니다. 틀리면 단계가 내려갑니다.</li>
+<li>결과 화면: 급수별 정답률 막대와 정복 지도 미리 보기</li>
+<li><strong>수용 기준</strong>: 전체 테스트가 15분 이내, 최대 150문항 이내에서 끝납니다.</li>
+</ul>
+<h3 id="f3-srs-복습-엔진-p0">F3. SRS 복습 엔진 (P0)</h3>
+<ul>
+<li>카드 종류<ul>
+<li><strong>한자 카드</strong>: 한자 → 대표 음독(4지선다), 한자 → 뜻(4지선다)</li>
+<li><strong>단어 카드</strong>: 단어 → 읽기(4지선다), 단어 → 뜻(4지선다)</li>
+</ul>
+</li>
+<li>단계와 간격은 7장 "SRS 알고리즘"을 따릅니다.</li>
+<li>하루 복습 상한(기본 30개)을 넘는 카드는 다음 날로 미루되, 가장 오래 밀린 카드부터 냅니다.</li>
+<li>오답 카드는 같은 세션 끝에 한 번 더 냅니다(단계 변화에는 첫 답만 반영).</li>
+<li><strong>수용 기준</strong>: 틀린 카드는 다음 날 이전에 다시 나오고, 연속으로 맞힌 카드는 간격이 늘어납니다.</li>
+</ul>
+<h3 id="f4-한자-상세와-탐색-규칙으로-보기-단어로-보기-p0-추천-5">F4. 한자 상세와 탐색: 규칙으로 보기·단어로 보기 (P0, 추천 5)</h3>
+<ul>
+<li><strong>한자 상세 패널</strong>(노선도 테마의 "역 정보", 별자리 테마의 "별 정보")<ul>
+<li>한자(일본 신자체), 한국 한자음과 훈(예: 學 배울 학), 일본 음독(가타카나 표기와 히라가나 병기), 훈독, 영어·한국어 뜻</li>
+<li>JLPT 급수, 상용한자 여부, 획수, 빈도 순위</li>
+<li>이 한자에 적용되는 대응 규칙 배지(누르면 F6 카드로 이동)와 규칙대로 읽히는지 여부(✓ 규칙형 / ⚠ 예외)</li>
+<li>이 한자가 들어간 단어(배우기 좋은 단어 우선, F8), 음부 가족(F5)</li>
+<li>자형 비교(F13), 대표 예문(F14), TTS 버튼(F17)</li>
+<li>학습 상태와 "학습 목록에 추가" 버튼</li>
+</ul>
+</li>
+<li><strong>두 가지 보기</strong>: 탐색 화면 위쪽의 전환 버튼으로 고릅니다. 두 테마 모두 같은 두 보기를 갖고, 그리는 방식만 다릅니다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>보기</th>
+<th>무엇을 잇나</th>
+<th>기본 테마(노선도)</th>
+<th>선택 테마(별자리)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>규칙으로 보기</strong></td>
+<td>같은 대응 규칙을 따르는 한자</td>
+<td><strong>규칙 노선도</strong>: 규칙 = 노선, 한자 = 역, 두 규칙이 겹치는 한자 = 환승역</td>
+<td><strong>규칙 궤도</strong>: 고른 한자를 가운데 두고, 규칙마다 궤도 하나에 같은 규칙의 한자 별이 돎</td>
+</tr>
+<tr>
+<td><strong>단어로 보기</strong></td>
+<td>같은 한자를 공유하는 단어</td>
+<td><strong>단어 노선</strong>: 고른 한자를 출발역으로, 단어 → 다음 한자 → 다음 단어가 역으로 이어짐</td>
+<td><strong>별자리</strong>: 한자·단어가 별, 같은 한자를 나누면 별자리 선으로 이어짐</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>규칙으로 보기</strong><ul>
+<li>고른 한자의 규칙(초성·받침·모음, 최대 3개)만 노선(궤도)으로 그리고, 노선마다 같은 규칙의 한자를 빈도순으로 4~6개 놓습니다.</li>
+<li>배치 방법은 11.5절을 따릅니다. 역(별)을 누르면 그 한자를 가운데로 다시 그립니다.</li>
+<li>노선(궤도) 이름표에 그 규칙의 적중률과 내 정답률을 함께 보여 줍니다.</li>
+</ul>
+</li>
+<li><strong>단어로 보기</strong><ul>
+<li>처음에는 고른 한자와 1단계 이웃(그 한자가 들어간 단어, 최대 20개, 빈도순)만 보여 줍니다. 단어를 누르면 그 단어의 다른 한자를 펼칩니다(2단계). 화면에 60개를 넘으면 가장 오래 전에 펼친 가지를 접습니다.</li>
+<li>같은 음부 연결(F5)은 점선으로 표시하고 켜고 끌 수 있습니다.</li>
+<li>노선도 테마는 출발역에서 가지가 뻗는 고정 배치, 별자리 테마는 vis-network 물리 배치를 씁니다.</li>
+</ul>
+</li>
+<li><strong>공통</strong><ul>
+<li>색과 모양이 뜻하는 정보는 11.3절 "색 인코딩 규칙"을 따릅니다. 뜻이 다른 한자어(F9)는 두 테마 모두 경고색 테두리로 표시합니다.</li>
+<li>필터: JLPT 급수, "아는 한자만", "배우기 좋은 단어(F8)"</li>
+<li>탐색 경로(브레드크럼): 生 → 生活 → 活 → 活動 …, 뒤로 가기 지원</li>
+<li>PC는 그림(왼쪽 2/3)과 상세 패널(오른쪽 1/3), 스마트폰은 그림과 하단 시트로 구성합니다. 스마트폰의 규칙으로 보기는 노선을 한 번에 하나씩 보여 주고 노선 탭으로 바꿉니다.</li>
+</ul>
+</li>
+<li><strong>검색</strong>: 한자, 일본어 단어(히라가나·한자), 한국 한자음(예: '학' 입력 시 學·学 관련 한자 목록), 뜻(한국어·영어)</li>
+<li><strong>수용 기준</strong><ul>
+<li>스마트폰에서 노드 60개 그림이 끊김 없이(초당 30프레임 이상) 움직입니다.</li>
+<li>같은 한자를 고른 상태에서 보기나 테마를 바꿔도 선택한 한자와 탐색 경로가 유지됩니다.</li>
+</ul>
+</li>
+</ul>
+<h3 id="f5-음부-성부-가족-p0-추천-2">F5. 음부(성부) 가족 (P0, 추천 2)</h3>
+<ul>
+<li>형성자의 소리 부분(음부)을 공유하는 한자를 '가족'으로 묶습니다.<ul>
+<li>예: 工 가족: 工 공/こう, 功 공/こう, 攻 공/こう, 紅 홍/こう, 江 강/こう, 項 항/こう</li>
+<li>예: 青 가족: 青 청/せい, 清 청/せい, 晴 청/せい, 精 정/せい, 請 청/せい, 静 정/せい</li>
+</ul>
+</li>
+<li>가족 카드에는 한국 한자음과 일본 음독을 표로 나란히 보여 주고, 가족 안의 일치율(같은 음독 비율)을 표시합니다.</li>
+<li>이미 아는 가족 구성원이 있으면 "아는 한자 工(こう)와 같은 소리 가족"이라는 힌트를 새 한자 학습과 퀴즈 해설에 보여 줍니다.</li>
+<li>그래프(F4)에 점선 엣지로 표시합니다.</li>
+<li>데이터 출처와 가공은 6.4절을 따릅니다.</li>
+<li><strong>수용 기준</strong>: 상용한자 중 형성자의 상당수(목표 60% 이상)가 가족에 소속됩니다.</li>
+</ul>
+<h3 id="f6-대응-규칙-카드와-적중률-p0">F6. 대응 규칙 카드와 적중률 (P0)</h3>
+<ul>
+<li>한국 한자음의 <strong>초성·중성·받침</strong>별로 일본 음독과의 대응 규칙을 카드로 보여 줍니다. 규칙 목록은 5장을 따릅니다.</li>
+<li>각 카드 구성<ul>
+<li>규칙: 예) "받침 ㄱ → く 또는 き"</li>
+<li><strong>적중률</strong>: 상용한자 중 이 규칙 조건에 해당하는 한자 수와 규칙대로 읽히는 한자 수(예: "해당 312자 중 289자, 93%")</li>
+<li>대표 예시 5개(빈도순)와 TTS</li>
+<li><strong>예외 모음</strong>: 규칙을 따르지 않는 한자 목록과 짧은 설명(예: 吳音·관용음)</li>
+<li>"이 규칙 집중 퀴즈" 버튼(F7)</li>
+<li>이 규칙에서의 내 정답률(F11과 연계)</li>
+</ul>
+</li>
+<li>적중률은 데이터 빌드 시점에 자동 계산합니다(6.3절).</li>
+<li>규칙 카드는 '입문 → 받침 → 초성 → 모음 → 촉음화·연탁(F12)' 순서의 학습 경로로도 볼 수 있습니다.</li>
+<li><strong>수용 기준</strong>: 모든 규칙 카드에 적중률과 예외 목록이 표시되고, 숫자는 데이터에서 계산된 값입니다.</li>
+</ul>
+<h3 id="f7-읽기-추측-퀴즈와-규칙-기반-오답-보기-p0-추천-3">F7. 읽기 추측 퀴즈와 규칙 기반 오답 보기 (P0, 추천 3)</h3>
+<ul>
+<li><strong>문제 유형</strong><ol>
+<li>한자 음독 추측: 「港」(항) → こう / こ / かん / こく</li>
+<li>처음 보는 단어 읽기 추측: 각 한자의 한국 한자음을 힌트로 제공 → 「浸透」(침투) → しんとう / しんと / ちんとう / しんつ</li>
+<li>규칙 확인: "받침 ㄹ인 한자는 대개 어떻게 끝날까요?" → つ·ち</li>
+</ol>
+</li>
+<li><strong>오답 보기 생성</strong>은 8장 알고리즘을 따릅니다. 장음 유무, 청음·탁음, 촉음 유무, く/き·つ/ち 교체처럼 <strong>규칙을 정확히 알아야 구별되는 보기</strong>를 우선 만듭니다.</li>
+<li>해설: 정답 후 "학(ㄱ 받침 → く) + 교(ㅛ → ょう) → がっこう(촉음화: F12)"처럼 규칙 단위로 분해해 보여 줍니다.</li>
+<li>예외 한자를 출제할 때는 해설에 "⚠ 예외: 규칙대로라면 ○○이지만 실제는 △△"라고 표시합니다.</li>
+<li><strong>오답 유형 꼬리표</strong>(v0.3, 두 테마 공통): 답을 고른 뒤 각 오답 보기 옆에 그 보기가 만들어진 변형 유형(장음 빠뜨림, 촉음화 안 함, 탁음 혼동, 받침 탈락 등)을 작은 꼬리표로 보여 줍니다. 8장의 오답 보기 생성 결과를 그대로 씁니다.</li>
+<li>힌트 단계: 한국 한자음 보기 → 규칙 카드 보기(힌트를 쓰면 SRS에 '쉬움' 대신 '보통'으로 기록)</li>
+<li><strong>수용 기준</strong>: 같은 문제의 보기 4개가 모두 서로 다르고, 오답 보기 중 실제로 존재하는 다른 단어의 읽기와 겹치는 것은 정답으로 인정하지 않도록 사전 검사합니다.</li>
+</ul>
+<h3 id="f8-다음에-배우기-좋은-단어-추천-p0-추천-4">F8. 다음에 배우기 좋은 단어 추천 (P0, 추천 4)</h3>
+<ul>
+<li><strong>추천 점수</strong>: 단어를 구성하는 한자 중 '아는 한자' 비율이 높고, 모르는 한자가 정확히 1개(오늘 배운 한자 포함)이며, 빈도가 높을수록 점수가 높습니다.<ul>
+<li>점수 = 빈도 점수 × (아는 한자 수 / 전체 한자 수) × (모르는 한자 1개면 1.0, 0개면 0.6, 2개 이상이면 0.2)</li>
+</ul>
+</li>
+<li>새 한자를 배울 때 그 한자가 들어간 추천 단어 1~2개를 단어 카드로 SRS에 추가합니다.</li>
+<li>탐색 화면에 "오늘의 추천 단어 10개" 목록을 두고, 그래프에서는 별 아이콘으로 강조합니다.</li>
+<li><strong>수용 기준</strong>: 추천 단어에는 모르는 한자가 2개 이상 들어가지 않습니다(목록이 비는 경우 제외).</li>
+</ul>
+<h3 id="f9-뜻이-다른-한자어-목록-p0">F9. 뜻이 다른 한자어 목록 (P0)</h3>
+<ul>
+<li>한국어 한자어와 같은 한자를 쓰지만 뜻이나 쓰임이 다른 일본어 어휘를 모은 큐레이션 목록입니다.</li>
+<li>분류<ul>
+<li><strong>뜻이 완전히 다름</strong>: 勉強(공부 ↔ 면강: 억지로 함), 大丈夫(괜찮음 ↔ 대장부), 工夫(궁리·고안 ↔ 공부), 是非(꼭 ↔ 시비), 留守(부재중 ↔ 유수)</li>
+<li><strong>뜻이 넓거나 좁음</strong>: 結構(훌륭함·충분함·사양 ↔ 결구), 先生(교사뿐 아니라 의사·변호사·정치인까지), 愛人(내연 상대 ↔ 애인)</li>
+<li><strong>뉘앙스·쓰임이 다름</strong>: 迷惑(폐 ↔ 미혹), 大事(소중함·중요함 ↔ 큰일)</li>
+<li><strong>한국어에 없는 조합</strong>: 一生懸命, 案内, 面倒, 心配</li>
+</ul>
+</li>
+<li>각 항목: 일본어, 읽기, 일본어 뜻, 한국어로 착각하기 쉬운 뜻, 짧은 예문, TTS, 위험도(★1~3)</li>
+<li>초기 목록은 50~100개를 직접 큐레이션하고, 사용자가 항목을 추가·수정할 수 있습니다(사용자 데이터로 저장).</li>
+<li>그래프에서 해당 단어 노드는 빨간 테두리로 표시하고, 단어 카드에도 ⚠ 배지를 붙입니다.</li>
+<li>목록의 단어를 한 번에 SRS에 추가하는 버튼이 있습니다.</li>
+<li><strong>수용 기준</strong>: 초기 큐레이션 50개 이상, 모든 항목에 착각하기 쉬운 뜻과 예문이 있습니다.</li>
+</ul>
+<blockquote>
+<p>위 분류 예시는 작성 시점의 초안입니다. 실제 목록은 개발 시 사전으로 하나씩 검수합니다.</p>
+</blockquote>
+<h3 id="f10-jlpt-정복-지도-p0">F10. JLPT 정복 지도 (P0)</h3>
+<ul>
+<li>급수별(N5 → N1) 한자를 격자로 배치하고, 칸을 학습 상태별 색으로 칠합니다.<ul>
+<li>모름(빈칸), 학습 중(연한색), 익숙함(중간색), 졸업(진한색), 최근 틀림(빨간 점)</li>
+</ul>
+</li>
+<li>상단에 급수별 진행 막대: "N3 정복 287/367 (78%)"</li>
+<li>정렬: 급수 내 빈도순 / 한국 한자음 가나다순 / 음부 가족별 묶음</li>
+<li>칸을 누르면 한자 상세(F4)를 엽니다. 여러 칸을 선택해 "학습 목록에 추가"할 수 있습니다.</li>
+<li>진단 테스트(F2) 결과로 처음부터 칠해진 상태로 시작합니다.</li>
+<li><strong>수용 기준</strong>: 2,136칸이 스마트폰에서도 1초 이내에 그려집니다(캔버스 또는 가벼운 DOM).</li>
+</ul>
+<h3 id="f11-규칙별-약점-대시보드-p1-추천-6">F11. 규칙별 약점 대시보드 (P1, 추천 6)</h3>
+<ul>
+<li>대응 규칙(5장)마다 내 정답률, 시도 수, 최근 추세를 표로 보여 줍니다.<ul>
+<li>예: "받침 ㅂ → う 계열: 정답률 62% (시도 47회) ↓"</li>
+</ul>
+</li>
+<li>정답률이 낮은 규칙 3개를 "집중 연습 추천"으로 보여 주고, 그 규칙만으로 퀴즈 10문항을 만듭니다.</li>
+<li>오답 원인 분류(오답 보기 유형에서 자동 추정): 장음 혼동, 탁음 혼동, 촉음 혼동, く/き 혼동 등</li>
+<li>테마별 표현: 노선도는 "○호선 지연 안내", 별자리는 "흐린 궤도 경보"(정답률이 낮을수록 궤도가 흐려짐)</li>
+<li>한자 단위 약점 목록(최근 틀린 한자, 여러 번 틀린 한자)도 함께 보여 줍니다.</li>
+<li><strong>수용 기준</strong>: 모든 퀴즈 응답이 해당 규칙 ID와 함께 기록되어 규칙별 집계가 가능합니다.</li>
+</ul>
+<h3 id="f12-촉음화-연탁-규칙-카드-p1-추천-7">F12. 촉음화·연탁 규칙 카드 (P1, 추천 7)</h3>
+<ul>
+<li>두 한자가 결합할 때 생기는 소리 변화를 규칙 카드로 가르칩니다(5.5절).<ul>
+<li>촉음화: 學(がく) + 校(こう) → がっこう, 一(いち) + 回(かい) → いっかい, 結(けつ) + 果(か) → けっか</li>
+<li>반탁음화: 発(はつ) + 表(ひょう) → はっぴょう, 散(さん) + 歩(ほ) → さんぽ</li>
+<li>연탁: 三(さん) + 本(ほん) → さんぼん</li>
+</ul>
+</li>
+<li>한국어 받침(ㄱ·ㄹ)에서 촉음화 가능성을 예측하는 방법을 강조합니다. 예: 받침 ㄱ·ㄹ + 뒤 음절이 ㄱ·ㅅ·ㄷ·ㅂ 계열(か·さ·た·は행)이면 촉음화 후보</li>
+<li>적중률과 예외(예: 적격 適格은 조건에 맞지만 てきかく로 촉음화되지 않음)를 F6과 같은 방식으로 보여 줍니다.</li>
+<li>단어 읽기 퀴즈(F7)의 오답 보기 생성에 촉음 유무 변형을 씁니다.</li>
+<li>테마별 표현: 노선도는 "환승 경로"(出 しゅつ → 촉음화 → しゅっこう), 별자리는 "두 별의 만남"(두 별이 가까워지며 つ가 っ로 바뀜)</li>
+<li><strong>수용 기준</strong>: 2자 한자어 중 촉음화 후보 조건에 해당하는 단어의 실제 촉음화 비율이 카드에 표시됩니다.</li>
+</ul>
+<h3 id="f13-자형-비교-p1-추천-8">F13. 자형 비교 (P1, 추천 8)</h3>
+<ul>
+<li>일본 신자체와 한국에서 쓰는 정자체(번체)가 다른 한자에 비교 배지를 표시합니다.<ul>
+<li>예: 学/學, 気/氣, 広/廣, 国/國, 売/賣, 対/對</li>
+</ul>
+</li>
+<li>한자 상세에 "한국 정자체: 學" 형태로 함께 보여 주고, 둘 다 검색되게 합니다(學으로 검색해도 学이 나옴).</li>
+<li>정복 지도에 "자형이 다른 한자만 보기" 필터를 둡니다.</li>
+<li>간체자는 범위 밖입니다(필요하면 정보로만 표시).</li>
+<li><strong>수용 기준</strong>: 신자체·정자체 대응이 있는 상용한자 모두에 배지가 표시되고, 양방향 검색이 됩니다.</li>
+</ul>
+<h3 id="f14-예문-후리가나-자동-조절-p1-추천-9">F14. 예문 후리가나 자동 조절 (P1, 추천 9)</h3>
+<ul>
+<li>단어 상세와 퀴즈 해설에 예문 1~2개를 보여 줍니다.</li>
+<li>예문 속 한자 중 <strong>아직 모르는 한자에만 후리가나</strong>를 붙이고, 익숙함 이상인 한자는 후리가나를 뺍니다.</li>
+<li>문장 아무 한자나 누르면 후리가나를 잠깐 보여 주고(엿보기), 엿본 한자는 약점 후보로 기록합니다.</li>
+<li>설정: 후리가나 항상 표시 / 자동 / 항상 숨김</li>
+<li><strong>수용 기준</strong>: 같은 예문이라도 학습 상태가 바뀌면 후리가나 표시가 달라집니다.</li>
+</ul>
+<h3 id="f15-연속-학습일과-학습-히트맵-p2-추천-10">F15. 연속 학습일과 학습 히트맵 (P2, 추천 10)</h3>
+<ul>
+<li>홈에 연속 학습일(🔥 23일)과 최근 7일 미니 막대를 표시합니다.</li>
+<li>기록 화면에 1년 히트맵 달력(GitHub 잔디 형태), 일별 학습량(복습·새 한자 수), 정답률, 누적 졸업 한자 수 추이를 보여 줍니다.</li>
+<li>'하루 쉬기' 1회권(주 1회)을 두어 연속 기록이 너무 쉽게 끊기지 않게 합니다.</li>
+<li><strong>수용 기준</strong>: 날짜 경계는 사용자 시간대 기준 새벽 4시로 합니다(늦은 밤 학습이 전날로 인정됨).</li>
+</ul>
+<h3 id="f16-착각-문장-퀴즈-p2-추천-11">F16. 착각 문장 퀴즈 (P2, 추천 11)</h3>
+<ul>
+<li>뜻이 다른 한자어(F9)를 문장 속에서 바르게 해석하는지 묻는 퀴즈입니다.<ul>
+<li>예: 「お茶はもう結構です。」 → ① 차가 아주 훌륭해요 ② 차는 이제 됐어요(사양) ③ 차를 결구해요 ④ 차가 충분히 식었어요</li>
+</ul>
+</li>
+<li>오답 보기에는 반드시 "한국어 한자어로 직역한 뜻"을 하나 넣습니다.</li>
+<li>정답 후 한국어 직역과 실제 뜻의 차이를 해설합니다.</li>
+<li><strong>수용 기준</strong>: F9 목록 중 위험도 ★3 항목은 모두 문장 문제가 1개 이상 있습니다.</li>
+</ul>
+<h3 id="f17-발음-듣기-tts-p0">F17. 발음 듣기(TTS) (P0)</h3>
+<ul>
+<li>브라우저 Web Speech API의 일본어(ja-JP) 음성으로 한자 음독, 단어, 예문을 읽어 줍니다.</li>
+<li>일본어 음성이 없는 기기에서는 버튼을 숨기고 설정 화면에 안내를 보여 줍니다.</li>
+<li>설정: 음성 선택, 속도(0.7~1.2), 정답 후 자동 재생 켜기·끄기</li>
+<li>단독 한자 음독은 오독을 막기 위해 한자가 아니라 <strong>가나 표기</strong>로 읽힙니다.</li>
+<li><strong>수용 기준</strong>: Chrome(PC·Android)과 Safari(iOS)에서 재생됩니다.</li>
+</ul>
+<h3 id="f18-설정-저장-내보내기-p0">F18. 설정·저장·내보내기 (P0)</h3>
+<ul>
+<li><strong>설정 항목</strong>: 하루 새 한자 수(기본 4, 범위 0~10), 복습 상한(기본 30), 학습 순서(급수 우선/음부 가족 우선), 뜻 표기(한국어 우선/영어 우선/병기), 후리가나 모드(F14), TTS(F17), 테마(F19)</li>
+<li><strong>저장</strong>: 모든 학습 기록을 브라우저 localStorage(용량이 커지면 IndexedDB)에 자동 저장합니다.</li>
+<li><strong>내보내기</strong>: 학습 기록 전체를 JSON 파일로 내려받습니다(파일명: <code>hanja-to-kanji-backup-YYYYMMDD.json</code>).</li>
+<li><strong>가져오기</strong>: JSON 파일을 올리면 미리 보기(카드 수, 마지막 학습일)를 보여 준 뒤 "덮어쓰기" 또는 "병합(카드별로 더 최근 기록 우선)"을 고릅니다.</li>
+<li>마지막 내보내기 후 7일이 지나면 홈에 백업 알림을 띄웁니다.</li>
+<li>학습 기록 초기화(두 번 확인)</li>
+<li><strong>수용 기준</strong>: PC에서 내보낸 파일을 스마트폰에서 가져오면 SRS 단계·기한·통계가 그대로 이어집니다.</li>
+</ul>
+<h3 id="f19-테마-전환-p1-v0-3">F19. 테마 전환 (P1, v0.3)</h3>
+<ul>
+<li><strong>기본 테마: 음운 노선도</strong>(시안 B). 밝은 바탕, 규칙 = 지하철 노선, 한자 = 역.</li>
+<li><strong>선택 테마: 한자 별자리</strong>(시안 C). 어두운 밤하늘, 아는 한자 = 빛나는 별, 단어 = 별자리 선.</li>
+<li>설정에서 바꾸면 새로 고침 없이 바로 적용하고, 지금 보던 화면·고른 한자·진행 중인 퀴즈를 그대로 유지합니다.</li>
+<li>두 테마는 <strong>같은 기능, 같은 메뉴 항목과 순서, 같은 화면 영역</strong>을 가집니다. 달라지는 것은 색·글꼴·모서리 같은 디자인 토큰, 문구, 테마 전용 부품 4개뿐입니다(11장).</li>
+<li>시스템이 다크 모드이면 첫 실행 때 별자리 테마를 권하는 안내를 한 번 보여 줍니다(자동으로 바꾸지는 않음).</li>
+<li>고른 테마의 글꼴만 불러옵니다.</li>
+<li>1차 버전(P0)은 노선도 테마 하나로 완성하되, 처음부터 11장의 구조(토큰·문구 표·전용 부품 분리)로 만듭니다. 별자리 테마는 2차 버전(M4)에서 추가합니다.</li>
+<li><strong>수용 기준</strong>: 어느 화면에서 테마를 바꿔도 보이는 정보와 할 수 있는 동작이 같고, 문구 표에 없는 문구가 화면에 하드코딩되어 있지 않습니다.</li>
+</ul>
+<hr />
+<h2 id="5-한국-한자음-일본-음독-대응-규칙">5. 한국 한자음 ↔ 일본 음독 대응 규칙</h2>
+<h3 id="5-1-설계-원칙">5.1 설계 원칙</h3>
+<ul>
+<li>규칙은 <strong>경향</strong>이지 법칙이 아닙니다. 모든 규칙에 데이터로 계산한 적중률을 붙이고, 예외는 숨기지 않고 모아 보여 줍니다.</li>
+<li>일본 음독은 주로 한음(漢音)을 기준으로 하고, 오음(吳音)·관용음은 "다른 읽기"로 표시합니다. 한자 하나에 음독이 여러 개면 <strong>빈도가 가장 높은 단어에서 쓰이는 음독</strong>을 대표 음독으로 정합니다.</li>
+<li>규칙 판정은 한국 한자음 음절을 초성·중성·받침으로 분해해 일본 음독의 첫 자음 행, 모음, 끝소리와 비교합니다(6.3절).</li>
+</ul>
+<h3 id="5-2-받침-규칙-가장-신뢰도가-높아-먼저-배움">5.2 받침 규칙 (가장 신뢰도가 높아 먼저 배움)</h3>
+<table>
+<thead>
+<tr>
+<th>받침</th>
+<th>일본 음독 끝소리</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ㄱ</td>
+<td>く / き</td>
+<td>學 학 がく, 各 각 かく, 力 력 りょく, 石 석 せき, 駅 역 えき, 的 적 てき</td>
+</tr>
+<tr>
+<td>ㄹ</td>
+<td>つ / ち</td>
+<td>発 발 はつ, 月 월 げつ, 結 결 けつ, 一 일 いち, 七 칠 しち, 失 실 しつ</td>
+</tr>
+<tr>
+<td>ㅂ</td>
+<td>う (장음으로 합쳐짐)</td>
+<td>法 법 ほう, 十 십 じゅう, 協 협 きょう, 業 업 ぎょう, 入 입 にゅう, 急 급 きゅう</td>
+</tr>
+<tr>
+<td>ㅇ</td>
+<td>う / い (장음)</td>
+<td>公 공 こう, 東 동 とう, 生 생 せい, 正 정 せい, 京 경 きょう·けい</td>
+</tr>
+<tr>
+<td>ㄴ</td>
+<td>ん</td>
+<td>山 산 さん, 文 문 ぶん, 電 전 でん, 年 년 ねん</td>
+</tr>
+<tr>
+<td>ㅁ</td>
+<td>ん</td>
+<td>三 삼 さん, 金 금 きん, 心 심 しん, 感 감 かん</td>
+</tr>
+<tr>
+<td>없음</td>
+<td>장음·ん·촉음으로 끝나지 않는 경우가 많음</td>
+<td>家 가 か, 気 기 き, 古 고 こ, 社 사 しゃ</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>받침 ㅂ 한자는 옛 일본어에서 ふ로 끝났기 때문에 장음이 됩니다(法 ほふ → ほう). 일부는 촉음으로도 읽힙니다(十 じっ, 合 がっ, 立 りっ).</li>
+<li>받침 ㅇ의 う/い 갈림은 모음과 연결됩니다(예: ㅓ·ㅕ·ㅐ 계열 → えい, ㅗ·ㅜ 계열 → おう·うう). 세부 분기와 적중률은 데이터로 계산해 카드에 표시합니다.</li>
+</ul>
+<h3 id="5-3-초성-규칙">5.3 초성 규칙</h3>
+<table>
+<thead>
+<tr>
+<th>한국어 초성</th>
+<th>일본어 행</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ㄱ·ㅋ</td>
+<td>か·が행</td>
+<td>加 가 か, 金 금 きん, 快 쾌 かい</td>
+</tr>
+<tr>
+<td>ㅎ</td>
+<td><strong>か·が행</strong></td>
+<td>學 학 がく, 海 해 かい, 火 화 か, 会 회 かい</td>
+</tr>
+<tr>
+<td>ㅇ(초성 없음)</td>
+<td>あ·や·わ행 또는 <strong>が행</strong></td>
+<td>意 의 い, 遠 원 えん, 外 외 がい, 語 어 ご, 月 월 げつ</td>
+</tr>
+<tr>
+<td>ㄷ·ㅌ</td>
+<td>た·だ행</td>
+<td>大 대 だい·たい, 東 동 とう, 土 토 ど</td>
+</tr>
+<tr>
+<td>ㅅ</td>
+<td>さ·ざ행</td>
+<td>山 산 さん, 成 성 せい, 水 수 すい</td>
+</tr>
+<tr>
+<td>ㅈ·ㅊ</td>
+<td>さ·ざ행 (일부 た행)</td>
+<td>子 자 し, 前 전 ぜん, 千 천 せん, 主 주 しゅ</td>
+</tr>
+<tr>
+<td>ㅂ·ㅍ</td>
+<td>は·ば행</td>
+<td>半 반 はん, 別 별 べつ, 表 표 ひょう</td>
+</tr>
+<tr>
+<td>ㅁ</td>
+<td>ま·ば행</td>
+<td>馬 마 ば, 文 문 ぶん·もん, 美 미 び</td>
+</tr>
+<tr>
+<td>ㄴ</td>
+<td>な·だ행</td>
+<td>内 내 ない, 年 년 ねん, 男 남 だん·なん, 女 녀 じょ</td>
+</tr>
+<tr>
+<td>ㄹ</td>
+<td>ら행</td>
+<td>力 력 りょく, 路 로 ろ, 理 리 り</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>한국어 ㅎ이 일본어 か행으로 대응하는 것과, 초성 없는 ㅇ 일부가 が행으로 대응하는 것(外·語·月)은 한국어 화자가 직관적으로 떠올리기 어려우므로 <strong>입문 단계 필수 카드</strong>로 둡니다.</li>
+<li>ㅁ·ㄴ이 ば·だ행으로 읽히는 경우는 한음/오음 차이로 설명합니다(文 ぶん(한음)·もん(오음)).</li>
+</ul>
+<h3 id="5-4-모음-규칙-적중률이-상대적으로-낮아-참고용">5.4 모음 규칙 (적중률이 상대적으로 낮아 참고용)</h3>
+<table>
+<thead>
+<tr>
+<th>한국어 모음</th>
+<th>일본 음독 경향</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ㅐ</td>
+<td>あい</td>
+<td>大 대 だい, 海 해 かい, 内 내 ない</td>
+</tr>
+<tr>
+<td>ㅓ·ㅕ (받침 없음)</td>
+<td>ょ 요음</td>
+<td>去 거 きょ, 書 서 しょ, 女 녀 じょ</td>
+</tr>
+<tr>
+<td>ㅗ</td>
+<td>お / おう</td>
+<td>古 고 こ, 道 도 どう</td>
+</tr>
+<tr>
+<td>ㅜ</td>
+<td>う / ゅ</td>
+<td>主 주 しゅ, 數 수 すう</td>
+</tr>
+<tr>
+<td>ㅢ</td>
+<td>い / ぎ</td>
+<td>意 의 い, 議 의 ぎ</td>
+</tr>
+<tr>
+<td>ㅚ</td>
+<td>あい</td>
+<td>外 외 がい, 会 회 かい</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>모음 규칙은 예외가 많으므로 카드에 "참고 규칙" 배지를 달고, 읽기 추측 퀴즈의 해설용으로만 씁니다.</li>
+</ul>
+<h3 id="5-5-결합-규칙-촉음화-연탁-f12">5.5 결합 규칙: 촉음화·연탁 (F12)</h3>
+<table>
+<thead>
+<tr>
+<th>규칙</th>
+<th>조건</th>
+<th>예시</th>
+<th>예외</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ㄱ 받침 촉음화</td>
+<td>앞 한자가 く·き로 끝나고 뒤 한자가 か행</td>
+<td>學校 がっこう, 各国 かっこく</td>
+<td>適格 てきかく</td>
+</tr>
+<tr>
+<td>ㄹ 받침 촉음화</td>
+<td>앞 한자가 つ·ち로 끝나고 뒤 한자가 か·さ·た·は행</td>
+<td>結果 けっか, 一回 いっかい, 出席 しゅっせき</td>
+<td>一月 いちがつ</td>
+</tr>
+<tr>
+<td>ㅂ 받침 촉음화</td>
+<td>일부 한자(十·合·立·執·雑 등)만</td>
+<td>十個 じっこ, 合格 ごうかく(촉음화 안 됨)</td>
+<td>대부분은 장음 유지</td>
+</tr>
+<tr>
+<td>반탁음화</td>
+<td>っ 또는 ん 뒤의 は행</td>
+<td>発表 はっぴょう, 散歩 さんぽ, 一本 いっぽん</td>
+<td></td>
+</tr>
+<tr>
+<td>연탁</td>
+<td>ん 뒤 か·さ·は행 일부</td>
+<td>三本 さんぼん, 新聞 しんぶん</td>
+<td>규칙성 약함</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>촉음화·연탁 규칙의 적중률도 JMdict 2자 한자어에서 계산합니다.</li>
+</ul>
+<h3 id="5-6-규칙-학습-경로">5.6 규칙 학습 경로</h3>
+<ol>
+<li>입문: 받침 ㄴ·ㅁ → ん, 받침 ㄱ → く·き, 받침 ㄹ → つ·ち</li>
+<li>장음: 받침 ㅇ → う·い, 받침 ㅂ → う</li>
+<li>초성: ㅎ → か행, 초성 없음 → が행, ㄷ → た행, ㅈ·ㅊ → さ행</li>
+<li>모음 참고 규칙</li>
+<li>결합 규칙: 촉음화, 반탁음화, 연탁</li>
+</ol>
+<hr />
+<h2 id="6-데이터-설계">6. 데이터 설계</h2>
+<h3 id="6-1-데이터-출처와-라이선스">6.1 데이터 출처와 라이선스</h3>
+<table>
+<thead>
+<tr>
+<th>데이터</th>
+<th>출처</th>
+<th>용도</th>
+<th>라이선스</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한자 정보</td>
+<td>KANJIDIC2(EDRDG)</td>
+<td>음독·훈독, 영어 뜻, 획수, 빈도, <strong>한국 한자음(한글·로마자)</strong></td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr>
+<td>어휘</td>
+<td>JMdict(EDRDG)</td>
+<td>단어, 읽기, 영어 뜻, 빈도 표시(news1·ichi1·nf 등)</td>
+<td>CC BY-SA 4.0</td>
+</tr>
+<tr>
+<td>상용한자 목록</td>
+<td>일본 문화청 상용한자표(2010)</td>
+<td>2,136자 범위 확정</td>
+<td>공공 자료</td>
+</tr>
+<tr>
+<td>JLPT 급수</td>
+<td>커뮤니티 급수 목록(예: Jonathan Waller 목록)</td>
+<td>N5~N1 분류</td>
+<td>CC BY 등(개발 시 확인)</td>
+</tr>
+<tr>
+<td>음부·구성 요소</td>
+<td>KanjiVG(<code>kvg:phon</code> 속성), KRADFILE</td>
+<td>음부 가족(F5)</td>
+<td>CC BY-SA 3.0 등</td>
+</tr>
+<tr>
+<td>자형 이체자</td>
+<td>Unicode Unihan(kTraditionalVariant 등)</td>
+<td>신자체·정자체 비교(F13)</td>
+<td>Unicode License</td>
+</tr>
+<tr>
+<td>예문</td>
+<td>Tatoeba</td>
+<td>예문(F14), 착각 문장 퀴즈(F16) 재료</td>
+<td>CC BY 2.0 FR</td>
+</tr>
+<tr>
+<td>한국어 훈(뜻)</td>
+<td>공개 한자 사전 데이터</td>
+<td>學 → '배울'</td>
+<td>라이선스 확인 후 선정</td>
+</tr>
+<tr>
+<td>한국어 단어 뜻</td>
+<td>영어 뜻을 바탕으로 1회 번역 생성 후 검수</td>
+<td>단어 카드</td>
+<td>자체 생성</td>
+</tr>
+<tr>
+<td>뜻이 다른 한자어</td>
+<td>직접 큐레이션</td>
+<td>F9, F16</td>
+<td>자체 작성</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>JLPT 공식 단어·한자 목록은 2010년 개정 이후 공개되지 않으므로, 급수는 <strong>비공식 추정</strong>임을 앱 안에 밝힙니다.</li>
+<li>CC BY-SA 데이터를 가공해 배포하므로 앱 정보 화면에 출처와 라이선스를 표기하고, 가공 데이터도 같은 조건으로 공개합니다.</li>
+</ul>
+<h3 id="6-2-데이터-빌드-파이프라인-오프라인-python">6.2 데이터 빌드 파이프라인 (오프라인, Python)</h3>
+<pre><code>원본 XML·TSV 내려받기
+  → ① 상용한자 2,136자 필터, KANJIDIC2에서 한자 정보 추출(한국 한자음 포함)
+  → ② JMdict에서 상용한자로만 이루어진 단어 중 빈도 표시가 있는 단어 추출(목표 8,000~12,000개)
+  → ③ 단어 ↔ 한자 대응과 단어별 한자 읽기 분할(예: 学校 = 学[がっ] + 校[こう])
+  → ④ 음부 가족 생성(KanjiVG phon + 수동 보정표)
+  → ⑤ 대응 규칙 적용·적중률·예외 목록 계산
+  → ⑥ 오답 보기 후보 미리 계산(선택)
+  → ⑦ 한국어 뜻 병합(훈, 단어 뜻)
+  → ⑧ 분할 JSON 출력(kanji.json, words.json, rules.json, families.json, falsefriends.json, sentences.json)
+</code></pre>
+<ul>
+<li>단어별 한자 읽기 분할(③)은 JMdict 읽기와 각 한자의 음독 후보를 맞춰 보는 방식으로 하고, 맞추지 못한 단어는 '분할 불가'로 표시해 규칙 해설에서 제외합니다. 공개된 후리가나 분할 데이터(JmdictFurigana 등)를 쓰면 정확도를 높일 수 있습니다.</li>
+<li>출력 JSON 크기 목표: 전체 gzip 기준 3MB 이하. 첫 화면에 필요한 kanji.json·rules.json을 먼저 받고 나머지는 지연 로드합니다.</li>
+</ul>
+<h3 id="6-3-규칙-판정과-적중률-계산">6.3 규칙 판정과 적중률 계산</h3>
+<ol>
+<li>한국 한자음 음절을 초성·중성·받침으로 분해합니다(유니코드 한글 음절 공식).</li>
+<li>일본 대표 음독을 '첫 자음 행 / 모음 / 끝소리(ん·く·き·つ·ち·う·い·없음)'로 분해합니다.</li>
+<li>규칙마다 조건(예: 받침 = ㄱ)과 기대 결과(예: 끝소리 ∈ {く, き})를 정의합니다.</li>
+<li>조건에 해당하는 상용한자 수를 분모, 기대 결과에 맞는 한자 수를 분자로 적중률을 구합니다.</li>
+<li>맞지 않는 한자는 예외 목록에 넣고, 다른 음독(오음·관용음) 중 규칙에 맞는 것이 있으면 "다른 읽기는 규칙형"이라고 표시합니다.</li>
+<li>한국 한자음이 여러 개인 한자(예: 樂 락·악·요)는 대표음을 기준으로 하되 다른 음도 함께 표시합니다.</li>
+<li>두음법칙 적용형(력 → 역)은 본음(력)으로 판정합니다(초성 ㄹ → ら행 규칙이 살도록).</li>
+</ol>
+<h3 id="6-4-음부-가족-생성">6.4 음부 가족 생성</h3>
+<ul>
+<li>KanjiVG의 <code>kvg:phon</code> 속성이 있는 구성 요소를 음부로 씁니다.</li>
+<li>음부 표시가 없는 형성자는 구성 요소 중 '같은 음독을 가진 한자 수'가 가장 많은 요소를 음부 후보로 추정하고, 수동 보정표로 확정합니다.</li>
+<li>가족 구성원이 2자 이상인 경우만 가족으로 인정합니다.</li>
+</ul>
+<hr />
+<h2 id="7-srs-알고리즘">7. SRS 알고리즘</h2>
+<h3 id="7-1-단계와-간격">7.1 단계와 간격</h3>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>이름</th>
+<th>다음 복습까지</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>새 카드</td>
+<td>같은 세션 안</td>
+</tr>
+<tr>
+<td>1</td>
+<td>학습 중 1</td>
+<td>4시간</td>
+</tr>
+<tr>
+<td>2</td>
+<td>학습 중 2</td>
+<td>1일</td>
+</tr>
+<tr>
+<td>3</td>
+<td>학습 중 3</td>
+<td>3일</td>
+</tr>
+<tr>
+<td>4</td>
+<td>익숙함 1</td>
+<td>1주</td>
+</tr>
+<tr>
+<td>5</td>
+<td>익숙함 2</td>
+<td>2주</td>
+</tr>
+<tr>
+<td>6</td>
+<td>숙달</td>
+<td>1개월</td>
+</tr>
+<tr>
+<td>7</td>
+<td>졸업 직전</td>
+<td>3개월</td>
+</tr>
+<tr>
+<td>8</td>
+<td>졸업</td>
+<td>복습하지 않음(지도에 진한색)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>정답: 한 단계 올라갑니다. 힌트를 썼으면 단계를 유지하고 간격만 1.5배로 늘립니다.</li>
+<li>오답: 단계 4 이하면 1로, 5 이상이면 2단계 내립니다.</li>
+<li>각 기한에 0~10%의 무작위 여유를 더해 복습이 한날에 몰리지 않게 합니다.</li>
+<li>4지선다는 찍어서 맞힐 확률(25%)이 있으므로, 답하는 데 걸린 시간이 너무 짧거나(0.8초 미만) "모르겠음"을 누른 경우를 따로 기록합니다.</li>
+</ul>
+<h3 id="7-2-하루-학습량-조절">7.2 하루 학습량 조절</h3>
+<ul>
+<li>기본값: 새 한자 4개, 복습 상한 30개(약 5~10분)</li>
+<li>밀린 복습이 상한의 2배를 넘으면 새 한자를 자동으로 0개로 하고 홈에 "복습 따라잡기 모드"를 표시합니다.</li>
+</ul>
+<h3 id="7-3-확장-여지">7.3 확장 여지</h3>
+<ul>
+<li>1차 버전은 위 고정 간격 방식을 쓰고, 기록이 충분히 쌓이면 FSRS 같은 기억 모델로 바꿀 수 있도록 응답 기록(카드, 시각, 정답 여부, 응답 시간, 오답 유형)을 원본 그대로 저장합니다.</li>
+</ul>
+<hr />
+<h2 id="8-4지선다-오답-보기-생성-알고리즘">8. 4지선다 오답 보기 생성 알고리즘</h2>
+<ol>
+<li>정답 읽기를 모라 단위로 나눕니다(예: がっこう → が·っ·こ·う).</li>
+<li>아래 변형을 우선순위대로 적용해 후보를 만듭니다.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>우선순위</th>
+<th>변형</th>
+<th>예: 정답 がっこう</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>장음 추가·삭제</td>
+<td>がっこ</td>
+</tr>
+<tr>
+<td>2</td>
+<td>촉음 추가·삭제</td>
+<td>がくこう</td>
+</tr>
+<tr>
+<td>3</td>
+<td>청음 ↔ 탁음·반탁음</td>
+<td>かっこう, がっごう</td>
+</tr>
+<tr>
+<td>4</td>
+<td>끝소리 교체(く↔き, つ↔ち, う↔い)</td>
+<td>がっこい</td>
+</tr>
+<tr>
+<td>5</td>
+<td>요음 추가·삭제(きょ↔き)</td>
+<td>がっきょう</td>
+</tr>
+<tr>
+<td>6</td>
+<td>같은 한국 한자음을 가진 다른 한자의 음독으로 교체</td>
+<td>校(교) 대신 같은 '교'인 橋(きょう) → がっきょう</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>다음 후보는 제외합니다.<ul>
+<li>정답과 같은 문자열</li>
+<li>같은 한자 표기의 다른 정식 읽기(예: 十分 じゅうぶん·じっぷん은 둘 다 정답이 될 수 있음)</li>
+<li>일본어 음운상 불가능한 형태(ん으로 시작, 촉음이 끝에 오는 형태 등)</li>
+</ul>
+</li>
+<li>남은 후보 중 서로 다른 변형 유형에서 3개를 고릅니다. 사용자가 자주 틀리는 오답 유형(F11)을 가중해서 뽑습니다.</li>
+<li>후보가 3개 미만이면 같은 급수의 비슷한 길이 단어 읽기로 채웁니다.</li>
+<li>뜻 문제의 오답 보기는 같은 품사·같은 급수 단어의 뜻에서 고르되, 뜻이 다른 한자어(F9)는 "한국어 직역 뜻"을 오답 보기 1개로 넣습니다.</li>
+</ol>
+<hr />
+<h2 id="9-학습-기록-데이터-모델">9. 학습 기록 데이터 모델</h2>
+<h3 id="9-1-저장소-키-구성">9.1 저장소 키 구성</h3>
+<table>
+<thead>
+<tr>
+<th>키</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h2k.version</code></td>
+<td>데이터 스키마 버전</td>
+</tr>
+<tr>
+<td><code>h2k.settings</code></td>
+<td>설정(F18, 테마 포함)</td>
+</tr>
+<tr>
+<td><code>h2k.cards</code></td>
+<td>카드별 SRS 상태</td>
+</tr>
+<tr>
+<td><code>h2k.log</code></td>
+<td>응답 기록(최근 1년, 오래된 것은 일별 요약으로 압축)</td>
+</tr>
+<tr>
+<td><code>h2k.daily</code></td>
+<td>일별 요약(히트맵·연속 학습일)</td>
+</tr>
+<tr>
+<td><code>h2k.session</code></td>
+<td>진행 중인 오늘의 학습 상태</td>
+</tr>
+<tr>
+<td><code>h2k.user.falsefriends</code></td>
+<td>사용자가 추가·수정한 주의 어휘</td>
+</tr>
+<tr>
+<td><code>h2k.placement</code></td>
+<td>진단 테스트 결과</td>
+</tr>
+</tbody>
+</table>
+<h3 id="9-2-내보내기-json-구조">9.2 내보내기 JSON 구조</h3>
+<pre><code class="language-json">{
+  &quot;app&quot;: &quot;hanja-to-kanji&quot;,
+  &quot;schema&quot;: 1,
+  &quot;exportedAt&quot;: &quot;2026-11-30T08:12:00+09:00&quot;,
+  &quot;dataVersion&quot;: &quot;2026.11&quot;,
+  &quot;settings&quot;: { &quot;theme&quot;: &quot;transit&quot;, &quot;newPerDay&quot;: 4, &quot;reviewCap&quot;: 30, &quot;meaningLang&quot;: &quot;ko&quot;, &quot;furigana&quot;: &quot;auto&quot;, &quot;tts&quot;: { &quot;voice&quot;: &quot;ja-JP&quot;, &quot;rate&quot;: 1.0 } },
+  &quot;placement&quot;: { &quot;takenAt&quot;: &quot;2026-11-30&quot;, &quot;levels&quot;: { &quot;N5&quot;: 0.97, &quot;N4&quot;: 0.93, &quot;N3&quot;: 0.8, &quot;N2&quot;: 0.6, &quot;N1&quot;: 0.35 } },
+  &quot;cards&quot;: {
+    &quot;k:港:on&quot;:   { &quot;stage&quot;: 3, &quot;due&quot;: &quot;2026-12-03T07:00:00+09:00&quot;, &quot;lapses&quot;: 1, &quot;added&quot;: &quot;2026-11-28&quot; },
+    &quot;w:空港:read&quot;: { &quot;stage&quot;: 2, &quot;due&quot;: &quot;2026-12-01T07:00:00+09:00&quot;, &quot;lapses&quot;: 0, &quot;added&quot;: &quot;2026-11-30&quot; }
+  },
+  &quot;log&quot;: [
+    { &quot;t&quot;: &quot;2026-11-30T07:41:12+09:00&quot;, &quot;card&quot;: &quot;w:協力:read&quot;, &quot;ok&quot;: true, &quot;ms&quot;: 4210, &quot;hint&quot;: false, &quot;rules&quot;: [&quot;fin_b_u&quot;, &quot;fin_ng_u&quot;], &quot;wrongType&quot;: null }
+  ],
+  &quot;daily&quot;: { &quot;2026-11-30&quot;: { &quot;reviews&quot;: 18, &quot;new&quot;: 4, &quot;correct&quot;: 15, &quot;minutes&quot;: 7 } },
+  &quot;userFalseFriends&quot;: []
+}
+</code></pre>
+<ul>
+<li>카드 ID 규칙: <code>k:한자:on|meaning</code>, <code>w:단어:read|meaning</code>, <code>ff:단어:sentence</code></li>
+<li>가져오기 시 <code>schema</code>가 다르면 변환 함수를 거치고, <code>dataVersion</code>이 달라 사라진 단어 카드는 보관 목록으로 옮깁니다.</li>
+</ul>
+<hr />
+<h2 id="10-기술-스택">10. 기술 스택</h2>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>선택</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>앱</td>
+<td>단일 <code>index.html</code> + 바닐라 JS(ES 모듈)</td>
+<td>빌드 도구 없이 GitHub Pages에 바로 배포</td>
+</tr>
+<tr>
+<td>그래프</td>
+<td>vis-network(CDN, 버전 고정)</td>
+<td>노드·엣지 그래프, 물리 엔진, 터치 지원</td>
+</tr>
+<tr>
+<td>저장</td>
+<td>localStorage → 용량 초과 시 IndexedDB</td>
+<td>서버 없이 개인 기록 저장</td>
+</tr>
+<tr>
+<td>음성</td>
+<td>Web Speech API(SpeechSynthesis)</td>
+<td>추가 데이터 없이 일본어 발음</td>
+</tr>
+<tr>
+<td>차트</td>
+<td>가벼운 SVG 직접 그리기(히트맵·막대)</td>
+<td>외부 라이브러리 최소화</td>
+</tr>
+<tr>
+<td>테마</td>
+<td>CSS 사용자 정의 속성(토큰) + 테마별 문구 표(JSON) + 테마 전용 부품 4개</td>
+<td>기능 코드와 표현을 분리해 테마 추가 비용을 줄임</td>
+</tr>
+<tr>
+<td>데이터 빌드</td>
+<td>Python 3 스크립트(<code>tools/build_data.py</code>)</td>
+<td>XML 파싱과 규칙 계산</td>
+</tr>
+<tr>
+<td>데이터 배포</td>
+<td><code>data/*.json</code>(gzip 압축 전송)</td>
+<td>첫 로드 이후 브라우저 캐시</td>
+</tr>
+<tr>
+<td>오프라인</td>
+<td>서비스 워커로 앱·데이터 캐시(P1)</td>
+<td>지하철 등 오프라인 학습</td>
+</tr>
+</tbody>
+</table>
+<h3 id="10-1-폴더-구조-안">10.1 폴더 구조(안)</h3>
+<pre><code>hanja-to-kanji/
+├─ index.html
+├─ js/        app.js, srs.js, quiz.js, distractors.js, graph.js, rules.js, storage.js, tts.js
+├─ css/       base.css(공통 뼈대), components.css
+├─ themes/    transit/ (tokens.css, strings.ko.json, parts.js), constellation/ (같은 구성)
+├─ data/      kanji.json, words.json, rules.json, families.json, falsefriends.json, sentences.json
+├─ tools/     build_data.py, rule_defs.yaml, phonetic_overrides.tsv, falsefriends.tsv
+└─ ATTRIBUTION.md
+</code></pre>
+<hr />
+<h2 id="11-테마-시스템-v0-3">11. 테마 시스템 (v0.3)</h2>
+<h3 id="11-1-구조">11.1 구조</h3>
+<pre><code>[공통 핵심]      데이터 · SRS · 퀴즈와 오답 보기 생성 · 규칙 판정 · 저장      ← 테마와 무관
+     │
+[공통 화면 뼈대]  같은 메뉴 항목과 순서, 같은 화면 영역, 같은 버튼 동작        ← 한 벌만 만듦
+     │
+[테마 묶음]      ① 디자인 토큰(CSS 변수: 색·글꼴·모서리·그림자)
+                 ② 문구 표(strings.ko.json)
+                 ③ 전용 부품 4개(오늘의 진행, 탐색 그림, 급수 진행, 연속 학습)
+</code></pre>
+<ul>
+<li>테마는 <code>&lt;html data-theme="transit|constellation"&gt;</code>으로 바꾸고, 토큰은 <code>themes/&lt;이름&gt;/tokens.css</code>에서 읽습니다.</li>
+<li>메뉴 위치는 테마 CSS로만 다릅니다: 노선도는 위쪽 검은 안내판 띠, 별자리는 왼쪽 세로 레일. 너비 1024px 미만에서는 둘 다 위쪽, 스마트폰은 둘 다 하단 탭 바입니다.</li>
+<li>메뉴 항목은 두 테마가 같습니다: 오늘 · 탐색 · 규칙 · 지도 · 주의 어휘 · 기록 (스마트폰 탭: 오늘 · 탐색 · 규칙 · 지도 · 더보기)</li>
+</ul>
+<h3 id="11-2-테마별-문구-표">11.2 테마별 문구 표</h3>
+<table>
+<thead>
+<tr>
+<th>개념(문구 키)</th>
+<th>노선도(기본)</th>
+<th>별자리(선택)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오늘의 학습 <code>today.title</code></td>
+<td>오늘의 노선</td>
+<td>오늘 밤의 하늘</td>
+</tr>
+<tr>
+<td>학습 시작 <code>today.start</code></td>
+<td>승차하기</td>
+<td>별 밝히기</td>
+</tr>
+<tr>
+<td>새 한자 <code>kanji.new</code></td>
+<td>새 역</td>
+<td>새 별</td>
+</tr>
+<tr>
+<td>복습 <code>review</code></td>
+<td>복습</td>
+<td>다시 볼 별</td>
+</tr>
+<tr>
+<td>메뉴: 탐색 <code>nav.explore</code></td>
+<td>노선도</td>
+<td>별자리</td>
+</tr>
+<tr>
+<td>메뉴: 규칙 <code>nav.rules</code></td>
+<td>노선 안내</td>
+<td>궤도 도감</td>
+</tr>
+<tr>
+<td>메뉴: 지도 <code>nav.map</code></td>
+<td>정복 지도</td>
+<td>하늘 지도</td>
+</tr>
+<tr>
+<td>메뉴: 주의 어휘 <code>nav.false</code></td>
+<td>주의 어휘</td>
+<td>유성 경보</td>
+</tr>
+<tr>
+<td>메뉴: 기록 <code>nav.log</code></td>
+<td>운행 기록</td>
+<td>관측 기록</td>
+</tr>
+<tr>
+<td>규칙으로 보기 <code>view.rules</code></td>
+<td>규칙 노선도</td>
+<td>규칙 궤도</td>
+</tr>
+<tr>
+<td>단어로 보기 <code>view.words</code></td>
+<td>단어 노선</td>
+<td>별자리</td>
+</tr>
+<tr>
+<td>두 규칙이 겹치는 한자 <code>node.interchange</code></td>
+<td>환승역</td>
+<td>겹궤도 별</td>
+</tr>
+<tr>
+<td>음부 가족 <code>family</code></td>
+<td>같은 소리 가족</td>
+<td>쌍성</td>
+</tr>
+<tr>
+<td>규칙 약점(F11) <code>weak.title</code></td>
+<td>○호선 지연 안내</td>
+<td>흐린 궤도 경보</td>
+</tr>
+<tr>
+<td>촉음화 해설(F12) <code>sokuon.title</code></td>
+<td>환승 경로</td>
+<td>두 별의 만남</td>
+</tr>
+<tr>
+<td>연속 학습(F15) <code>streak</code></td>
+<td>연속 n일째 운행</td>
+<td>연속 관측 n일(달의 위상)</td>
+</tr>
+<tr>
+<td>다음 문제 <code>quiz.next</code></td>
+<td>다음 역으로</td>
+<td>다음 별로</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>규칙 이름(예: 받침 ㄱ → く·き), 한자, 읽기, 숫자는 테마와 관계없이 같은 표기를 씁니다. 은유는 제목과 버튼에만 씁니다.</li>
+<li>문구 키가 한쪽 테마에 없으면 빌드 검사에서 실패하게 합니다.</li>
+</ul>
+<h3 id="11-3-색-인코딩-규칙">11.3 색 인코딩 규칙</h3>
+<p>색 하나에 정보 하나만 맡기고, 색이 아닌 수단(모양·글자·배지)으로도 같은 정보를 읽을 수 있게 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>정보</th>
+<th>노선도(기본)</th>
+<th>별자리(선택)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>규칙 종류</strong></td>
+<td>노선 색 + 노선 번호 배지(받침 1~5호선, 초성 H·O 등 문자선, 모음은 회색 점선 "참고")</td>
+<td>궤도 이름표(글자) + 궤도 테두리</td>
+</tr>
+<tr>
+<td><strong>학습 상태</strong></td>
+<td>역 모양: 꽉 찬 역 = 익숙함 이상, 테두리 역 = 학습 중, 점선 역 = 모름</td>
+<td>별 밝기와 색: 금색 빛 = 익숙함 이상, 하늘색 테두리 = 학습 중, 점선 = 모름</td>
+</tr>
+<tr>
+<td><strong>오늘 배울 한자</strong></td>
+<td>노란 테두리 + "오늘의 환승역/새 역" 꼬리표</td>
+<td>하늘색 빛 + "오늘의 새 별" 꼬리표</td>
+</tr>
+<tr>
+<td><strong>경고(뜻이 다른 한자어, 약점)</strong></td>
+<td>노란 바탕 경고판 + 검은 테두리</td>
+<td>산호색 테두리 + 진보라 바탕</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>노선도의 받침 노선 색은 규칙마다 고정합니다(1호선 ㄱ 주황, 2호선 ㄹ 초록, 3호선 ㅂ 파랑, 4호선 ㅇ 보라, 5호선 ㄴ·ㅁ 빨강, H선 초성 ㅎ 청록). 정확한 색값은 <code>design/DESIGN.md</code>를 따릅니다.</li>
+<li>단어로 보기에서는 노선에 규칙 색을 쓰지 않습니다(검은 선). 색이 규칙을 뜻하는 것은 규칙으로 보기에서뿐입니다.</li>
+</ul>
+<h3 id="11-4-테마-전용-부품">11.4 테마 전용 부품</h3>
+<p>네 부품은 테마마다 생김새가 다르지만 <strong>같은 입력 데이터</strong>를 받습니다.</p>
+<table>
+<thead>
+<tr>
+<th>부품</th>
+<th>입력</th>
+<th>노선도(기본)</th>
+<th>별자리(선택)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오늘의 진행 <code>TodayProgress</code></td>
+<td>복습 수·완료 수, 새 한자 목록, 예상 시간</td>
+<td>정차역 타임라인(출발 → 복습 → 새 역들 → 도착)</td>
+<td>진행 고리 + 둘레의 새 별</td>
+</tr>
+<tr>
+<td>탐색 그림 <code>ExploreView</code></td>
+<td>보기 종류, 가운데 한자, 노드·연결 목록, 학습 상태</td>
+<td>규칙 노선도 / 단어 노선</td>
+<td>규칙 궤도 / 별자리</td>
+</tr>
+<tr>
+<td>급수 진행 <code>LevelProgress</code></td>
+<td>급수별 숙달 수·전체 수</td>
+<td>N5 → N1 급수 노선(역 채우기)</td>
+<td>급수별 고리 5개</td>
+</tr>
+<tr>
+<td>연속 학습 <code>Streak</code></td>
+<td>연속 일수, 최근 7일</td>
+<td>연속 n일째 운행 + 운행 점</td>
+<td>달의 위상 7개</td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-5-탐색-그림-배치-규칙">11.5 탐색 그림 배치 규칙</h3>
+<p><strong>노선도: 규칙으로 보기</strong>
+1. 고른 한자를 화면 가운데 환승역에 둡니다.
+2. 그 한자의 규칙을 최대 3개 고릅니다(받침 → 초성 → 모음 참고 순서).
+3. 첫 규칙은 가로, 둘째는 세로, 셋째는 대각선 노선으로 가운데 역을 지나게 합니다.
+4. 노선마다 같은 규칙의 한자를 빈도순으로 골라 가운데 역 양쪽에 번갈아 놓습니다(한쪽 2~3개, 간격 일정).
+5. 다른 노선 위의 역이 화면에 있는 다른 규칙도 따르면 역 이름 아래에 작은 노선 배지를 붙입니다(선을 더 긋지 않음).
+6. 역을 누르면 그 역을 가운데로 다시 배치하고, 바뀌는 동안 노선이 미끄러지듯 옮겨 갑니다.
+- 스마트폰: 노선을 한 번에 하나만 세로로 보여 주고, 위쪽 노선 탭으로 바꿉니다.</p>
+<p><strong>노선도: 단어로 보기</strong>
+- 고른 한자를 출발역으로 두고, 단어마다 가지 노선을 위·아래·왼쪽·오른쪽으로 뻗습니다(가지 4~8개, 넘치면 "더 보기").
+- 가지 위 순서: 단어 → 단어의 다른 한자 → 그 한자의 대표 단어(2단계, 흐리게).</p>
+<p><strong>별자리: 규칙으로 보기(규칙 궤도)</strong>
+- 고른 한자를 가운데 별로 두고, 규칙마다 동심원 궤도를 하나씩 그립니다(안쪽부터 받침 → 초성 → 모음).
+- 궤도 위의 별은 같은 간격으로 놓고, 궤도 밝기는 그 규칙의 내 정답률을 따릅니다(F11 흐린 궤도).
+- 두 궤도에 모두 속하는 한자는 겹궤도 별(이중 고리)로 표시합니다.</p>
+<p><strong>별자리: 단어로 보기(별자리)</strong>
+- vis-network 물리 배치를 쓰되, 가운데 한자는 고정하고 별 사이 최소 간격을 둡니다.</p>
+<h3 id="11-6-글꼴">11.6 글꼴</h3>
+<table>
+<thead>
+<tr>
+<th>테마</th>
+<th>한국어</th>
+<th>일본어</th>
+<th>숫자·로마자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>노선도</td>
+<td>IBM Plex Sans KR</td>
+<td>IBM Plex Sans JP</td>
+<td>Space Grotesk</td>
+</tr>
+<tr>
+<td>별자리</td>
+<td>Noto Sans KR</td>
+<td>Zen Kaku Gothic New</td>
+<td>Space Grotesk</td>
+</tr>
+<tr>
+<td>- 고른 테마의 글꼴만 불러오고, Google Fonts의 글자 범위 분할(unicode-range) 덕분에 실제로 쓰는 글자 묶음만 받습니다.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-7-테마-일관성-점검-목록">11.7 테마 일관성 점검 목록</h3>
+<ul>
+<li>모든 화면이 두 테마에 다 있고, 버튼 수와 동작이 같은가</li>
+<li>문구 표의 키가 두 테마에 모두 있는가</li>
+<li>두 테마 모두 본문 글자 대비 4.5:1 이상인가(별자리의 흐린 글자 포함)</li>
+<li>색만으로 전달하는 정보가 없는가(11.3절)</li>
+<li>테마를 바꿔도 탐색 경로·퀴즈 진행이 유지되는가</li>
+</ul>
+<hr />
+<h2 id="12-화면-구성">12. 화면 구성</h2>
+<table>
+<thead>
+<tr>
+<th>화면</th>
+<th>주요 내용</th>
+<th>관련 기능</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오늘</td>
+<td>오늘 할 일 요약, 학습 시작 버튼, 연속 학습일, 백업 알림</td>
+<td>F1, F15, F18</td>
+</tr>
+<tr>
+<td>학습 세션</td>
+<td>문제 카드, 4지선다, 힌트, 해설, 진행 막대</td>
+<td>F3, F7, F17</td>
+</tr>
+<tr>
+<td>탐색</td>
+<td>검색창, 규칙으로 보기·단어로 보기 전환, 탐색 그림, 한자·단어 상세 패널, 추천 단어</td>
+<td>F4, F5, F8, F13, F14</td>
+</tr>
+<tr>
+<td>규칙</td>
+<td>규칙 학습 경로, 규칙 카드(적중률·예외), 집중 퀴즈, 규칙 약점</td>
+<td>F6, F11, F12</td>
+</tr>
+<tr>
+<td>지도</td>
+<td>JLPT 급수별 격자, 진행 막대, 필터</td>
+<td>F10, F13</td>
+</tr>
+<tr>
+<td>주의 어휘</td>
+<td>뜻이 다른 한자어 목록, 착각 문장 퀴즈</td>
+<td>F9, F16</td>
+</tr>
+<tr>
+<td>기록</td>
+<td>히트맵, 통계, 약점 한자</td>
+<td>F11, F15</td>
+</tr>
+<tr>
+<td>설정</td>
+<td>학습량, 표시, 테마, TTS, 진단 테스트 다시 하기, 내보내기·가져오기</td>
+<td>F2, F17, F18, F19</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>화면 이름은 기능 기준이고, 실제 표시 문구는 테마 문구 표(11.2절)를 따릅니다. 예: 탐색 = 노선도 / 별자리</li>
+<li><strong>PC</strong>: 메뉴는 노선도 테마에서 위쪽 안내판 띠, 별자리 테마에서 왼쪽 레일(11.1절). 탐색 화면은 그림(왼쪽 2/3)과 상세 패널(오른쪽 1/3)을 나란히 둡니다.</li>
+<li><strong>스마트폰</strong>: 하단 탭 바(오늘·탐색·규칙·지도·더보기). 상세 패널은 아래에서 올라오는 시트로 엽니다. 4지선다 버튼은 엄지로 누르기 쉬운 화면 아래쪽 절반에 둡니다.</li>
+<li>일본어 글꼴은 시스템 글꼴을 쓰되 <code>lang="ja"</code>를 지정해 한자가 중국·한국 자형으로 보이지 않게 합니다. 한국 정자체 표시는 <code>lang="ko"</code>로 지정합니다.</li>
+</ul>
+<hr />
+<h2 id="13-비기능-요구사항">13. 비기능 요구사항</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>첫 로드</td>
+<td>4G 환경에서 첫 화면 3초 이내(이후 캐시로 1초 이내)</td>
+</tr>
+<tr>
+<td>반응 속도</td>
+<td>퀴즈 답 선택 후 해설 표시 100ms 이내</td>
+</tr>
+<tr>
+<td>그래프</td>
+<td>노드 60개까지 스마트폰에서 끊김 없음</td>
+</tr>
+<tr>
+<td>저장</td>
+<td>모든 응답 직후 자동 저장, 탭을 닫아도 기록 손실 없음</td>
+</tr>
+<tr>
+<td>반응형</td>
+<td>너비 360px부터 PC까지, 가로 스크롤 없음</td>
+</tr>
+<tr>
+<td>접근성</td>
+<td>키보드로 퀴즈 풀기(1~4 숫자키, Space로 TTS), 색 외에 아이콘·글자로도 상태 표시</td>
+</tr>
+<tr>
+<td>다크 모드</td>
+<td>별자리 테마가 어두운 화면 역할을 함. 노선도 테마의 어두운 변형은 P2에서 검토</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>학습 기록은 기기 밖으로 나가지 않음(외부 전송 없음)</td>
+</tr>
+<tr>
+<td>브라우저</td>
+<td>최신 Chrome, Safari(iOS 16+), Edge</td>
+</tr>
+<tr>
+<td>라이선스</td>
+<td>앱 정보 화면에 데이터 출처·라이선스 표기</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="14-개발-단계-마일스톤">14. 개발 단계 (마일스톤)</h2>
+<h3 id="m0-데이터-파이프라인">M0. 데이터 파이프라인</h3>
+<ul>
+<li>KANJIDIC2·JMdict·상용한자·JLPT 목록 병합, 단어 읽기 분할</li>
+<li>대응 규칙 정의(<code>rule_defs.yaml</code>)와 적중률·예외 계산</li>
+<li>음부 가족 초안 생성</li>
+<li><strong>완료 기준</strong>: <code>data/*.json</code> 생성, 규칙별 적중률 리포트 출력</li>
+</ul>
+<h3 id="m1-학습-핵심-mvp">M1. 학습 핵심 (MVP)</h3>
+<ul>
+<li>오늘의 학습(F1), SRS(F3), 읽기 추측 퀴즈와 오답 보기(F7), TTS(F17), 저장·내보내기(F18)</li>
+<li>테마 구조(11장): 노선도 테마의 토큰·문구 표·전용 부품을 분리한 형태로 구현</li>
+<li><strong>완료 기준</strong>: 매일 5~10분 세션을 일주일 동안 실제로 써 볼 수 있음</li>
+</ul>
+<h3 id="m2-진단과-지도">M2. 진단과 지도</h3>
+<ul>
+<li>수준 진단 테스트(F2), JLPT 정복 지도(F10), 대응 규칙 카드(F6)</li>
+<li><strong>완료 기준</strong>: 첫 실행에서 진단 후 지도가 칠해진 상태로 시작</li>
+</ul>
+<h3 id="m3-네트워크-탐색">M3. 네트워크 탐색</h3>
+<ul>
+<li>한자 상세와 탐색(F4): 노선도 테마의 규칙 노선도(자동 배치, 11.5절)와 단어 노선</li>
+<li>음부 가족(F5), 추천 단어(F8), 뜻이 다른 한자어 목록(F9)</li>
+<li><strong>완료 기준</strong>: 1차 버전(P0) 완성</li>
+</ul>
+<h3 id="m4-2차-버전-p1">M4. 2차 버전(P1)</h3>
+<ul>
+<li>규칙 약점 대시보드(F11), 촉음화·연탁 카드(F12), 자형 비교(F13), 예문 후리가나 자동 조절(F14), 서비스 워커 오프라인</li>
+<li><strong>별자리 테마 추가와 테마 전환(F19)</strong>: 토큰·문구 표·전용 부품 4개, 11.7절 점검 목록 통과</li>
+</ul>
+<h3 id="m5-다듬기-p2">M5. 다듬기(P2)</h3>
+<ul>
+<li>연속 학습일·히트맵(F15), 착각 문장 퀴즈(F16), FSRS 전환 검토</li>
+</ul>
+<hr />
+<h2 id="15-위험-요소와-대응">15. 위험 요소와 대응</h2>
+<table>
+<thead>
+<tr>
+<th>위험</th>
+<th>영향</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한국어 단어 뜻 데이터 부족</td>
+<td>뜻 표기가 영어로 많이 남음</td>
+<td>빈도 상위 단어부터 번역 생성·검수, 없으면 영어로 대체 표시</td>
+</tr>
+<tr>
+<td>단어별 한자 읽기 분할 오류</td>
+<td>규칙 해설·오답 보기가 틀림</td>
+<td>공개 후리가나 분할 데이터 활용, 분할 실패 단어는 해설에서 제외</td>
+</tr>
+<tr>
+<td>규칙 적중률이 기대보다 낮음</td>
+<td>학습 동기 저하</td>
+<td>적중률을 솔직히 보여 주고, 낮은 규칙은 '참고 규칙'으로 분리</td>
+</tr>
+<tr>
+<td>4지선다 찍기</td>
+<td>SRS 단계가 실제 실력보다 높아짐</td>
+<td>"모르겠음" 버튼, 너무 빠른 응답 표시, 졸업 전 확인 문제</td>
+</tr>
+<tr>
+<td>그래프 과부하</td>
+<td>탐색이 어지러움</td>
+<td>1~2단계 이웃만 표시, 노드 60개 상한, 필터</td>
+</tr>
+<tr>
+<td>노선도 자동 배치의 어려움</td>
+<td>노선이 겹치거나 읽기 어려움</td>
+<td>가운데 환승역 중심의 고정 배치(11.5절), 노선 최대 3개, 노선당 역 4~6개</td>
+</tr>
+<tr>
+<td>테마 간 기능 차이 발생</td>
+<td>한 테마에서만 되는 기능이 생김</td>
+<td>공통 화면 뼈대 + 전용 부품 4개로 제한, 문구 키 빌드 검사, 11.7절 점검 목록</td>
+</tr>
+<tr>
+<td>테마 글꼴 용량</td>
+<td>첫 로딩이 느려짐</td>
+<td>고른 테마 글꼴만 불러오기, 글자 범위 분할 활용</td>
+</tr>
+<tr>
+<td>JLPT 급수의 비공식성</td>
+<td>급수 분류가 실제 시험과 다를 수 있음</td>
+<td>앱 안에 "비공식 추정" 표시</td>
+</tr>
+<tr>
+<td>기기 간 기록 불일치</td>
+<td>기록 손실</td>
+<td>병합 가져오기, 7일 백업 알림</td>
+</tr>
+<tr>
+<td>CC BY-SA 의무</td>
+<td>라이선스 위반</td>
+<td>ATTRIBUTION.md와 앱 정보 화면에 출처 표기, 가공 데이터 공개</td>
+</tr>
+<tr>
+<td>iOS TTS 일본어 음성 미설치</td>
+<td>발음이 안 나옴</td>
+<td>설치 방법 안내, 버튼 숨김</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="16-성공-지표-개인-사용-기준">16. 성공 지표 (개인 사용 기준)</h2>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>목표(3개월)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>연속 학습일</td>
+<td>주 5일 이상 학습</td>
+</tr>
+<tr>
+<td>졸업·숙달 한자</td>
+<td>상용한자 2,136자 중 80% 이상</td>
+</tr>
+<tr>
+<td>처음 보는 한자어 읽기 추측 정답률</td>
+<td>진단 시점 대비 +20%p</td>
+</tr>
+<tr>
+<td>규칙별 정답률</td>
+<td>모든 P0 규칙 80% 이상</td>
+</tr>
+<tr>
+<td>뜻이 다른 한자어</td>
+<td>위험도 ★3 항목 전부 졸업</td>
+</tr>
+<tr>
+<td>세션 시간</td>
+<td>평균 10분 이내 유지</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="17-결정된-사항과-남은-확인-사항">17. 결정된 사항과 남은 확인 사항</h2>
+<h3 id="17-1-결정된-사항-v0-3">17.1 결정된 사항 (v0.3)</h3>
+<ul>
+<li>테마: 기본 <strong>음운 노선도</strong>(시안 B), 선택 <strong>한자 별자리</strong>(시안 C). 1차 버전은 노선도 테마로 완성하고 별자리는 M4에서 추가</li>
+<li>탐색은 두 테마 공통으로 "규칙으로 보기·단어로 보기" 두 보기를 가짐</li>
+<li>앱 이름: 한자음으로 읽는 일본어 (Hanja to Kanji)</li>
+<li>사용자: 본인(N1 보유, N5~N1 전체 복습)</li>
+<li>첫 화면은 오늘의 학습, 하루 5~10분, SRS 자동 복습, 4지선다</li>
+<li>상용한자 2,136자 전체, PC·스마트폰 반응형</li>
+<li>저장은 브라우저, 기기 간 이동은 JSON 내보내기·가져오기</li>
+<li>1차 버전(P0)에 핵심 기능 4개와 추천 기능 1~5 포함</li>
+<li>2차 버전(P1)에 추천 기능 6~9, 선택(P2)에 추천 기능 10~11</li>
+<li>발음은 브라우저 TTS, 예외 규칙은 적중률 표시, 뜻은 한국어 우선</li>
+</ul>
+<h3 id="17-2-개발-시작-시-확인할-사항">17.2 개발 시작 시 확인할 사항</h3>
+<ul>
+<li>한국어 훈(뜻) 데이터의 출처와 라이선스</li>
+<li>한국어 단어 뜻 번역 생성 방법(검수 범위, 우선 번역할 단어 수)</li>
+<li>JLPT 급수 목록 출처 확정</li>
+<li>어휘 범위(8,000~12,000개 중 어디까지 넣을지)와 데이터 크기</li>
+<li>뜻이 다른 한자어 초기 목록 50~100개 큐레이션과 사전 검수</li>
+<li>노선도 자동 배치(11.5절)를 실제 데이터로 시험해 노선당 역 수와 간격 확정</li>
+<li>별자리 테마 그래프의 빛 효과가 스마트폰에서 느리지 않은지 확인</li>
+</ul></article></main>
+<button id="top" aria-label="맨 위로">↑</button>
+<script>
+(function(){
+ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ // 그룹 접기/펼치기
+ $$('.grp-h:not(.static)').forEach(function(b){b.addEventListener('click',function(e){
+  if(e.target.closest('a')){return}
+  var g=b.parentNode;g.classList.toggle('open');b.setAttribute('aria-expanded',g.classList.contains('open'))})});
+ // 모바일 메뉴
+ function close(){document.body.classList.remove('open')}
+ $('#menu').onclick=function(){document.body.classList.toggle('open')};
+ $('#scrim').onclick=close;
+ $$('#nav a').forEach(function(a){a.addEventListener('click',close)});
+ // 검색
+ $('#q').addEventListener('input',function(){
+  var v=this.value.trim().toLowerCase();
+  $$('#nav .grp').forEach(function(g){
+   var any=false,gh=$('.grp-h',g),gm=!!v&&gh.textContent.toLowerCase().indexOf(v)>-1;if(gm)any=true;
+   $$('li',g).forEach(function(li){var ok=!v||gm||li.textContent.toLowerCase().indexOf(v)>-1;li.classList.toggle('hide',!ok);if(ok)any=true});
+   g.style.display=(!v||any)?'':'none';
+   if(v&&any)g.classList.add('open');
+  });
+ });
+ // 스크롤 위치 표시
+ var links=$$('#nav li a'),map={};
+ links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+ var heads=$$('#doc h2[id],#doc h3[id]');
+ $$('#nav .grp-h a').forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+ links=$$('#nav a');
+ function spy(){
+  var y=window.scrollY+80,cur=null;
+  heads.forEach(function(h){if(h.offsetTop<=y)cur=h});
+  links.forEach(function(a){a.classList.remove('active')});
+  if(cur&&map[cur.id]){var a=map[cur.id];a.classList.add('active');
+   var g=a.closest('.grp');if(g&&!g.classList.contains('open')&&!$('#q').value)g.classList.add('open');
+   var nav=$('#nav'),r=a.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+   if(r.top<nr.top||r.bottom>nr.bottom)nav.scrollTop+=r.top-nr.top-nr.height/3}
+  $('#top').classList.toggle('show',window.scrollY>600);
+ }
+ var t;window.addEventListener('scroll',function(){cancelAnimationFrame(t);t=requestAnimationFrame(spy)});spy();
+ $('#top').onclick=function(){window.scrollTo({top:0})};
+ // 테마
+ var root=document.documentElement;
+ try{var s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+ $('#theme').onclick=function(){
+  var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+})();
+</script>
+</body>
+</html>

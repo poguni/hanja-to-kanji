@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시안 C · 한자 별자리</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E7E5E0;--panel:#FFFFFF;--text:#1F2328;--muted:#5C6470;--line:#D3D0C8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16171A;--panel:#202227;--text:#E8E8E6;--muted:#A0A6AE;--line:#33363C}}
+:root[data-theme=dark]{--bg:#16171A;--panel:#202227;--text:#E8E8E6;--muted:#A0A6AE;--line:#33363C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+.wrap{max-width:1520px;margin:0 auto;padding:32px 16px 80px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.top h1{margin:0;font-size:30px}
+.top p{margin:8px 0 0;color:var(--muted);max-width:760px;line-height:1.7}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;background:var(--panel)}
+.tabs a[aria-current]{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+h2.sec{font-size:18px;margin:36px 0 14px;display:flex;align-items:center;gap:10px}
+h2.sec span{font-size:13px;font-weight:400;color:var(--muted)}
+.cap{font-size:15px;margin:22px 0 10px;color:var(--muted);font-weight:500}
+.desk{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.12);background:#0B1026}
+.desk-bar{height:34px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px}
+.desk-bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.desk-body{overflow-x:auto}
+.phones{display:flex;flex-wrap:wrap;gap:40px}
+.phone{display:flex;flex-direction:column;gap:12px;align-items:center}
+.phone-frame{width:410px;max-width:100%;padding:10px;border-radius:52px;background:#111;box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.phone-frame>div{border-radius:42px;overflow:hidden;width:390px;max-width:100%}
+.phone-cap{font-size:14px;color:var(--muted)}
+@media (max-width:440px){.phone-frame{padding:6px;border-radius:40px}.phone-frame>div{border-radius:34px;overflow-x:auto}}
+.c-jp{font-family:'Zen Kaku Gothic New',sans-serif}
+.c-num{font-family:'Space Grotesk',sans-serif}
+.c-sky{background-color:#0E1430;background-image:radial-gradient(circle at 12% 18%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 37% 72%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 64% 12%,#C9D2FF 0 1px,transparent 1.5px),radial-gradient(circle at 82% 58%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 27% 44%,#C9D2FF 0 .8px,transparent 1.2px),radial-gradient(circle at 91% 86%,#FFFFFF 0 .8px,transparent 1.2px),radial-gradient(circle at 52% 93%,#C9D2FF 0 .8px,transparent 1.2px),radial-gradient(circle at 6% 80%,#FFFFFF 0 .8px,transparent 1.2px);background-size:220px 180px}
+.c-star{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900}
+.c-on{background:#FFD27A;color:#0B1026;box-shadow:0 0 0 6px rgba(255,210,122,.18),0 0 28px 6px rgba(255,210,122,.45)}
+.c-mid{background:#0B1026;color:#7FD8FF;border:2px solid #7FD8FF;box-shadow:0 0 18px 2px rgba(127,216,255,.35)}
+.c-off{background:#0B1026;color:#A3ACCF;border:1.5px dashed #5B6696}
+.c-lb{position:absolute;transform:translateX(-50%);font-size:12px;color:#A3ACCF;white-space:nowrap;text-align:center}
+.c-ring{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.c-ring>span{width:48px;height:48px;border-radius:50%;background:#131A3A;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;color:#E9ECF8}
+.c-dual{outline:2px solid #FFD27A;outline-offset:5px}
+.c-orbit{position:absolute;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box}
+.c-tag{position:absolute;transform:translate(-50%,-50%);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;background:#0B1026}
+.c-sky{background-color:#0B1026;background-image:radial-gradient(circle at 12% 18%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 37% 72%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 64% 12%,#C9D2FF 0 1px,transparent 1.5px),radial-gradient(circle at 82% 58%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 27% 44%,#C9D2FF 0 .8px,transparent 1.2px),radial-gradient(circle at 91% 86%,#FFFFFF 0 .8px,transparent 1.2px);background-size:180px 160px}
+.c-on{background:#FFD27A;color:#0B1026;box-shadow:0 0 0 5px rgba(255,210,122,.18),0 0 20px 4px rgba(255,210,122,.45)}
+.c-mid{background:#0B1026;color:#7FD8FF;border:2px solid #7FD8FF;box-shadow:0 0 14px 2px rgba(127,216,255,.35)}
+.c-dual{outline:2px solid #FFD27A;outline-offset:4px}
+.c-sky{background-color:#0B1026;background-image:radial-gradient(circle at 12% 18%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 37% 72%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 64% 12%,#C9D2FF 0 1px,transparent 1.5px),radial-gradient(circle at 82% 58%,#FFFFFF 0 1px,transparent 1.5px),radial-gradient(circle at 27% 44%,#C9D2FF 0 .8px,transparent 1.2px);background-size:180px 160px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div style="font-size:13px;color:var(--muted);letter-spacing:1px">한자음으로 읽는 일본어 (Hanja to Kanji) · 디자인 시안</div>
+      <h1>시안 C · 한자 별자리</h1>
+      <p><b>선택 테마.</b> 아는 한자가 별처럼 빛나는 밤하늘. 같은 한자를 나누는 단어가 별자리 선으로 이어지고, 규칙은 궤도로, 약한 규칙은 "흐린 궤도"로, 촉음화는 "두 별의 만남"으로 보여 줍니다.</p>
+    </div>
+    <nav class="tabs" aria-label="시안 이동"><a href="concept-a-ink-seal.html">시안 A</a> <a href="concept-b-transit-map.html">시안 B</a> <a href="concept-c-constellation.html" aria-current="page">시안 C</a></nav>
+  </header>
+  <h2 class="sec">데스크톱 <span>너비 1440px 기준, 창 크기에 맞춰 늘어남</span></h2>
+  <h3 class="cap">별자리 · 단어로 보기</h3>
+  <div class="desk"><div class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="desk-body">
+<div style="min-height: 1120px; background: #0B1026; color: #E9ECF8; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-wrap: wrap">
+
+  <nav aria-label="주 메뉴" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; padding: 32px 20px; border-right: 1px solid #1E2754; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: #FFD27A; box-shadow: inset -10px -4px 0 0 #0B1026, 0 0 20px rgba(255,210,122,.4)"></div>
+      <div style="line-height: 1.25"><div style="font-weight: 700; font-size: 15px">한자음으로 읽는 일본어</div><div class="c-num" style="font-size: 11px; letter-spacing: 2px; color: #A3ACCF">HANJA TO KANJI</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>오늘 밤</a>
+      <a href="#" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #0B1026; background: #FFD27A; font-size: 15px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="7" r="2"></circle><circle cx="18" cy="5" r="2"></circle><circle cx="12" cy="18" r="2"></circle><path d="M7 7.5l9-2M6.2 8.6l4.8 7.8M17 7l-4 9"></path></svg>별자리</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 4v2M12 18v2M4 12h2M18 12h2"></path></svg>궤도 도감</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg>하늘 지도</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 14l6 6M8 4l12 12"></path></svg>유성 경보</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>관측 기록</a>
+    </div>
+    <div style="margin-top: auto; background: #131A3A; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; color: #A3ACCF">연속 관측</span>
+      <span class="c-num" style="font-size: 30px; font-weight: 700">23<span style="font-size: 14px; font-weight: 500; margin-left: 4px; font-family: 'Noto Sans KR', sans-serif">일</span></span>
+      <div style="display: flex; gap: 6px" aria-label="최근 7일 달의 위상">
+        <i style="width: 16px; height: 16px; border-radius: 50%; background: #FFD27A; box-shadow: inset -6px 0 0 #131A3A"></i><i style="width: 16px; height: 16px; border-radius: 50%; background: #FFD27A; box-shadow: inset -4px 0 0 #131A3A"></i><i style="width: 16px; height: 16px; border-radius: 50%; background: #FFD27A; box-shadow: inset -2px 0 0 #131A3A"></i><i style="width: 16px; height: 16px; border-radius: 50%; background: #FFD27A"></i><i style="width: 16px; height: 16px; border-radius: 50%; background: #FFD27A; box-shadow: inset 2px 0 0 #131A3A"></i><i style="width: 16px; height: 16px; border-radius: 50%; background: #FFD27A; box-shadow: inset 4px 0 0 #131A3A"></i><i style="width: 16px; height: 16px; border-radius: 50%; border: 1.5px dashed #FFD27A; box-sizing: border-box"></i>
+      </div>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 24px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+      <div>
+        <p style="margin: 0 0 4px; font-size: 14px; color: #A3ACCF">11월 30일 월요일 밤</p>
+        <h1 style="margin: 0; font-size: 36px; font-weight: 700">오늘 밝힐 별 <span class="c-num" style="color: #FFD27A">4</span>개</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap">
+        <div style="display: flex; gap: 22px">
+          <div><div class="c-num" style="font-size: 26px; font-weight: 700">18</div><div style="font-size: 12px; color: #A3ACCF">다시 볼 별</div></div>
+          <div><div class="c-num" style="font-size: 26px; font-weight: 700">7<span style="font-size: 14px">분</span></div><div style="font-size: 12px; color: #A3ACCF">관측 시간</div></div>
+        </div>
+        <button type="button" style="height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FFD27A; color: #0B1026; font: inherit; font-size: 17px; font-weight: 700; box-shadow: 0 0 30px rgba(255,210,122,.35)">별 밝히기</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section class="c-sky" style="flex: 999 1 560px; min-width: 0; border-radius: 24px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #1E2754">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+            <h2 style="margin: 0; font-size: 20px">生 자리와 港 자리</h2>
+            <div role="tablist" aria-label="탐색 보기" style="display: flex; padding: 4px; background: #131A3A; border: 1px solid #1E2754; border-radius: 999px">
+              <button type="button" role="tab" aria-selected="false" style="height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #C4CAE4; font: inherit; font-size: 13px">규칙으로 보기</button>
+              <button type="button" role="tab" aria-selected="true" style="height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: #FFD27A; color: #0B1026; font: inherit; font-size: 13px; font-weight: 700">단어로 보기</button>
+            </div>
+          </div>
+          <span style="font-size: 13px; color: #A3ACCF">같은 한자를 나누는 단어가 별자리 선으로 이어집니다</span>
+        </div>
+        <div style="overflow-x: auto">
+          <div style="position: relative; width: 720px; height: 520px; margin: 0 auto">
+            <svg width="720" height="520" viewBox="0 0 720 520" aria-hidden="true" style="position: absolute; inset: 0">
+              <path d="M210 250 L95 120 M210 250 L330 130 M210 250 L80 380 M210 250 L250 430 M210 250 L360 300 M95 120 L60 40 M330 130 L380 55" stroke="#FFD27A" stroke-opacity=".55" stroke-width="1.6" fill="none"></path>
+              <path d="M520 260 L610 150 M520 260 L640 350 M520 260 L470 410 M360 300 L520 260" stroke="#7FD8FF" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="5 6" fill="none"></path>
+              <path d="M520 260 L560 90" stroke="#FF9B8A" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="2 6" fill="none"></path>
+            </svg>
+            <div class="c-star c-on" style="left: 210px; top: 250px; width: 76px; height: 76px; font-size: 40px">生</div>
+            <div class="c-star c-on" style="left: 95px; top: 120px; width: 50px; height: 50px; font-size: 18px">生活</div>
+            <div class="c-star c-on" style="left: 330px; top: 130px; width: 50px; height: 50px; font-size: 18px">学生</div>
+            <div class="c-star c-on" style="left: 80px; top: 380px; width: 50px; height: 50px; font-size: 18px">先生</div>
+            <div class="c-star c-mid" style="left: 250px; top: 430px; width: 50px; height: 50px; font-size: 18px">生命</div>
+            <div class="c-star c-on" style="left: 360px; top: 300px; width: 44px; height: 44px; font-size: 22px">空</div>
+            <div class="c-star c-off" style="left: 60px; top: 40px; width: 36px; height: 36px; font-size: 13px">活動</div>
+            <div class="c-star c-off" style="left: 380px; top: 55px; width: 36px; height: 36px; font-size: 13px">学校</div>
+
+            <div class="c-star c-mid" style="left: 520px; top: 260px; width: 84px; height: 84px; font-size: 44px; box-shadow: 0 0 0 10px rgba(127,216,255,.12), 0 0 40px 10px rgba(127,216,255,.45)">港</div>
+            <div class="c-star c-off" style="left: 610px; top: 150px; width: 54px; height: 54px; font-size: 18px; border-color: #7FD8FF; color: #E9ECF8">空港</div>
+            <div class="c-star c-off" style="left: 640px; top: 350px; width: 54px; height: 54px; font-size: 18px; border-color: #7FD8FF; color: #E9ECF8">港湾</div>
+            <div class="c-star c-off" style="left: 470px; top: 410px; width: 54px; height: 54px; font-size: 18px">出港</div>
+            <div class="c-star" style="left: 560px; top: 90px; width: 40px; height: 40px; font-size: 20px; background: #0B1026; color: #FF9B8A; border: 2px solid #FF9B8A">巷</div>
+
+            <span class="c-lb" style="left: 210px; top: 294px">생 · せい</span>
+            <span class="c-lb" style="left: 520px; top: 308px; color: #7FD8FF; font-weight: 700">항 · こう · 오늘의 새 별</span>
+            <span class="c-lb" style="left: 560px; top: 116px; color: #FF9B8A">쌍성 · 같은 음부</span>
+            <span class="c-lb" style="left: 610px; top: 182px">くうこう</span>
+            <span class="c-lb" style="left: 640px; top: 382px">こうわん</span>
+            <span class="c-lb" style="left: 470px; top: 442px">しゅっこう</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: #A3ACCF">
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; background: #FFD27A; box-shadow: 0 0 8px #FFD27A"></i>밝힌 별(익숙함)</span>
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #7FD8FF; box-sizing: border-box"></i>빛나는 중(학습 중)</span>
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed #5B6696; box-sizing: border-box"></i>아직 어두운 별</span>
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #FF9B8A; box-sizing: border-box"></i>쌍성(음부 가족)</span>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #131A3A; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #1E2754">
+          <div style="display: flex; align-items: center; gap: 16px">
+            <span class="c-jp" style="font-size: 84px; font-weight: 900; line-height: 1; color: #7FD8FF; text-shadow: 0 0 24px rgba(127,216,255,.5)">港</span>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 14px; color: #A3ACCF">항구 <b style="color: #E9ECF8; font-size: 18px">항</b></span>
+              <span class="c-jp" style="font-size: 28px; font-weight: 700">こう</span>
+              <span class="c-jp" style="font-size: 13px; color: #A3ACCF">훈독 みなと · N2</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 12px; color: #A3ACCF; letter-spacing: 1px">이 별이 도는 규칙 궤도</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <span style="padding: 7px 12px; border-radius: 999px; border: 1px solid #7FD8FF; color: #7FD8FF; font-size: 13px">받침 ㅇ → う·い</span>
+              <span style="padding: 7px 12px; border-radius: 999px; border: 1px solid #7FD8FF; color: #7FD8FF; font-size: 13px">초성 ㅎ → か행</span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <button type="button" style="flex: 1; height: 48px; border-radius: 14px; border: 0; background: #7FD8FF; color: #0B1026; font: inherit; font-size: 15px; font-weight: 700">관측 목록에 추가</button>
+            <button type="button" aria-label="港 발음 듣기" style="width: 48px; height: 48px; border-radius: 14px; border: 1px solid #2E3A75; background: transparent; color: #E9ECF8; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16 9a4 4 0 010 6"></path></svg></button>
+          </div>
+        </section>
+
+        <section style="background: #131A3A; border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #1E2754">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 17px">하늘 지도</h2><span class="c-num" style="font-size: 13px; color: #A3ACCF">1,388 / 2,136</span></div>
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div class="c-ring" style="background: conic-gradient(#FFD27A 0 100%, #2A3366 0)"><span>100</span></div><span class="c-num" style="font-size: 12px; color: #A3ACCF">N5</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div class="c-ring" style="background: conic-gradient(#FFD27A 0 96%, #2A3366 0)"><span>96</span></div><span class="c-num" style="font-size: 12px; color: #A3ACCF">N4</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div class="c-ring" style="background: conic-gradient(#FFD27A 0 78%, #2A3366 0)"><span>78</span></div><span class="c-num" style="font-size: 12px; color: #A3ACCF">N3</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div class="c-ring" style="background: conic-gradient(#7FD8FF 0 54%, #2A3366 0)"><span>54</span></div><span class="c-num" style="font-size: 12px; color: #A3ACCF">N2</span></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div class="c-ring" style="background: conic-gradient(#7FD8FF 0 31%, #2A3366 0)"><span>31</span></div><span class="c-num" style="font-size: 12px; color: #A3ACCF">N1</span></div>
+          </div>
+        </section>
+
+        <section style="background: #2A1730; border-radius: 22px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #FF9B8A">
+          <span style="font-size: 12px; font-weight: 700; color: #FF9B8A; letter-spacing: 1px">유성 경보 · 뜻이 다른 한자어</span>
+          <div style="display: flex; align-items: baseline; gap: 12px"><span class="c-jp" style="font-size: 30px; font-weight: 900">結構</span><span class="c-jp" style="color: #A3ACCF">けっこう</span></div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #E9ECF8"><span style="color: #A3ACCF; text-decoration: line-through">결구</span> → 훌륭함 · 충분함 · "됐어요"(사양)</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+  </div></div>
+  <h3 class="cap">별자리 · 규칙으로 보기(규칙 궤도) · 흐린 궤도 경보 · 두 별의 만남</h3>
+  <div class="desk"><div class="desk-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="desk-body">
+<div style="min-height: 1120px; background: #0B1026; color: #E9ECF8; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-wrap: wrap">
+
+  <nav aria-label="주 메뉴" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; padding: 32px 20px; border-right: 1px solid #1E2754; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: #FFD27A; box-shadow: inset -10px -4px 0 0 #0B1026, 0 0 20px rgba(255,210,122,.4)"></div>
+      <div style="line-height: 1.25"><div style="font-weight: 700; font-size: 15px">한자음으로 읽는 일본어</div><div class="c-num" style="font-size: 11px; letter-spacing: 2px; color: #A3ACCF">HANJA TO KANJI</div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>오늘 밤</a>
+      <a href="#" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #0B1026; background: #FFD27A; font-size: 15px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="7" r="2"></circle><circle cx="18" cy="5" r="2"></circle><circle cx="12" cy="18" r="2"></circle><path d="M7 7.5l9-2M6.2 8.6l4.8 7.8M17 7l-4 9"></path></svg>별자리</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 4v2M12 18v2M4 12h2M18 12h2"></path></svg>궤도 도감</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg>하늘 지도</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 14l6 6M8 4l12 12"></path></svg>유성 경보</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; text-decoration: none; color: #E9ECF8; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>관측 기록</a>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 32px 40px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <div>
+        <p style="margin: 0 0 4px; font-size: 14px; color: #A3ACCF">별자리 · <span class="c-jp">港</span>을 도는 궤도</p>
+        <h1 style="margin: 0; font-size: 34px">규칙 궤도</h1>
+      </div>
+      <div role="tablist" aria-label="탐색 보기" style="display: flex; padding: 4px; background: #131A3A; border: 1px solid #1E2754; border-radius: 999px">
+        <button type="button" role="tab" aria-selected="true" style="height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: #FFD27A; color: #0B1026; font: inherit; font-size: 14px; font-weight: 700">규칙으로 보기</button>
+        <button type="button" role="tab" aria-selected="false" style="height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #C4CAE4; font: inherit; font-size: 14px">단어로 보기</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <section class="c-sky" style="flex: 999 1 560px; min-width: 0; border-radius: 24px; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; border: 1px solid #1E2754">
+        <div style="overflow-x: auto">
+          <div style="position: relative; width: 720px; height: 540px; margin: 0 auto">
+            <div class="c-orbit" style="left: 360px; top: 270px; width: 260px; height: 260px; border: 2px solid rgba(127,216,255,.75); box-shadow: 0 0 24px rgba(127,216,255,.18)"></div>
+            <div class="c-orbit" style="left: 360px; top: 270px; width: 440px; height: 440px; border: 2px solid rgba(127,216,255,.5)"></div>
+            <div class="c-orbit" style="left: 360px; top: 270px; width: 520px; height: 520px; border: 1.5px dashed rgba(255,155,138,.55)"></div>
+
+            <div class="c-star c-mid" style="left: 360px; top: 270px; width: 92px; height: 92px; font-size: 48px; box-shadow: 0 0 0 10px rgba(127,216,255,.12), 0 0 44px 12px rgba(127,216,255,.45)">港</div>
+
+            <div class="c-star c-on" style="left: 473px; top: 205px; width: 46px; height: 46px; font-size: 24px">公</div>
+            <div class="c-star c-on" style="left: 295px; top: 157px; width: 46px; height: 46px; font-size: 24px">生</div>
+            <div class="c-star c-mid" style="left: 247px; top: 335px; width: 46px; height: 46px; font-size: 24px">京</div>
+            <div class="c-star c-on" style="left: 425px; top: 383px; width: 46px; height: 46px; font-size: 24px">東</div>
+
+            <div class="c-star c-on c-dual" style="left: 435px; top: 63px; width: 46px; height: 46px; font-size: 24px">學</div>
+            <div class="c-star c-on" style="left: 153px; top: 195px; width: 46px; height: 46px; font-size: 24px">海</div>
+            <div class="c-star c-off" style="left: 285px; top: 477px; width: 46px; height: 46px; font-size: 24px">火</div>
+            <div class="c-star c-mid c-dual" style="left: 567px; top: 345px; width: 46px; height: 46px; font-size: 24px">合</div>
+
+            <div class="c-star c-off" style="left: 620px; top: 120px; width: 40px; height: 40px; font-size: 20px; border-color: #FF9B8A; color: #FF9B8A">法</div>
+            <div class="c-star c-off" style="left: 108px; top: 400px; width: 40px; height: 40px; font-size: 20px; border-color: #FF9B8A; color: #FF9B8A">協</div>
+
+            <span class="c-tag" style="left: 230px; top: 270px; color: #7FD8FF; border: 1px solid #7FD8FF">받침 ㅇ → う·い · 88%</span>
+            <span class="c-tag" style="left: 588px; top: 255px; color: #7FD8FF; border: 1px solid rgba(127,216,255,.6)">초성 ㅎ → か행 · 79%</span>
+            <span class="c-tag" style="left: 360px; top: 528px; color: #FF9B8A; border: 1px solid #FF9B8A">받침 ㅂ → う · 62% 흐린 궤도</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: #A3ACCF">
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; background: #FFD27A; box-shadow: 0 0 8px #FFD27A"></i>밝힌 별(익숙함)</span>
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #7FD8FF; box-sizing: border-box"></i>빛나는 중(학습 중)</span>
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed #5B6696; box-sizing: border-box"></i>어두운 별(모름)</span>
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 12px; height: 12px; border-radius: 50%; background: #FFD27A; outline: 2px solid #FFD27A; outline-offset: 2px"></i>겹궤도 별(규칙 2개)</span>
+          <span>궤도 이름표 숫자 = 내 정답률 · 궤도가 흐릴수록 약한 규칙</span>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section style="background: #2A1730; border: 1px solid #FF9B8A; border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center">
+            <h2 style="margin: 0; font-size: 17px; color: #FFB4A6">흐린 궤도 경보</h2>
+            <span style="font-size: 12px; color: #E3C9CF">내 정답률 기준</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 90px 42px; align-items: center; gap: 10px 12px; font-size: 14px">
+            <span>받침 ㅂ → う</span><span style="height: 8px; border-radius: 999px; background: #3D2440; overflow: hidden"><i style="display: block; height: 100%; width: 62%; background: #FF9B8A"></i></span><b class="c-num" style="text-align: right">62%</b>
+            <span>초성 ㅇ → が행</span><span style="height: 8px; border-radius: 999px; background: #3D2440; overflow: hidden"><i style="display: block; height: 100%; width: 70%; background: #FF9B8A"></i></span><b class="c-num" style="text-align: right">70%</b>
+            <span>받침 ㄹ → つ·ち</span><span style="height: 8px; border-radius: 999px; background: #3D2440; overflow: hidden"><i style="display: block; height: 100%; width: 84%; background: #FFD27A"></i></span><b class="c-num" style="text-align: right">84%</b>
+          </div>
+          <p style="margin: 0; font-size: 13px; color: #E3C9CF">자주 틀리는 유형: <b style="color: #FFFFFF">장음 빠뜨림</b> (きょう → きょ)</p>
+          <button type="button" style="height: 48px; border: 0; border-radius: 14px; background: #FF9B8A; color: #2A1730; font: inherit; font-size: 15px; font-weight: 700">흐린 궤도 밝히기 · 10문항</button>
+        </section>
+
+        <section style="background: #131A3A; border: 1px solid #1E2754; border-radius: 22px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <h2 style="margin: 0; font-size: 17px">두 별의 만남</h2>
+            <span style="font-size: 12px; color: #A3ACCF">촉음화</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 10px">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="c-jp" style="width: 56px; height: 56px; border-radius: 50%; background: #FFD27A; color: #0B1026; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; box-shadow: 0 0 22px rgba(255,210,122,.45)">出</span><span class="c-jp" style="font-size: 14px">しゅ<s style="color: #FF9B8A">つ</s></span></div>
+            <svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10h36M32 4l6 6-6 6" stroke="#7FD8FF" stroke-width="2" fill="none"></path></svg>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="c-jp" style="width: 56px; height: 56px; border-radius: 50%; background: #0B1026; border: 2px solid #7FD8FF; color: #7FD8FF; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; box-shadow: 0 0 22px rgba(127,216,255,.4)">港</span><span class="c-jp" style="font-size: 14px">こう</span></div>
+          </div>
+          <p class="c-jp" style="margin: 0; text-align: center; font-size: 26px; font-weight: 900; color: #FFD27A">しゅっこう</p>
+          <p style="margin: 0; font-size: 13px; color: #C4CAE4; line-height: 1.6; text-align: center">받침 ㄹ(つ) 뒤에 か행이 오면 つ가 작은 っ로 줄어들어요.</p>
+        </section>
+
+        <section style="background: #131A3A; border: 1px solid #1E2754; border-radius: 22px; padding: 16px 20px; display: flex; align-items: center; gap: 14px">
+          <span class="c-jp" style="width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; background: #FFD27A; color: #0B1026; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; outline: 2px solid #FFD27A; outline-offset: 4px">學</span>
+          <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #C4CAE4"><b style="color: #E9ECF8">겹궤도 별</b> · 학은 받침 ㄱ 궤도와 초성 ㅎ 궤도를 함께 돌아요. <span class="c-jp">がく</span></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+  </div></div>
+
+  <h2 class="sec">스마트폰 <span>390 × 844</span></h2>
+  <div class="phones">
+    <div class="phone"><div class="phone-frame"><div>
+<div class="c-sky" style="width: 390px; height: 844px; box-sizing: border-box; color: #E9ECF8; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; padding: 26px 22px 0; display: flex; flex-direction: column; gap: 18px">
+    <header style="display: flex; justify-content: space-between; align-items: center">
+      <div>
+        <p style="margin: 0; font-size: 13px; color: #A3ACCF">11월 30일 월요일 밤</p>
+        <h1 style="margin: 2px 0 0; font-size: 26px">오늘 밤의 하늘</h1>
+      </div>
+      <div style="width: 38px; height: 38px; border-radius: 50%; background: #FFD27A; box-shadow: inset -10px -4px 0 0 #0B1026, 0 0 18px rgba(255,210,122,.4)"></div>
+    </header>
+
+    <section style="position: relative; height: 270px; display: flex; align-items: center; justify-content: center">
+      <div style="width: 230px; height: 230px; border-radius: 50%; background: conic-gradient(#FFD27A 0 0%, #1E2754 0); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(127,216,255,.12)">
+        <div style="width: 206px; height: 206px; border-radius: 50%; background: #0E1430; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+          <span style="font-size: 13px; color: #A3ACCF">오늘 밝힐 별</span>
+          <span class="c-num" style="font-size: 56px; font-weight: 700; line-height: 1.1">22</span>
+          <span style="font-size: 13px; color: #A3ACCF">복습 18 · 새 별 4 · 7분</span>
+        </div>
+      </div>
+      <div class="c-jp" style="position: absolute; left: 16px; top: 18px; width: 50px; height: 50px; border-radius: 50%; background: #0B1026; border: 2px solid #7FD8FF; color: #7FD8FF; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; box-shadow: 0 0 22px rgba(127,216,255,.5)">港</div>
+      <div class="c-jp" style="position: absolute; right: 14px; top: 30px; width: 44px; height: 44px; border-radius: 50%; background: #0B1026; border: 1.5px dashed #7FD8FF; color: #E9ECF8; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">浸</div>
+      <div class="c-jp" style="position: absolute; left: 24px; bottom: 16px; width: 44px; height: 44px; border-radius: 50%; background: #0B1026; border: 1.5px dashed #7FD8FF; color: #E9ECF8; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">透</div>
+      <div class="c-jp" style="position: absolute; right: 20px; bottom: 26px; width: 44px; height: 44px; border-radius: 50%; background: #0B1026; border: 1.5px dashed #7FD8FF; color: #E9ECF8; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">湾</div>
+    </section>
+
+    <button type="button" style="height: 56px; border: 0; border-radius: 999px; background: #FFD27A; color: #0B1026; font: inherit; font-size: 17px; font-weight: 700; box-shadow: 0 0 30px rgba(255,210,122,.3)">별 밝히기 시작</button>
+
+    <section style="background: #131A3A; border: 1px solid #1E2754; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between">
+      <div><p style="margin: 0; font-size: 12px; color: #A3ACCF">연속 관측</p><p class="c-num" style="margin: 2px 0 0; font-size: 24px; font-weight: 700">23<span style="font-size: 13px; font-family: 'Noto Sans KR', sans-serif; margin-left: 3px">일</span></p></div>
+      <div style="display: flex; gap: 6px" aria-label="최근 7일 달의 위상">
+        <i style="width: 18px; height: 18px; border-radius: 50%; background: #FFD27A; box-shadow: inset -7px 0 0 #131A3A"></i><i style="width: 18px; height: 18px; border-radius: 50%; background: #FFD27A; box-shadow: inset -4px 0 0 #131A3A"></i><i style="width: 18px; height: 18px; border-radius: 50%; background: #FFD27A; box-shadow: inset -2px 0 0 #131A3A"></i><i style="width: 18px; height: 18px; border-radius: 50%; background: #FFD27A"></i><i style="width: 18px; height: 18px; border-radius: 50%; background: #FFD27A; box-shadow: inset 2px 0 0 #131A3A"></i><i style="width: 18px; height: 18px; border-radius: 50%; background: #FFD27A; box-shadow: inset 4px 0 0 #131A3A"></i><i style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px dashed #FFD27A; box-sizing: border-box"></i>
+      </div>
+    </section>
+
+    <section style="background: #2A1730; border: 1px solid #FF9B8A; border-radius: 18px; padding: 12px 16px; display: flex; align-items: center; gap: 14px">
+      <span class="c-jp" style="font-size: 26px; font-weight: 900">結構</span>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; flex: 1"><b style="color: #FF9B8A">유성 경보</b><br>결구가 아니라 충분함 · "됐어요"</p>
+    </section>
+  </div>
+
+  <nav aria-label="하단 메뉴" style="height: 76px; margin-top: 16px; background: #0E1430; border-top: 1px solid #1E2754; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; font-weight: 700; color: #FFD27A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>오늘 밤</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="7" r="2"></circle><circle cx="18" cy="5" r="2"></circle><circle cx="12" cy="18" r="2"></circle><path d="M7 7.5l9-2M6.2 8.6l4.8 7.8M17 7l-4 9"></path></svg>별자리</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>궤도 도감</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg>하늘 지도</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>더보기</a>
+  </nav>
+</div>
+    </div></div><div class="phone-cap">홈 · 오늘 밤의 하늘</div></div>
+    <div class="phone"><div class="phone-frame"><div>
+<div class="c-sky" style="width: 390px; height: 844px; box-sizing: border-box; color: #E9ECF8; font-family: 'Noto Sans KR', sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <header style="padding: 20px 22px 8px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 24px">별자리</h1>
+      <button type="button" aria-label="별 검색" style="width: 44px; height: 44px; border: 0; background: transparent; color: #E9ECF8; display: flex; align-items: center; justify-content: center; margin-right: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+    </div>
+    <div role="tablist" aria-label="탐색 보기" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 4px; background: #131A3A; border: 1px solid #1E2754; border-radius: 999px">
+      <button type="button" role="tab" aria-selected="true" style="height: 38px; border: 0; border-radius: 999px; background: #FFD27A; color: #0B1026; font: inherit; font-size: 14px; font-weight: 700">규칙으로 보기</button>
+      <button type="button" role="tab" aria-selected="false" style="height: 38px; border: 0; border-radius: 999px; background: transparent; color: #C4CAE4; font: inherit; font-size: 14px">단어로 보기</button>
+    </div>
+  </header>
+
+  <section aria-label="港의 규칙 궤도" style="position: relative; width: 346px; height: 346px; margin: 6px auto 0">
+    <div class="c-orbit" style="left: 173px; top: 173px; width: 180px; height: 180px; border: 2px solid rgba(127,216,255,.75)"></div>
+    <div class="c-orbit" style="left: 173px; top: 173px; width: 300px; height: 300px; border: 2px solid rgba(127,216,255,.45)"></div>
+    <div class="c-star c-mid" style="left: 173px; top: 173px; width: 72px; height: 72px; font-size: 38px; box-shadow: 0 0 0 8px rgba(127,216,255,.12), 0 0 36px 10px rgba(127,216,255,.45)">港</div>
+    <div class="c-star c-on" style="left: 251px; top: 128px; width: 38px; height: 38px; font-size: 20px">公</div>
+    <div class="c-star c-on" style="left: 128px; top: 95px; width: 38px; height: 38px; font-size: 20px">生</div>
+    <div class="c-star c-mid" style="left: 95px; top: 218px; width: 38px; height: 38px; font-size: 20px">京</div>
+    <div class="c-star c-on" style="left: 218px; top: 251px; width: 38px; height: 38px; font-size: 20px">東</div>
+    <div class="c-star c-on c-dual" style="left: 224px; top: 32px; width: 38px; height: 38px; font-size: 20px">學</div>
+    <div class="c-star c-on" style="left: 32px; top: 122px; width: 38px; height: 38px; font-size: 20px">海</div>
+    <div class="c-star c-off" style="left: 122px; top: 314px; width: 38px; height: 38px; font-size: 20px">火</div>
+    <div class="c-star c-mid c-dual" style="left: 314px; top: 224px; width: 38px; height: 38px; font-size: 20px">合</div>
+  </section>
+
+  <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 6px 22px 0">
+    <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid #7FD8FF; color: #7FD8FF; font-size: 12px; font-weight: 700">안쪽 · 받침 ㅇ → う·い 88%</span>
+    <span style="padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(127,216,255,.6); color: #7FD8FF; font-size: 12px; font-weight: 700">바깥 · 초성 ㅎ → か행 79%</span>
+  </div>
+
+  <section aria-label="별 정보 미리 보기" style="position: absolute; left: 0; right: 0; bottom: 76px; background: #131A3A; border-top: 1px solid #2E3A75; border-radius: 22px 22px 0 0; padding: 10px 20px 16px; display: flex; flex-direction: column; gap: 10px">
+    <i style="align-self: center; width: 40px; height: 5px; border-radius: 3px; background: #2E3A75"></i>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span class="c-jp" style="font-size: 40px; font-weight: 900; line-height: 1; color: #7FD8FF">港</span>
+      <div style="flex: 1; font-size: 13px; line-height: 1.5"><b style="font-size: 15px">항구 항 · <span class="c-jp">こう</span></b><br><span style="color: #A3ACCF">오늘의 새 별 · 겹궤도 별 2개와 연결</span></div>
+      <a href="#" style="min-height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 700">별 정보</a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; background: #2A1730; border: 1px solid #FF9B8A; border-radius: 14px; padding: 10px 12px; font-size: 13px">
+      <b style="color: #FFB4A6">흐린 궤도</b><span style="flex: 1">받침 ㅂ → う · <b class="c-num">62%</b></span><a href="#" style="color: #FFB4A6; font-weight: 700; min-height: 44px; display: flex; align-items: center">밝히기</a>
+    </div>
+  </section>
+
+  <nav aria-label="하단 메뉴" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: #0E1430; border-top: 1px solid #1E2754; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"></path></svg>오늘 밤</a>
+    <a href="#" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; font-weight: 700; color: #FFD27A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="7" r="2"></circle><circle cx="18" cy="5" r="2"></circle><circle cx="12" cy="18" r="2"></circle><path d="M7 7.5l9-2M6.2 8.6l4.8 7.8M17 7l-4 9"></path></svg>별자리</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg>궤도 도감</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"></path></svg>하늘 지도</a>
+    <a href="#" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 11px; color: #C4CAE4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>더보기</a>
+  </nav>
+</div>
+    </div></div><div class="phone-cap">별자리 · 규칙으로 보기</div></div>
+    <div class="phone"><div class="phone-frame"><div>
+<div class="c-sky" style="width: 390px; height: 844px; box-sizing: border-box; color: #E9ECF8; font-family: 'Noto Sans KR', sans-serif; padding: 18px 22px 22px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+  <header style="display: flex; align-items: center; gap: 12px">
+    <button type="button" aria-label="학습 닫기" style="width: 44px; height: 44px; border: 0; background: transparent; color: #E9ECF8; display: flex; align-items: center; justify-content: center; margin-left: -10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <div style="flex: 1; height: 6px; border-radius: 999px; background: #1E2754; overflow: hidden"><i style="display: block; width: 45%; height: 100%; background: #FFD27A; box-shadow: 0 0 10px #FFD27A"></i></div>
+    <span class="c-num" style="font-size: 14px; font-weight: 700">10/22</span>
+  </header>
+
+  <section style="position: relative; height: 270px; display: flex; align-items: center; justify-content: center">
+    <div style="position: absolute; width: 250px; height: 250px; border-radius: 50%; border: 1px dashed #2E3A75"></div>
+    <div style="position: absolute; width: 180px; height: 180px; border-radius: 50%; border: 1px solid #1E2754"></div>
+    <div style="width: 150px; height: 150px; border-radius: 50%; background: #0E1430; border: 2px solid #7FD8FF; box-shadow: 0 0 0 12px rgba(127,216,255,.08), 0 0 50px 8px rgba(127,216,255,.35); display: flex; flex-direction: column; align-items: center; justify-content: center">
+      <span class="c-jp" style="font-size: 50px; font-weight: 900; line-height: 1.1">浸透</span>
+      <span style="font-size: 12px; color: #A3ACCF; margin-top: 4px">새 별 · N1</span>
+    </div>
+    <span style="position: absolute; left: 34px; top: 40px; padding: 6px 12px; border-radius: 999px; background: #131A3A; border: 1px solid #7FD8FF; color: #7FD8FF; font-size: 14px; font-weight: 700">침</span>
+    <span style="position: absolute; right: 34px; bottom: 40px; padding: 6px 12px; border-radius: 999px; background: #131A3A; border: 1px solid #7FD8FF; color: #7FD8FF; font-size: 14px; font-weight: 700">투</span>
+  </section>
+  <p style="margin: 0; text-align: center; font-size: 15px; color: #A3ACCF">한국 한자음을 실마리로 읽기를 골라 보세요</p>
+
+  <div role="radiogroup" aria-label="보기" style="display: flex; flex-direction: column; gap: 10px">
+    <button type="button" role="radio" aria-checked="true" class="c-jp" style="height: 56px; border: 0; border-radius: 16px; background: #FFD27A; color: #0B1026; font-size: 20px; font-weight: 900; box-shadow: 0 0 26px rgba(255,210,122,.4); display: flex; align-items: center; justify-content: space-between; padding: 0 18px">しんとう
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button>
+    <button type="button" role="radio" aria-checked="false" class="c-jp" style="height: 56px; border: 1px solid #2E3A75; border-radius: 16px; background: #131A3A; color: #C4CAE4; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">しんと<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 500; color: #A3ACCF">장음 빠뜨림</span></button>
+    <button type="button" role="radio" aria-checked="false" class="c-jp" style="height: 56px; border: 1px solid #2E3A75; border-radius: 16px; background: #131A3A; color: #C4CAE4; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">ちんとう<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 500; color: #A3ACCF">초성 혼동 ㅊ→ち</span></button>
+    <button type="button" role="radio" aria-checked="false" class="c-jp" style="height: 56px; border: 1px solid #2E3A75; border-radius: 16px; background: #131A3A; color: #C4CAE4; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; padding: 0 18px">しんどう<span style="font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 500; color: #A3ACCF">탁음 혼동</span></button>
+  </div>
+
+  <section style="background: #131A3A; border: 1px solid #1E2754; border-radius: 16px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 14px">
+    <div style="display: flex; align-items: center; gap: 10px"><span class="c-jp" style="font-size: 20px; font-weight: 900; color: #7FD8FF">浸</span><span>침 · 받침 ㅁ → ん</span><span class="c-jp" style="margin-left: auto; font-weight: 700">しん</span></div>
+    <div style="display: flex; align-items: center; gap: 10px"><span class="c-jp" style="font-size: 20px; font-weight: 900; color: #7FD8FF">透</span><span>투 · 모음 ㅜ → う (참고 규칙)</span><span class="c-jp" style="margin-left: auto; font-weight: 700">とう</span></div>
+  </section>
+
+  <button type="button" style="margin-top: auto; height: 56px; border: 1px solid #FFD27A; border-radius: 999px; background: transparent; color: #FFD27A; font: inherit; font-size: 17px; font-weight: 700">다음 별로</button>
+</div>
+    </div></div><div class="phone-cap">읽기 추측 퀴즈 · 오답 유형 꼬리표</div></div>
+  </div>
+</div>
+</body>
+</html>
