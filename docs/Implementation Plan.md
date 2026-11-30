@@ -62,7 +62,7 @@
 | JLPT 급수 | Jonathan Waller 계열 공개 목록(예: kanji-data 저장소). M0-1에서 라이선스 확인 후 확정, 앱에 "비공식 추정" 표시 | PRD 6.1절 |
 | 저장소 | M1은 **localStorage만** 사용. 응답 기록 추정치 연 1.5MB 내외로 5MB 한도 안. 4MB를 넘으면 IndexedDB 전환(조건부 작업) | 단순함 우선 |
 | 그래프 라이브러리 | 노선도 테마는 **SVG 고정 배치(직접 그림)**, vis-network는 별자리 테마의 "단어로 보기"에서만 지연 로드(M4) | DESIGN 8.2절, PRD 11.5절 |
-| 로컬 실행 | `python -m http.server 8000` (ES 모듈은 file://에서 동작하지 않음) | 추가 의존성 없음 |
+| 로컬 실행 | `npm run serve` → `tools/serve.py` (ES 모듈은 file://에서 동작하지 않음. 기본 http.server는 동시 연결이 적어 M1-2에서 교체) | 추가 의존성 없음 |
 | git | 현재 폴더는 아직 git 저장소가 아님. 사용자가 만든 GitHub 저장소를 이 폴더에 연결(`git init` + `git remote add` 또는 clone 후 파일 이동)한 뒤 첫 커밋 | 커밋은 사용자가 직접 |
 
 ---
@@ -78,7 +78,7 @@ Hanja to Kanji/
 │  ├─ base.css                   공통 화면 뼈대 (토큰 이름만 참조, 색 값 하드코딩 금지)
 │  └─ components.css             공통 컴포넌트 (주 버튼, 퀴즈 보기, 정보판, 시트, 탭 바 …)
 ├─ themes/
-│  ├─ transit/                   tokens.css · strings.ko.json · parts.js · fonts.json
+│  ├─ transit/                   tokens.css · strings.ko.json · parts.js · parts.css · fonts.json
 │  └─ constellation/             (M4) 같은 구성
 ├─ js/
 │  ├─ main.js                    부팅: 데이터 로드 → 저장소 → 테마 → 라우터
@@ -114,6 +114,7 @@ Hanja to Kanji/
 │  ├─ falsefriends.tsv           주의 어휘 큐레이션
 │  ├─ check_strings.mjs          두 테마 문구 키 일치 검사
 │  ├─ check_tokens.mjs           css/·js/ 안의 색 값 하드코딩 검사
+│  ├─ serve.py                   로컬 개발 서버 (npm run serve, Playwright)
 │  ├─ raw/                       (git 제외) 원본 파일
 │  └─ out/                       rule_report.md 등 리포트 (커밋)
 ├─ tests/
@@ -364,11 +365,25 @@ Hanja to Kanji/
 | 부품 연결 | `themes/transit/parts.js`가 전용 부품 4개(TodayProgress·ExploreView·LevelProgress·Streak)를 같은 입력 형식(DESIGN 8.2)으로 내보냄. M1에서는 TodayProgress만 구현, 나머지는 해당 단계에서 |
 | 검사 스크립트 | `check_strings.mjs`(테마 간 키 일치 + 코드에서 쓴 키가 문구 표에 있는지), `check_tokens.mjs`(`css/`·`js/`에 `#hex`·`rgb(` 없음) |
 
+**구현하며 정한 것 (2026-11-30)**
+- **부품 모양 CSS**: 테마 전용 부품의 모양은 `themes/<이름>/parts.css`에 둡니다. 부품 모양도 테마 묶음에 속하기 때문입니다. `theme.js`가 토큰 CSS와 함께 불러옵니다.
+- **스마트폰의 '더보기' 탭**: 설정 화면(`#/settings`)으로 가고, 그 화면에 탭에 없는 주의 어휘와 운행 기록으로 가는 링크를 둡니다. 탭이 '더보기'로 표시되는 화면은 설정, 주의 어휘, 기록입니다.
+- **부품 모음 화면 `#/dev`**: 메뉴에는 없는 개발용 화면입니다.
+  - 공통 컴포넌트와 TodayProgress를 실제 데이터로 보여 줍니다.
+  - 시안과 비교할 때, 그리고 E2E로 터치 크기·`lang`·가로 스크롤을 검사할 때 씁니다.
+- **한국어 속 일본어**: 규칙 이름처럼 한국어와 일본어가 섞인 글은 `mixed()`가 가나·한자 부분만 `lang="ja"`로 감쌉니다. E2E에서 모든 화면의 가나·한자 글자에 `lang="ja"`가 있는지 검사합니다.
+- **색 하드코딩 검사 범위**: `css/`와 `js/`뿐 아니라 테마 폴더의 부품 CSS·JS(`tokens.css` 제외)도 검사합니다.
+- **로컬 서버를 `tools/serve.py`로 바꿈**
+  - 기본 `python -m http.server`는 대기 연결이 5개라서, ES 모듈을 한꺼번에 받을 때 연결이 거부되었습니다(E2E가 가끔 실패).
+  - 새 서버는 대기 열을 128로 늘리고, `.js` MIME 형식을 고정합니다.
+  - `npm run serve`와 Playwright가 이 서버를 씁니다.
+- **아직 만들지 않은 화면**: 메뉴 화면들은 제목과 "이 화면은 다음 단계에서 열려요." 안내만 보여 주고, 각 단계(M1-3~M3-5)에서 채웁니다.
+
 **검증 기준**
-- [ ] E2E: 세 가지 너비에서 메뉴가 DESIGN 6.1절 위치에 보이고, 메뉴 6개 순서가 오늘·탐색·규칙·지도·주의 어휘·기록
-- [ ] E2E: 탭 바 현재 칸에 `aria-current="page"`, 키보드 Tab으로 모든 메뉴에 닿음
-- [ ] `npm run check` 통과
-- [ ] 시안 B의 색·글꼴과 나란히 놓고 눈으로 비교(스크린숏 첨부)
+- [x] E2E: 세 가지 너비에서 메뉴가 DESIGN 6.1절 위치에 보이고, 메뉴 6개 순서가 오늘·탐색·규칙·지도·주의 어휘·기록 (800px에서도 위쪽 메뉴)
+- [x] E2E: 탭 바 현재 칸에 `aria-current="page"`, 키보드 Tab으로 모든 메뉴에 닿음
+- [x] `npm run check` 통과
+- [ ] 시안 B의 색·글꼴과 나란히 놓고 눈으로 비교(스크린숏 첨부) — 사용자 확인 대기
 
 **커밋**: `feat: 앱 기본 화면 뼈대와 노선도 테마 구조 구현`
 

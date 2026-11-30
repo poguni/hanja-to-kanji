@@ -5,9 +5,10 @@
   "description": "한자음으로 읽는 일본어 (Hanja to Kanji)",
   "type": "module",
   "scripts": {
-    "serve": "python -m http.server 8000",
+    "serve": "python tools/serve.py 8000",
     "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check": "node tools/check_strings.mjs && node tools/check_tokens.mjs"
   },
   "engines": {
     "node": ">=22"

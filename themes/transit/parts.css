@@ -1,0 +1,47 @@
+/* 노선도 전용 부품 모양 (DESIGN 8.2). 색은 토큰만 쓴다. */
+
+/* ---- TodayProgress: 정차역 타임라인 ---- */
+.today-progress { min-width: 0; }
+.tp-line { list-style: none; margin: 0; padding: 0; position: relative; display: flex; justify-content: space-between; }
+.tp-line::before,
+.tp-line::after {
+  content: ''; position: absolute; left: 12px; top: 18px; height: 8px; border-radius: 4px;
+}
+.tp-line::before { right: 12px; background: var(--line); }
+.tp-line::after { width: calc((100% - 24px) * var(--tp-passed, 0)); background: var(--text); }
+
+.tp-stop { position: relative; z-index: 1; width: 24px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tp-dot {
+  display: block; width: 24px; height: 24px; margin-top: 10px; border-radius: 50%;
+  background: var(--surface); border: 5px solid var(--line-color, var(--line));
+}
+.tp-stop[data-state="passed"] .tp-dot { background: var(--text); border-color: var(--text); }
+.tp-stop[data-state="current"] .tp-dot { width: 32px; height: 32px; margin-top: 6px; background: var(--accent); border-color: var(--text); }
+.tp-dot-arrive { border-radius: 4px; background: var(--text); border-color: var(--text); }
+.tp-name { font-size: 12px; white-space: nowrap; }
+.tp-stop[data-state="current"] .tp-name { font-weight: 700; }
+.tp-kanji { font-size: 14px; font-weight: 700; }
+.tp-ko, .tp-badges, .tp-long { display: none; }
+
+@media (max-width: 639px) {
+  .tp-line { flex-direction: column; }
+  .tp-line::before, .tp-line::after { display: none; }
+  .tp-stop {
+    width: auto; display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; align-items: center;
+    min-height: 44px; padding-bottom: 14px;
+  }
+  .tp-stop::after {
+    content: ''; position: absolute; left: 12px; top: 30px; bottom: 0; width: 6px; background: var(--line);
+  }
+  .tp-stop[data-state="passed"]::after { background: var(--text); }
+  .tp-stop:last-child::after { display: none; }
+  .tp-dot { justify-self: center; margin-top: 0; position: relative; z-index: 1; }
+  .tp-stop[data-state="current"] .tp-dot { margin-top: 0; }
+  .tp-name { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 16px; white-space: normal; }
+  .tp-short { display: none; }
+  .tp-long { display: inline; }
+  .tp-end:last-child .tp-name { color: var(--text-muted); font-size: 14px; }
+  .tp-kanji { font-size: 30px; line-height: 1; }
+  .tp-ko { display: inline; font-size: 14px; }
+  .tp-badges { display: flex; gap: var(--space-1); margin-left: auto; }
+}

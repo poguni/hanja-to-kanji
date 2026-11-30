@@ -27,7 +27,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `python -m http.server ${PORT}`,
+    command: `python tools/serve.py ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: true,
   },

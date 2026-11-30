@@ -1,0 +1,65 @@
+/* 음운 노선도 테마 토큰 (DESIGN.md 3장). 색 값은 이 파일에만 둔다. */
+
+:root[data-theme="transit"] {
+  /* 3.1 공통 의미 토큰 */
+  --bg: #F2F2EE;
+  --surface: #FFFFFF;
+  --surface-alt: #FFFFFF;
+  --surface-strong: #121417;
+  --surface-strong-2: #23262B;
+  --text: #121417;
+  --text-muted: #4F5560;
+  --text-soft: #D4D8DF;
+  --text-on-strong: #FFFFFF;
+  --text-on-strong-muted: #B8BEC8;
+  --line: #DADAD3;
+  --line-soft: #ECECE6;
+  --line-on-strong: #3A3F47;
+  --accent: #FFC93C;
+  --accent-ink: #121417;
+  --unknown-line: #121417;
+  --warn-bg: #FFF4D6;
+  --warn-line: #121417;
+  --warn-text: #121417;
+  --focus: #1864AB;
+
+  /* 3.2 노선 색 (흰 글자 대비 5:1 이상) */
+  --line-1: #C2410C;
+  --line-2: #237032;
+  --line-3: #1864AB;
+  --line-4: #6741D9;
+  --line-5: #C92A2A;
+  --line-ini: #0B7285;
+  --line-ref: #8A9099;
+  --line-dim: #B8BEC8;
+  --on-line: #FFFFFF;
+
+  /* 3.4 간격·모서리·그림자 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --page-pad: 40px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --border-strong: 2px;
+  --shadow-sheet: 0 -8px 24px rgba(18, 20, 23, .12);
+  --topbar-h: 76px;
+  --tabbar-h: 76px;
+
+  /* 4.1 글꼴 */
+  --font-ko: 'IBM Plex Sans KR', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-ja: 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  --font-num: 'Space Grotesk', 'IBM Plex Sans KR', sans-serif;
+}
+
+@media (max-width: 639px) {
+  :root[data-theme="transit"] {
+    --page-pad: 20px;
+  }
+}
