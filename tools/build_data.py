@@ -5,18 +5,19 @@
     python tools/build_data.py
 
 단계(구현 계획 M0): ① 한자 → ② 어휘 → ③ 읽기 분할 → ④ 음부 가족 → ⑤ 규칙 → ⑦ 한국어 뜻 → ⑧ 출력
-④ 음부 가족은 ③의 대표 음독을 쓰므로 ③ 뒤에 실행한다. 지금은 ⑤까지 구현되어 있다.
+④ 음부 가족은 ③의 대표 음독을 쓰므로 ③ 뒤에 실행한다. ⑥ 오답 보기 미리 계산은 하지 않는다(앱에서 생성).
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from pipeline import families, kanji, rules, words  # noqa: E402
+from pipeline import families, kanji, korean, rules, sentences, words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "tools" / "raw"
@@ -95,11 +96,44 @@ def main() -> int:
     REPORT.write_text(rules.render_report(defs, single_stats, comb_stats), encoding="utf-8", newline="\n")
     FAMILY_REPORT.write_text(family_report, encoding="utf-8", newline="\n")
 
+    print("⑦ 한국어 뜻·주의 어휘·예문")
+    meanings = korean.load_meanings(ROOT / "tools" / "ko_meanings.tsv")
+    ff_list = korean.load_falsefriends(ROOT / "tools" / "falsefriends.tsv")
+    ff_words = {f["w"] for f in ff_list}
+    for word, w in word_table.items():
+        m = meanings.get(word)
+        w["ko"] = korean.resolve(m["ko"], word, kanji_table) if m else None
+        w["koSt"] = m["status"] if m else None
+        w["ff"] = word in ff_words
+    for f in ff_list:
+        f["inWords"] = f["w"] in word_table
+    with_ko = sum(1 for w in word_table.values() if w["ko"])
+    print(f"   한국어 뜻 {with_ko}/{len(word_table)}개 (검수 완료 {sum(1 for w in word_table.values() if w['koSt'] == 'ok')}개)")
+    print(f"   주의 어휘 {len(ff_list)}개 (단어 목록에 있음 {sum(f['inWords'] for f in ff_list)}개)")
+
+    sentence_table = sentences.pick_sentences(
+        word_table,
+        sentences.load_indices(RAW / "tatoeba-jpn_indices.tar.bz2"),
+        sentences.load_sentences(RAW / "tatoeba-jpn_sentences.tsv.bz2"),
+        sentences.load_sentences(RAW / "tatoeba-kor_sentences.tsv.bz2"),
+        sentences.load_links(RAW / "tatoeba-jpn-kor_links.tsv.bz2"),
+        set(kanji_table),
+    )
+    n_sent = sum(len(v) for v in sentence_table.values())
+    n_ko = sum(1 for v in sentence_table.values() for s in v if s["ko"])
+    print(f"   예문 {n_sent}문장 (단어 {len(sentence_table)}개), 한국어 번역 있음 {n_ko}문장")
+
+    print("⑧ 출력")
     write_json(DATA / "kanji.json", {"v": DATA_VERSION, "k": kanji_table})
     write_json(DATA / "words.json", {"v": DATA_VERSION, "w": word_table})
     write_json(DATA / "rules.json", {"v": DATA_VERSION, "r": rules.build_rules_json(defs, single_stats, comb_stats)})
     write_json(DATA / "families.json", {"v": DATA_VERSION, "f": family_table})
-    print("   → data/kanji.json, words.json, rules.json, families.json, tools/out/rule_report.md, family_report.md")
+    write_json(DATA / "falsefriends.json", {"v": DATA_VERSION, "f": ff_list})
+    write_json(DATA / "sentences.json", {"v": DATA_VERSION, "s": sentence_table})
+    for name in ("kanji", "words", "rules", "families", "falsefriends", "sentences"):
+        path = DATA / f"{name}.json"
+        raw = path.read_bytes()
+        print(f"   data/{name}.json  {len(raw) / 1e3:8.0f} KB  gzip {len(gzip.compress(raw, 9)) / 1e3:6.0f} KB")
     return 0
 
 

@@ -1,0 +1,3003 @@
+# 단어 한국어 뜻. 빈도순 상위 3,000개는 Claude 초안(2026-11-30). 나머지는 M3까지 추가.
+# ko는 쉼표·세미콜론으로 여러 뜻을 구분. status: draft(초안) | ok(사용자 검수). 검수 후 ok로 바꿔 주세요.
+word	reading	en	ko	status
+安全	あんぜん	safety; security	안전	draft
+以来	いらい	since; henceforth	이래	draft
+委員	いいん	committee member	위원	draft
+委員会	いいんかい	committee; commission; board	위원회	draft
+意見	いけん	opinion; view; comment	의견	draft
+意味	いみ	meaning; significance; sense	의미	draft
+維持	いじ	maintenance; preservation; improvement	유지	draft
+違反	いはん	violation; offense; offence	위반	draft
+医療	いりょう	medical treatment; medical care	의료	draft
+一般	いっぱん	general; universal	일반	draft
+一番	いちばん	number one; first; first place	가장, 제일; 1번	draft
+一部	いちぶ	one part; one portion; one section	일부	draft
+一方	いっぽう	one (esp. of two); the other; one way	한쪽; 한편	draft
+運動	うんどう	exercise; physical training; workout	운동	draft
+影響	えいきょう	influence; effect; impact	영향	draft
+映画	えいが	movie; film; motion picture	영화	draft
+援助	えんじょ	assistance; aid; support	원조	draft
+音楽	おんがく	music	음악	draft
+価格	かかく	price; value; cost	가격	draft
+加盟	かめい	joining (an association, agreement, etc.); participation; affiliation	가맹	draft
+可能	かのう	possible; potential; practicable	가능	draft
+家族	かぞく	family	가족	draft
+家庭	かてい	home; household; family	가정	draft
+課題	かだい	subject; theme; issue	과제	draft
+過去	かこ	the past; bygone days	과거	draft
+会員	かいいん	member; the membership	회원	draft
+会議	かいぎ	meeting; conference; session	회의	draft
+会見	かいけん	interview; audience; meeting	회견	draft
+会社	かいしゃ	company; corporation; firm	회사	draft
+会談	かいだん	talks (i.e. formal discussions); conference; meeting	회담	draft
+会長	かいちょう	president (of a society); chairman	회장	draft
+解決	かいけつ	settlement; solution; resolution	해결	draft
+回復	かいふく	restoration; recovery; rehabilitation	회복	draft
+改革	かいかく	reform; reformation; reorganization	개혁	draft
+改正	かいせい	revision; amendment; alteration	개정	draft
+海外	かいがい	foreign; abroad; overseas	해외	draft
+開発	かいはつ	development; cultivation; application	개발	draft
+外交	がいこう	diplomacy	외교	draft
+外国	がいこく	foreign country	외국	draft
+外国人	がいこくじん	foreigner; foreign citizen; foreign national	외국인	draft
+外相	がいしょう	Foreign Minister	외무장관	draft
+外務省	がいむしょう	Ministry of Foreign Affairs	외무성	draft
+拡大	かくだい	expansion; extension	확대	draft
+閣僚	かくりょう	cabinet ministers	각료	draft
+学校	がっこう	school	학교	draft
+学生	がくせい	student (esp. a university student)	학생	draft
+活動	かつどう	activity (of a person, organization, animal, volcano, etc.); action; operation	활동	draft
+株式	かぶしき	share (in a company); stock	주식	draft
+幹事	かんじ	executive secretary; coordinator; organizer	간사	draft
+幹部	かんぶ	management; (executive) staff; leaders	간부	draft
+患者	かんじゃ	patient	환자	draft
+環境	かんきょう	environment; surroundings; circumstances	환경	draft
+監督	かんとく	supervision; control; superintendence	감독	draft
+管理	かんり	control; management (e.g. of a business)	관리	draft
+関係	かんけい	relation; relationship; connection	관계	draft
+関心	かんしん	concern; interest	관심	draft
+関連	かんれん	relation; connection; relevance	관련	draft
+企業	きぎょう	enterprise; business; company	기업	draft
+危機	きき	crisis; critical situation; emergency	위기	draft
+基本	きほん	basics; fundamentals; basis	기본	draft
+期間	きかん	period; term; interval	기간	draft
+期待	きたい	expectation; anticipation; hope	기대	draft
+機関	きかん	engine	기관	draft
+機構	きこう	mechanism; machinery	기구	draft
+機能	きのう	function; facility; faculty	기능	draft
+規制	きせい	regulation; (traffic) policing; control	규제	draft
+規模	きぼ	scale; scope; plan	규모	draft
+記事	きじ	article; news story; report	기사	draft
+記者	きしゃ	reporter; journalist	기자	draft
+記録	きろく	record; document; minutes	기록	draft
+技術	ぎじゅつ	technology; engineering	기술	draft
+議員	ぎいん	member of an assembly; member of the Diet; member of parliament	의원	draft
+議会	ぎかい	congress; parliament; diet	의회	draft
+議長	ぎちょう	chair; chairman; chairperson	의장	draft
+協議	きょうぎ	conference; consultation; discussion	협의	draft
+強化	きょうか	strengthening; intensifying; reinforcement	강화	draft
+教育	きょういく	education; schooling; training	교육	draft
+教授	きょうじゅ	professor	교수	draft
+業界	ぎょうかい	business world; business circles; (the) industry	업계	draft
+業者	ぎょうしゃ	trader; dealer; businessperson	업자	draft
+金融	きんゆう	finance; financing; credit transacting	금융	draft
+金利	きんり	interest rate; interest	금리	draft
+銀行	ぎんこう	bank; banking institution	은행	draft
+具体的	ぐたいてき	concrete; definite; specific	구체적	draft
+空港	くうこう	airport	공항	draft
+軍事	ぐんじ	military affairs	군사	draft
+契約	けいやく	contract; compact; agreement	계약	draft
+景気	けいき	business conditions; the market; economic activity	경기	draft
+経営	けいえい	management; administration; operation	경영	draft
+経済	けいざい	economy; economics	경제	draft
+計画	けいかく	plan; project; schedule	계획	draft
+警察	けいさつ	police	경찰	draft
+決議	けつぎ	resolution; vote; decision	결의	draft
+決定	けってい	decision; determination	결정	draft
+結果	けっか	result; consequence; outcome	결과	draft
+建設	けんせつ	construction; establishment	건설	draft
+憲法	けんぽう	constitution	헌법	draft
+研究	けんきゅう	research; study; investigation	연구	draft
+見方	みかた	viewpoint; point of view; way of looking (at something)	관점, 보는 방식	draft
+原因	げんいん	cause; origin; source	원인	draft
+原則	げんそく	principle; general rule	원칙	draft
+現在	げんざい	the present; present time; now	현재	draft
+現実	げんじつ	reality; actuality; hard fact	현실	draft
+現場	げんば	actual spot; scene (of a crime, accident, etc.)	현장	draft
+現地	げんち	actual place; actual location; the spot	현지	draft
+言葉	ことば	language; dialect	말, 언어	draft
+個人	こじん	individual; private person; personal	개인	draft
+午後	ごご	afternoon; p.m.	오후	draft
+午前	ごぜん	morning; a.m.	오전	draft
+交渉	こうしょう	negotiations; bargaining; discussions	교섭	draft
+交流	こうりゅう	exchange (e.g. cultural); interchange; interaction	교류	draft
+候補	こうほ	candidate; contender; prospect	후보	draft
+効果	こうか	effect; effectiveness; efficacy	효과	draft
+攻撃	こうげき	attack; assault; raid	공격	draft
+構造	こうぞう	structure; construction; makeup	구조	draft
+行政	ぎょうせい	executive; government	행정	draft
+行動	こうどう	action; conduct; behaviour	행동	draft
+高校	こうこう	senior high school; high school	고등학교	draft
+合意	ごうい	(coming to an) agreement; consent; mutual understanding	합의	draft
+国家	こっか	state; country; nation	국가	draft
+国会	こっかい	National Diet; legislative assembly of Japan (1947-)	국회	draft
+国際	こくさい	international	국제	draft
+国内	こくない	within the country; inside the county; domestic	국내	draft
+国民	こくみん	people (of a country); nation; citizen	국민	draft
+国連	こくれん	United Nations; UN	유엔(국제연합)	draft
+今回	こんかい	this time; now	이번	draft
+今月	こんげつ	this month	이번 달	draft
+今後	こんご	from now on; hereafter	앞으로, 향후	draft
+最近	さいきん	recently; lately; these days	최근	draft
+最後	さいご	end; conclusion	최후	draft
+最高	さいこう	best; supreme; wonderful	최고	draft
+最終	さいしゅう	last; final; closing	최종	draft
+最初	さいしょ	beginning; outset; first	최초	draft
+最大	さいだい	biggest; greatest; largest	최대	draft
+裁判	さいばん	trial; judgement; judgment	재판	draft
+財政	ざいせい	public finance	재정	draft
+作業	さぎょう	work; operation; task	작업	draft
+作品	さくひん	work (e.g. book, film, painting, composition); piece; production	작품	draft
+削減	さくげん	cut; reduction; curtailment	삭감	draft
+昨年	さくねん	last year	작년	draft
+参加	さんか	participation; joining; entry	참가	draft
+産業	さんぎょう	industry	산업	draft
+仕事	しごと	work; job; labor	일, 업무	draft
+姿勢	しせい	posture; pose; position	자세	draft
+子供	こども	child; children	아이, 어린이	draft
+市場	いちば	(town) market; (street) market; marketplace	시장	draft
+市内	しない	in the city; within the city	시내	draft
+市民	しみん	citizen (of a country); citizenry	시민	draft
+指導	しどう	guidance; leadership; instruction	지도	draft
+支援	しえん	support; backing; aid	지원	draft
+支持	しじ	support; backing; endorsement	지지	draft
+施設	しせつ	facility; facilities; institution	시설	draft
+試合	しあい	match; game; bout	시합	draft
+資金	しきん	funds; capital	자금	draft
+事業	じぎょう	business; enterprise; venture	사업	draft
+事件	じけん	event; affair; incident	사건	draft
+事故	じこ	accident; incident; trouble	사고	draft
+事実	じじつ	fact; truth; reality	사실	draft
+事情	じじょう	circumstances; conditions; situation	사정	draft
+事務	じむ	office work; clerical work; administration	사무	draft
+事務所	じむしょ	office	사무소	draft
+時間	じかん	time	시간	draft
+時期	じき	time; season; period	시기	draft
+時代	じだい	period; epoch; era	시대	draft
+自衛隊	じえいたい	Japan Self-Defense Forces; JSDF	자위대	draft
+自身	じしん	(one's) self; oneself; yourself	자신	draft
+自然	しぜん	nature	자연	draft
+自宅	じたく	one's home; one's house	자택	draft
+自動車	じどうしゃ	car; automobile; motorcar	자동차	draft
+自分	じぶん	myself; yourself; oneself	자기, 자신	draft
+自由	じゆう	freedom; liberty	자유	draft
+質問	しつもん	question; inquiry; enquiry	질문	draft
+実施	じっし	enforcement; implementation; putting into practice	실시	draft
+写真	しゃしん	photograph; photo; picture	사진	draft
+社会	しゃかい	society; public; community	사회	draft
+社長	しゃちょう	company president; manager; director	사장	draft
+首相	しゅしょう	prime minister; chancellor (Germany, Austria, etc.); premier	총리	draft
+首脳	しゅのう	head; leader; top	수뇌	draft
+周辺	しゅうへん	circumference; outskirts; environs	주변	draft
+住宅	じゅうたく	residence; housing; residential building	주택	draft
+住民	じゅうみん	inhabitant; resident; citizen	주민	draft
+従来	じゅうらい	up to now; so far	종래	draft
+重要	じゅうよう	important; essential; significant	중요	draft
+出身	しゅっしん	one's origin (e.g. city, country, parentage, school)	출신	draft
+書記	しょき	clerk; secretary	서기	draft
+女子	じょし	woman; girl	여자	draft
+女性	じょせい	woman; female	여성	draft
+商品	しょうひん	commodity; article of commerce; goods	상품	draft
+将来	しょうらい	future; (future) prospects	장래	draft
+証券	しょうけん	bond; bill; certificate	증권	draft
+場所	ばしょ	place; location; spot	장소	draft
+情勢	じょうせい	state of things; state of affairs; situation	정세	draft
+情報	じょうほう	information; news; report	정보	draft
+条件	じょうけん	condition; term; requirement	조건	draft
+条約	じょうやく	treaty; pact; convention	조약	draft
+状況	じょうきょう	state of affairs; situation; conditions	상황	draft
+状態	じょうたい	state; condition; situation	상태	draft
+職員	しょくいん	staff member; employee; worker	직원	draft
+審議	しんぎ	deliberation; discussion; consideration	심의	draft
+新聞	しんぶん	newspaper	신문	draft
+人間	にんげん	human being; human; person	인간	draft
+人気	にんき	popularity; public favor	인기	draft
+人口	じんこう	population	인구	draft
+推進	すいしん	propulsion; drive	추진	draft
+世界	せかい	the world; society; the universe	세계	draft
+制度	せいど	system; institution; organization	제도	draft
+勢力	せいりょく	influence; power; might	세력	draft
+成長	せいちょう	growth; development; growing up	성장	draft
+政界	せいかい	(world of) politics; political world; political circles	정계	draft
+政権	せいけん	(political) administration; political power	정권	draft
+政策	せいさく	political measures; policy	정책	draft
+政治	せいじ	politics; government	정치	draft
+政治家	せいじか	politician; statesman	정치가	draft
+政党	せいとう	political party	정당	draft
+政府	せいふ	government; administration; ministry	정부	draft
+生活	せいかつ	life; living	생활	draft
+生産	せいさん	production; manufacture	생산	draft
+積極的	せっきょくてき	positive; assertive; active	적극적	draft
+責任	せきにん	duty; responsibility (incl. supervision of staff)	책임	draft
+宣言	せんげん	declaration; proclamation; announcement	선언	draft
+戦争	せんそう	war	전쟁	draft
+選挙	せんきょ	election	선거	draft
+選手	せんしゅ	player (of a sport); athlete; team member	선수	draft
+前年	ぜんねん	the preceding year; the previous year; last year	전년	draft
+全体	ぜんたい	whole; entirety	전체	draft
+措置	そち	measure; step; action	조치	draft
+組織	そしき	organization; organisation; formation	조직	draft
+捜査	そうさ	search (esp. in criminal investigations); investigation; inquiry	수사	draft
+相手	あいて	companion; partner; company	상대	draft
+総会	そうかい	general meeting	총회	draft
+総裁	そうさい	president (of an organization); director general; governor (of a central bank)	총재	draft
+体制	たいせい	order; system; structure	체제	draft
+対応	たいおう	correspondence (to); equivalence	대응	draft
+対策	たいさく	measure; step; countermeasure	대책	draft
+対象	たいしょう	target; object (of worship, study, etc.); subject (of taxation, etc.)	대상	draft
+代表	だいひょう	representation; representative; delegate	대표	draft
+大会	たいかい	mass meeting; convention; rally	대회	draft
+大学	だいがく	university; college	대학	draft
+大手	おおて	major company; big company	대기업, 대형 업체	draft
+大蔵省	おおくらしょう	Ministry of Finance (1869-2001)	대장성(옛 재무부)	draft
+大統領	だいとうりょう	president (of a country)	대통령	draft
+大幅	おおはば	big; large; drastic	대폭	draft
+団体	だんたい	group; party; team	단체	draft
+段階	だんかい	stage; step; phase	단계	draft
+男子	だんし	boy	남자	draft
+男性	だんせい	man; male	남성	draft
+知事	ちじ	prefectural governor	지사	draft
+地域	ちいき	area; region; district	지역	draft
+地球	ちきゅう	Earth; the globe	지구	draft
+地元	じもと	home area; home town	그 고장, 연고지	draft
+地方	ちほう	district; region; area	지방	draft
+中央	ちゅうおう	centre; center; middle	중앙	draft
+中心	ちゅうしん	center; centre; middle	중심	draft
+調査	ちょうさ	investigation; examination; inquiry	조사	draft
+調整	ちょうせい	adjustment; regulation; coordination	조정	draft
+長男	ちょうなん	eldest son (may be the only son); first-born son	장남	draft
+通信	つうしん	correspondence; communication; transmission	통신	draft
+程度	ていど	degree; amount; grade	정도	draft
+電話	でんわ	telephone call; phone call	전화	draft
+都市	とし	town; city; municipal	도시	draft
+都内	とない	within the (Tokyo) metropolitan area	도쿄 도내	draft
+努力	どりょく	effort; exertion; endeavour	노력	draft
+土地	とち	plot of land; lot; soil	토지	draft
+投資	とうし	investment	투자	draft
+投票	とうひょう	voting; ballot; poll	투표	draft
+当局	とうきょく	authorities; relevant authorities; authorities concerned	당국	draft
+当時	とうじ	at that time; in those days	당시	draft
+当初	とうしょ	beginning; start; outset	당초	draft
+統一	とういつ	unity; consolidation; uniformity	통일	draft
+同時	どうじ	same time	동시	draft
+特別	とくべつ	special; particular; extraordinary	특별	draft
+内閣	ないかく	cabinet (of a government); ministry	내각	draft
+内容	ないよう	contents; content; substance	내용	draft
+日米	にちべい	Japan and the United States; Japanese-American	미일	draft
+年間	ねんかん	(period of) a year	연간	draft
+農業	のうぎょう	agriculture; farming	농업	draft
+派遣	はけん	dispatch; despatch; deployment	파견	draft
+背景	はいけい	background; scenery; backdrop	배경	draft
+発言	はつげん	statement; remark; observation	발언	draft
+判決	はんけつ	judicial decision; judgement; judgment	판결	draft
+判断	はんだん	judgment; judgement; decision	판단	draft
+反対	はんたい	opposition; resistance; antagonism	반대	draft
+販売	はんばい	sale; sales; selling	판매	draft
+番組	ばんぐみ	program (e.g. TV); programme	(방송) 프로그램	draft
+批判	ひはん	criticism; judgement; judgment	비판	draft
+被告	ひこく	defendant; the accused	피고	draft
+必要	ひつよう	necessary; needed; essential	필요	draft
+病院	びょういん	hospital; clinic; doctor's office	병원	draft
+不況	ふきょう	(economic) depression; recession; slump	불황	draft
+舞台	ぶたい	stage (of a theatre, concert hall, etc.)	무대	draft
+部長	ぶちょう	head (chief, director) of a section or department	부장	draft
+部分	ぶぶん	portion; section; part	부분	draft
+部門	ぶもん	division (of a larger group); branch; field	부문	draft
+分野	ぶんや	field; sphere; realm	분야	draft
+文化	ぶんか	culture; civilization; civilisation	문화	draft
+平和	へいわ	peace; harmony	평화	draft
+変化	へんか	change; variation; alteration	변화	draft
+保護	ほご	protection; safeguard; guardianship	보호	draft
+報告	ほうこく	report; information	보고	draft
+報道	ほうどう	report (of news); reporting; news	보도	draft
+放送	ほうそう	broadcasting; broadcast; program	방송	draft
+方向	ほうこう	direction; orientation; bearing	방향	draft
+方針	ほうしん	policy; course; plan (of action)	방침	draft
+方法	ほうほう	method; way; manner	방법	draft
+訪問	ほうもん	call; visit	방문	draft
+貿易	ぼうえき	(foreign) trade; (international) commerce; importing and exporting	무역	draft
+防衛	ぼうえい	defense; defence; protection	방위	draft
+本社	ほんしゃ	head office; main office; headquarters	본사	draft
+本部	ほんぶ	headquarters; head office; main office	본부	draft
+毎日	まいにち	every day; daily	매일	draft
+民間	みんかん	private; non-governmental; non-official	민간	draft
+民主	みんしゅ	democracy; popular sovereignty	민주	draft
+目的	もくてき	purpose; goal; aim	목적	draft
+目標	もくひょう	goal; target; aim	목표	draft
+問題	もんだい	question (e.g. on a test); problem	문제	draft
+野球	やきゅう	baseball	야구	draft
+野党	やとう	opposition party; the opposition	야당	draft
+役割	やくわり	part; assigning (allotment of) parts; role	역할	draft
+輸出	ゆしゅつ	export; exportation	수출	draft
+輸入	ゆにゅう	import; importation; introduction	수입	draft
+優勝	ゆうしょう	overall victory; championship; winning the title	우승	draft
+予算	よさん	estimate (of costs); budget	예산	draft
+予定	よてい	plans; arrangement; schedule	예정	draft
+与党	よとう	ruling party; government party; party in power	여당	draft
+容疑者	ようぎしゃ	suspect	용의자	draft
+要求	ようきゅう	demand; firm request; requisition	요구	draft
+来年	らいねん	next year	내년	draft
+理事	りじ	director; trustee	이사	draft
+理由	りゆう	reason; grounds; pretext	이유	draft
+立場	たちば	position; situation	입장	draft
+領土	りょうど	territory; domain; dominion	영토	draft
+歴史	れきし	history	역사	draft
+連合	れんごう	union; combination; alliance	연합	draft
+連続	れんぞく	continuation; succession; series	연속	draft
+連邦	れんぽう	federation (of states); confederation; commonwealth	연방	draft
+和平	わへい	peace	평화(화평)	draft
+一時	いちじ	one o'clock	한때; 한 시(1시)	draft
+工場	こうじょう	factory; plant; mill	공장	draft
+今年	ことし	this year	올해	draft
+人々	ひとびと	people; men and women	사람들	draft
+全国	ぜんこく	the whole country	전국	draft
+二人	ふたり	two persons; two people; pair	두 사람	draft
+平均	へいきん	average; mean	평균	draft
+意向	いこう	intention; inclination; mind	의향	draft
+基準	きじゅん	standard; criterion; norm	기준	draft
+共同	きょうどう	cooperation; collaboration; association	공동	draft
+協力	きょうりょく	cooperation; collaboration; help	협력	draft
+事態	じたい	situation; (present) state of affairs; circumstances	사태	draft
+総合	そうごう	synthesis; combination; integration	총합	draft
+取引	とりひき	transactions; dealings; business	거래	draft
+民族	みんぞく	people; race; nation	민족	draft
+労働	ろうどう	labor; labour; work	노동	draft
+戦後	せんご	postwar period; period after Second World War	전후	draft
+安保	あんぽ	security (e.g. national security)	안보	draft
+委員長	いいんちょう	chairperson (of a committee); chair; chairman	위원장	draft
+一月	いちがつ	January	일월	draft
+欧州	おうしゅう	Europe	유럽	draft
+可能性	かのうせい	possibility; chance; likelihood	가능성	draft
+関係者	かんけいしゃ	person concerned; people involved (in an event); those concerned	관계자	draft
+韓国	かんこく	South Korea; Republic of Korea	한국	draft
+共産党	きょうさんとう	Communist Party	공산당	draft
+協会	きょうかい	association; society; organization	협회	draft
+協定	きょうてい	arrangement; pact; agreement	협정	draft
+九月	くがつ	September	구월	draft
+献金	けんきん	donation; contribution; offering	헌금	draft
+五月	ごがつ	May	오월	draft
+告別	こくべつ	farewell; leave-taking	고별	draft
+三月	さんがつ	March	삼월	draft
+三人	さんにん	three people	세 사람	draft
+参院	さんいん	House of Councillors (upper house of the National Diet of Japan)	참의원	draft
+四月	しがつ	April	사월	draft
+事務局	じむきょく	secretariat; executive office	사무국	draft
+七月	しちがつ	July	칠월	draft
+社会党	しゃかいとう	Socialist Party	사회당	draft
+衆院	しゅういん	House of Representatives (lower house of the National Diet of Japan)	중의원	draft
+十一	じゅういち	eleven; 11	십일	draft
+十一月	じゅういちがつ	November	십일월	draft
+十九	じゅうきゅう	nineteen; 19	십구	draft
+十月	じゅうがつ	October	시월(10월)	draft
+十五	じゅうご	fifteen; 15	십오	draft
+十三	じゅうさん	thirteen; 13	십삼	draft
+十二	じゅうに	twelve; 12	십이	draft
+十二月	じゅうにがつ	December	십이월	draft
+十八	じゅうはち	eighteen; 18	십팔	draft
+新党	しんとう	new (political) party	신당	draft
+選手権	せんしゅけん	championship; title (of champion)	선수권	draft
+喪主	もしゅ	chief mourner	상주	draft
+総選挙	そうせんきょ	general election (of the lower house)	총선거	draft
+葬儀	そうぎ	funeral; funeral service	장례식	draft
+台湾	たいわん	Taiwan	대만	draft
+地区	ちく	district; area; zone	지구	draft
+中国	ちゅうごく	China	중국	draft
+長官	ちょうかん	secretary (government); director; chief	장관	draft
+投手	とうしゅ	pitcher	투수	draft
+東京	とうきょう	Tokyo	도쿄	draft
+同社	どうしゃ	the same company; the said firm	같은 회사, 그 회사	draft
+同日	どうじつ	the same day	같은 날	draft
+二月	にがつ	February	이월	draft
+日本人	にほんじん	Japanese person	일본인	draft
+八月	はちがつ	August	팔월	draft
+米国	べいこく	(United States of) America; USA; US	미국	draft
+法案	ほうあん	bill (law); measure	법안	draft
+北海道	ほっかいどう	Hokkaido (island, prefectural-level administrative unit)	홋카이도	draft
+北京	ペキン	Beijing (China); Peking	베이징	draft
+北朝鮮	きたちょうせん	North Korea	북한	draft
+融資	ゆうし	financing; loan	융자	draft
+両国	りょうこく	both countries	양국	draft
+連立	れんりつ	coalition; alliance; union	연립	draft
+六月	ろくがつ	June	유월(6월)	draft
+論議	ろんぎ	discussion; argument; debate	논의	draft
+湾岸	わんがん	gulf coast; bay coast	만 연안(걸프 지역)	draft
+研究所	けんきゅうじょ	research institute; (research) laboratory	연구소	draft
+十四	じゅうし	fourteen; 14	십사	draft
+十七	じゅうなな	seventeen; 17	십칠	draft
+五輪	ごりん	Olympic Games; Olympics	올림픽	draft
+自民党	じみんとう	Liberal Democratic Party; LDP	자민당	draft
+時事	じじ	events of the day; current affairs	시사	draft
+四十	よんじゅう	forty; 40	사십	draft
+京都	きょうと	Kyoto (city, prefecture)	교토	draft
+時半	じはん	half past (the hour)	(몇) 시 반	draft
+自民	じみん	Liberal Democratic Party; LDP	자민당	draft
+五十	ごじゅう	fifty; 50	오십	draft
+同市	どうし	same city	같은 시	draft
+三十	さんじゅう	thirty; 30	삼십	draft
+安定	あんてい	stability; steadiness; consistency	안정	draft
+以内	いない	within; inside of; less than	이내	draft
+意識	いしき	consciousness	의식	draft
+移植	いしょく	transplanting (a plant); transplant; grafting	이식	draft
+医学	いがく	medicine; medical science	의학	draft
+医師	いし	doctor; physician	의사	draft
+一緒	いっしょ	(doing) together	함께, 같이	draft
+宇宙	うちゅう	universe; cosmos; space	우주	draft
+運営	うんえい	management; administration; operation	운영	draft
+運転	うんてん	operation (of a machine); running; working	운전	draft
+営業	えいぎょう	business; trade; operations	영업	draft
+映像	えいぞう	image (on a screen); picture (e.g. on a TV)	영상	draft
+英語	えいご	English (language)	영어	draft
+衛星	えいせい	(natural) satellite; moon	위성	draft
+円高	えんだか	appreciation of the yen; strong yen	엔고(엔화 강세)	draft
+延長	えんちょう	extension; elongation; prolongation	연장	draft
+演説	えんぜつ	speech; address	연설	draft
+科学	かがく	science	과학	draft
+課長	かちょう	section manager; section chief	과장	draft
+会合	かいごう	meeting; assembly; gathering	회합	draft
+会場	かいじょう	assembly hall; meeting place; venue	회장	draft
+解散	かいさん	breaking up (a meeting, gathering, etc.); dispersal (e.g. of a crowd)	해산	draft
+回答	かいとう	reply; answer	회답	draft
+改善	かいぜん	betterment; improvement	개선	draft
+開催	かいさい	holding (a conference, exhibition, etc.); opening; hosting (e.g. the Olympics)	개최	draft
+開始	かいし	start; commencement; beginning	개시	draft
+開放	かいほう	opening (a door, window, etc.); leaving open	개방	draft
+核兵器	かくへいき	nuclear weapon	핵무기	draft
+確実	かくじつ	certain; sure; definite	확실	draft
+確保	かくほ	securing; obtaining; ensuring	확보	draft
+革命	かくめい	revolution	혁명	draft
+学部	がくぶ	faculty (of a university); school; college	학부	draft
+官邸	かんてい	official residence (e.g. of the prime minister)	관저	draft
+官僚	かんりょう	bureaucrat; government official; bureaucracy	관료	draft
+監視	かんし	monitoring; watching; observation	감시	draft
+簡単	かんたん	simple; easy; uncomplicated	간단	draft
+緩和	かんわ	relief; mitigation; alleviation	완화	draft
+観光	かんこう	sightseeing; tourism	관광	draft
+観測	かんそく	observation; survey; measurement	관측	draft
+関税	かんぜい	customs (duties); duty; tariff	관세	draft
+企画	きかく	planning; plan; project	기획	draft
+危険	きけん	danger; peril; hazard	위험	draft
+基礎	きそ	foundation; basis	기초	draft
+基地	きち	base (military, expedition, etc.)	기지	draft
+希望	きぼう	hope; wish; aspiration	희망	draft
+機会	きかい	chance; opportunity; occasion	기회	draft
+記念	きねん	commemoration; celebration; remembrance	기념	draft
+疑問	ぎもん	doubt; question; suspicion	의문	draft
+議論	ぎろん	argument; discussion; dispute	논의, 토론	draft
+競技	きょうぎ	game; match; contest	경기	draft
+競争	きょうそう	competition; contest; rivalry	경쟁	draft
+共通	きょうつう	common; shared; mutual	공통	draft
+教師	きょうし	teacher; instructor	교사	draft
+禁止	きんし	prohibition; inhibition; ban	금지	draft
+緊急	きんきゅう	urgency; emergency	긴급	draft
+傾向	けいこう	tendency; trend; inclination	경향	draft
+経験	けいけん	experience	경험	draft
+警視庁	けいしちょう	Metropolitan Police Department (Tokyo)	경시청	draft
+芸術	げいじゅつ	art; the arts	예술	draft
+劇場	げきじょう	theatre; theater; playhouse	극장	draft
+決算	けっさん	settlement of accounts; closing accounts; financial results	결산	draft
+決勝	けっしょう	decision of a contest	결승	draft
+結局	けっきょく	after all; in the end; ultimately	결국	draft
+結婚	けっこん	marriage	결혼	draft
+結論	けつろん	conclusion (of an argument, discussion, study, etc.)	결론	draft
+健康	けんこう	health	건강	draft
+懸念	けねん	worry; fear; anxiety	우려, 걱정	draft
+検査	けんさ	inspection (e.g. customs, factory); examination; test	검사	draft
+検察	けんさつ	criminal investigation; prosecution	검찰	draft
+検討	けんとう	consideration; examination; investigation	검토	draft
+権利	けんり	right; privilege	권리	draft
+権力	けんりょく	(political) power; authority; influence	권력	draft
+見解	けんかい	opinion; point of view	견해	draft
+原子力	げんしりょく	atomic energy; nuclear power	원자력	draft
+現状	げんじょう	present condition; existing state; status quo	현상	draft
+現代	げんだい	present age; present day; contemporary	현대	draft
+雇用	こよう	employment; hire	고용	draft
+後半	こうはん	second half; latter half	후반	draft
+交換	こうかん	exchange; interchange; switching	교환	draft
+交通	こうつう	traffic; transportation	교통	draft
+公園	こうえん	(public) park	공원	draft
+公演	こうえん	public performance	공연	draft
+公開	こうかい	opening to the public; making available to the public; exhibiting	공개	draft
+公共	こうきょう	public (facilities, service, etc.); communal	공공	draft
+公式	こうしき	official; formal	공식	draft
+工業	こうぎょう	(manufacturing) industry	공업	draft
+工事	こうじ	construction work	공사	draft
+広告	こうこく	advertisement; advertising	광고	draft
+構想	こうそう	plan; plot; idea	구상	draft
+航空	こうくう	aviation; flying	항공	draft
+行為	こうい	act; deed; conduct	행위	draft
+行方	ゆくえ	(one's) whereabouts	행방	draft
+講演	こうえん	lecture; address; speech	강연	draft
+購入	こうにゅう	purchase; buying	구입	draft
+国境	こっきょう	border (between countries); national border	국경	draft
+国際的	こくさいてき	international; worldwide; cross-border	국제적	draft
+国籍	こくせき	nationality; citizenship	국적	draft
+国防	こくぼう	national defence; national defense	국방	draft
+国立	こくりつ	national; founded and run by the central government	국립	draft
+黒字	くろじ	(being in) the black; surplus	흑자	draft
+今度	こんど	this time; now	이번; 다음번	draft
+混乱	こんらん	disorder; chaos; confusion	혼란	draft
+採用	さいよう	use; adoption; acceptance	채용	draft
+作家	さっか	author; writer; novelist	작가	draft
+作戦	さくせん	tactics; strategy	작전	draft
+雑誌	ざっし	magazine; journal; periodical	잡지	draft
+賛成	さんせい	approval; agreement; support	찬성	draft
+暫定	ざんてい	provisional; temporary; tentative	잠정	draft
+使用	しよう	use; application; employment	사용	draft
+史上	しじょう	in history; ever; historical	역사상	draft
+市長	しちょう	mayor	시장	draft
+支局	しきょく	branch office	지국	draft
+支店	してん	branch office; branch store	지점	draft
+試験	しけん	examination; exam; test	시험	draft
+資産	しさん	property; fortune; means	자산	draft
+資料	しりょう	material; materials; data	자료	draft
+治療	ちりょう	(medical) treatment; care; therapy	치료	draft
+自己	じこ	self; oneself	자기	draft
+自治	じち	self-government; autonomy	자치	draft
+自信	じしん	self-confidence; confidence (in oneself)	자신	draft
+辞任	じにん	resignation (from a position)	사임	draft
+実験	じっけん	experiment; experimentation	실험	draft
+実現	じつげん	implementation (e.g. of a system); materialization; materialisation	실현	draft
+実際	じっさい	reality; actuality; truth	실제	draft
+実績	じっせき	achievements; actual results; accomplishments	실적	draft
+実態	じったい	true state; actual condition; reality	실태	draft
+実力	じつりょく	(real) ability; true strength; merit	실력	draft
+社員	しゃいん	company employee	사원	draft
+若者	わかもの	young person; youngster; young people	젊은이	draft
+主義	しゅぎ	doctrine; rule; principle	주의	draft
+主催	しゅさい	sponsorship (i.e. conducting under one's auspices); promotion; organizing	주최	draft
+主張	しゅちょう	claim; insistence; assertion	주장	draft
+主婦	しゅふ	housewife; mistress (of the house); homemaker	주부	draft
+主要	しゅよう	chief; main; principal	주요	draft
+取材	しゅざい	gathering material (for an article, novel, etc.); collecting information; covering (an event, incident, etc.)	취재	draft
+首都	しゅと	(national) capital (city); metropolis	수도	draft
+受験	じゅけん	taking an examination (esp. for entrance to a school or university)	수험	draft
+需要	じゅよう	demand; need	수요	draft
+収入	しゅうにゅう	income; earnings; revenue	수입	draft
+宗教	しゅうきょう	religion; religious affiliation; belief	종교	draft
+就任	しゅうにん	assumption (of office); taking up (a post); inauguration	취임	draft
+修正	しゅうせい	amendment; correction; revision	수정	draft
+集会	しゅうかい	meeting; assembly; gathering	집회	draft
+集団	しゅうだん	group; mass	집단	draft
+十分	じゅうぶん	enough; sufficient; plenty	충분함, 충분히	draft
+出場	しゅつじょう	participation (in a tournament, match, race, etc.); entry; taking part (in)	출전(경기 참가)	draft
+準備	じゅんび	preparation; arrangements; getting ready	준비	draft
+処分	しょぶん	disposal; throwing away; selling off	처분	draft
+処理	しょり	processing; dealing with; treatment	처리	draft
+所得	しょとく	income; earnings	소득	draft
+勝利	しょうり	victory; triumph; win	승리	draft
+少年	しょうねん	boy	소년	draft
+承認	しょうにん	recognition; acknowledgement; acknowledgment	승인	draft
+消費	しょうひ	consumption; expenditure; spending	소비	draft
+消費者	しょうひしゃ	consumer (of a product, service, etc.); customer; (end) user	소비자	draft
+焦点	しょうてん	focus; focal point	초점	draft
+障害	しょうがい	obstacle; impediment; hindrance	장애	draft
+上昇	じょうしょう	rising; ascending; climbing	상승	draft
+新人	しんじん	newcomer; new figure; new member	신인	draft
+深刻	しんこく	serious; severe; grave	심각	draft
+進出	しんしゅつ	advance (into a new market, industry, etc.); expansion (into); launch (into)	진출	draft
+人権	じんけん	human rights; civil liberties	인권	draft
+人事	じんじ	human affairs; mundane matters; things human	인사	draft
+人生	じんせい	(one's) life	인생	draft
+人物	じんぶつ	person; character; figure	인물	draft
+人民	じんみん	the people; citizens; the populace	인민	draft
+推薦	すいせん	recommendation; referral; endorsement	추천	draft
+水準	すいじゅん	level; standard	수준	draft
+数字	すうじ	numeral; digit; numeric character	숫자	draft
+世代	せだい	generation	세대	draft
+制裁	せいさい	sanctions; punishment	제재	draft
+成果	せいか	(good) result; outcome; fruits (of one's labors)	성과	draft
+成立	せいりつ	formation; establishment; materialization	성립	draft
+整備	せいび	maintenance; servicing	정비	draft
+正式	せいしき	formal; official; regular	정식	draft
+正常	せいじょう	normal; regular	정상	draft
+生徒	せいと	pupil; student; schoolchild	학생(중·고등학생)	draft
+精神	せいしん	mind; spirit; soul	정신	draft
+声明	せいめい	declaration; statement; proclamation	성명	draft
+製造	せいぞう	manufacture; production	제조	draft
+製品	せいひん	manufactured goods; finished goods; product	제품	draft
+石油	せきゆ	oil; petroleum	석유	draft
+赤字	あかじ	(being in) the red; deficit	적자	draft
+設置	せっち	establishment; institution	설치	draft
+設備	せつび	equipment; facilities; installation	설비	draft
+説明	せつめい	explanation; exposition; description	설명	draft
+先月	せんげつ	last month	지난달	draft
+先進国	せんしんこく	developed country; advanced country	선진국	draft
+先生	せんせい	teacher; instructor; master	선생	draft
+専務	せんむ	special duty; being in sole charge of a duty	전무	draft
+専門	せんもん	speciality; specialty; special subject of study	전문	draft
+専門家	せんもんか	specialist; expert; professional	전문가	draft
+戦闘	せんとう	battle; fight; combat	전투	draft
+前回	ぜんかい	previous time; last time; previous installment	지난번, 전회	draft
+前提	ぜんてい	condition; assumption; prerequisite	전제	draft
+全員	ぜんいん	all members; all hands; everyone	전원	draft
+組合	くみあい	association; union; guild	조합	draft
+訴訟	そしょう	lawsuit; suit; (legal) action	소송	draft
+早期	そうき	early stage	조기	draft
+相談	そうだん	consultation; discussion; discussing	상담, 의논	draft
+総理	そうり	prime minister (as the head of a cabinet government); premier	총리	draft
+装置	そうち	equipment; device; installation	장치	draft
+増加	ぞうか	increase; rise; growth	증가	draft
+存在	そんざい	existence; being; presence	존재	draft
+多数	たすう	large number (of); many	다수	draft
+体験	たいけん	(practical) experience; personal experience; hands-on experience	체험	draft
+対立	たいりつ	confrontation; opposition; antagonism	대립	draft
+対話	たいわ	dialogue; conversation; talk	대화	draft
+態度	たいど	attitude; manner; behaviour	태도	draft
+逮捕	たいほ	arrest; apprehension; capture	체포	draft
+大国	たいこく	large country; major nation; great power	대국	draft
+大使	たいし	ambassador	대사	draft
+大切	たいせつ	important; significant; serious	소중함, 중요함	draft
+大変	たいへん	very; greatly; terribly	몹시, 대단히; 큰일	draft
+担当	たんとう	being in charge (of an area of responsibility); being responsible (e.g. for a work role)	담당	draft
+男女	だんじょ	men and women; man and woman; both sexes	남녀	draft
+地震	じしん	earthquake	지진	draft
+中間	ちゅうかん	middle; midway; halfway	중간	draft
+仲間	なかま	companion; fellow; friend	동료, 친구	draft
+長期	ちょうき	long-term	장기	draft
+直後	ちょくご	immediately following	직후	draft
+直接	ちょくせつ	direct; immediate; personal	직접	draft
+直前	ちょくぜん	just before; just prior to	직전	draft
+通貨	つうか	currency	통화	draft
+通常	つうじょう	usual; ordinary; normal	통상	draft
+停止	ていし	stoppage; coming to a stop; halt	정지	draft
+提案	ていあん	proposal; proposition; suggestion	제안	draft
+展開	てんかい	development; evolution; progression	전개	draft
+伝統	でんとう	tradition; convention	전통	draft
+電気	でんき	electricity	전기	draft
+当選	とうせん	being elected	당선	draft
+統合	とうごう	integration; unification; unity	통합	draft
+動物	どうぶつ	animal; living creature; beast	동물	draft
+同様	どうよう	same; similar; (just) like	마찬가지, 같음	draft
+導入	どうにゅう	introduction; bringing in; installation	도입	draft
+道路	どうろ	road; highway	도로	draft
+特徴	とくちょう	feature; trait; characteristic	특징	draft
+独自	どくじ	original; unique; distinctive	독자적, 고유	draft
+独立	どくりつ	independence; self-reliance; supporting oneself	독립	draft
+内部	ないぶ	interior; inside; internal	내부	draft
+南北	なんぼく	north and south; north to south	남북	draft
+難民	なんみん	refugee; displaced person	난민	draft
+日程	にってい	schedule; program; programme	일정	draft
+認識	にんしき	recognition; awareness; perception	인식	draft
+能力	のうりょく	ability; faculty	능력	draft
+派閥	はばつ	clique; faction	파벌	draft
+発行	はっこう	publication (of a newspaper, magazine, book, etc.); issue	발행	draft
+発展	はってん	development; growth; expansion	발전	draft
+発表	はっぴょう	announcement; publication; presenting	발표	draft
+半分	はんぶん	half	반, 절반	draft
+反発	はんぱつ	opposition; rebellion; revolt	반발	draft
+彼女	かのじょ	she; her	그녀; 여자 친구	draft
+比例	ひれい	proportion	비례	draft
+秘書	ひしょ	(private) secretary	비서	draft
+被害	ひがい	(suffering) damage; injury; harm	피해	draft
+費用	ひよう	cost; expense	비용	draft
+非常	ひじょう	emergency	비상; 매우(非常に)	draft
+美術	びじゅつ	art; fine arts	미술	draft
+表現	ひょうげん	expression; representation; description	표현	draft
+表情	ひょうじょう	facial expression; countenance	표정	draft
+評価	ひょうか	valuation; appraisal; evaluation	평가	draft
+病気	びょうき	illness (usu. excluding minor ailments, e.g. common cold); disease; sickness	병, 질병	draft
+不安	ふあん	anxiety; uneasiness; worry	불안	draft
+不足	ふそく	insufficiency; deficiency; shortage	부족	draft
+不動産	ふどうさん	real estate	부동산	draft
+不満	ふまん	dissatisfaction; discontent; displeasure	불만	draft
+不明	ふめい	unclear; obscure; indistinct	불명	draft
+夫人	ふじん	wife; Mrs; Madam	부인	draft
+普通	ふつう	normal; ordinary; regular	보통	draft
+父親	ちちおや	father	아버지	draft
+負担	ふたん	burden; load; responsibility	부담	draft
+武器	ぶき	weapon; arms; ordnance	무기	draft
+武装	ぶそう	arms; armament; taking up arms	무장	draft
+武力	ぶりょく	armed might; military power; the sword	무력	draft
+部屋	へや	room; chamber	방	draft
+福祉	ふくし	welfare; well-being; social welfare	복지	draft
+紛争	ふんそう	dispute; conflict; trouble	분쟁	draft
+文学	ぶんがく	literature	문학	draft
+編成	へんせい	composition; formation; organization	편성	draft
+弁護士	べんごし	lawyer; attorney	변호사	draft
+保険	ほけん	insurance	보험	draft
+保守	ほしゅ	maintenance	보수	draft
+母親	ははおや	mother	어머니	draft
+崩壊	ほうかい	collapse; crumbling; breaking down	붕괴	draft
+法人	ほうじん	corporation; corporate body; company	법인	draft
+法律	ほうりつ	law; legislation; act	법률	draft
+防止	ぼうし	prevention; check	방지	draft
+本人	ほんにん	the person in question; the person themselves; said person	본인	draft
+本当	ほんとう	truth; reality; actuality	정말, 진실	draft
+無料	むりょう	free (of charge); gratuitous	무료	draft
+名前	なまえ	name	이름	draft
+名誉	めいよ	honor; honour; credit	명예	draft
+明確	めいかく	clear; precise; definite	명확	draft
+輸送	ゆそう	transport; transportation; transit	수송	draft
+友人	ゆうじん	friend	친구	draft
+有効	ゆうこう	valid; effective	유효	draft
+有力	ゆうりょく	influential; prominent; leading	유력	draft
+予選	よせん	preliminary contest; qualifying round; trial	예선	draft
+予想	よそう	expectation; anticipation; prediction	예상	draft
+様子	ようす	state (of affairs); situation; circumstances	모습, 상황	draft
+要請	ようせい	appeal; call for something; request	요청	draft
+利益	りえき	profit; gains	이익	draft
+利用	りよう	use; utilization; utilisation	이용	draft
+理解	りかい	understanding; comprehension; appreciation	이해	draft
+旅行	りょこう	travel; trip; journey	여행	draft
+料金	りょうきん	fee; charge; fare	요금	draft
+料理	りょうり	cooking; cookery; cuisine	요리	draft
+臨時	りんじ	temporary; provisional; interim	임시	draft
+冷戦	れいせん	cold war; the Cold War	냉전	draft
+練習	れんしゅう	practice; training; drill	연습	draft
+連絡	れんらく	contacting; (making) contact; getting in touch	연락	draft
+労働者	ろうどうしゃ	worker	노동자	draft
+老人	ろうじん	old person; senior citizen; the aged	노인	draft
+話題	わだい	topic; subject	화제	draft
+一昨年	おととし	year before last	재작년	draft
+一人	ひとり	one person	한 사람; 혼자	draft
+今日	きょう	today; this day	오늘	draft
+前半	ぜんはん	first half	전반	draft
+天皇	てんのう	Emperor of Japan	일왕(천황)	draft
+途中	とちゅう	on the way; en route	도중	draft
+夫婦	ふうふ	married couple; husband and wife; man and wife	부부	draft
+文書	ぶんしょ	document; writing; letter	문서	draft
+意欲	いよく	will; desire; eagerness	의욕	draft
+相互	そうご	mutual; reciprocal	상호	draft
+同盟	どうめい	alliance; union; league	동맹	draft
+年齢	ねんれい	age; years	연령	draft
+編集	へんしゅう	editing (a book, article, etc.); compilation; cutting (e.g. a video)	편집	draft
+世論	よろん	public opinion; popular voice; public sentiment	여론	draft
+我々	われわれ	we	우리	draft
+通産省	つうさんしょう	Ministry of International Trade and Industry (1949-2001); MITI	통산성(옛 통상산업성)	draft
+安全保障	あんぜんほしょう	(guarantee of) security	안전보장	draft
+意思	いし	intention; wish; purpose	의사	draft
+沖縄	おきなわ	Okinawa (city, prefecture)	오키나와	draft
+閣議	かくぎ	cabinet meeting	각의	draft
+株価	かぶか	stock prices	주가	draft
+喚問	かんもん	summons	소환 심문	draft
+官房長官	かんぼうちょうかん	Chief Cabinet Secretary (Japan)	관방장관	draft
+関西	かんさい	Kansai (region comprising Kyoto, Osaka, Kobe and surrounding prefectures)	간사이 지방	draft
+基金	ききん	fund; foundation	기금	draft
+疑惑	ぎわく	doubt; misgivings; distrust	의혹	draft
+議席	ぎせき	parliamentary seat	의석	draft
+共同体	きょうどうたい	cooperative body; cooperative system; collective	공동체	draft
+業務	ぎょうむ	business; work; operations	업무	draft
+局長	きょくちょう	bureau director; office chief	국장	draft
+県警	けんけい	prefectural police	현 경찰	draft
+減税	げんぜい	tax reduction	감세	draft
+現行	げんこう	present; current; in operation	현행	draft
+顧問	こもん	adviser; advisor; consultant	고문	draft
+厚生省	こうせいしょう	(former) Ministry of Health and Welfare	후생성	draft
+貢献	こうけん	contribution (furthering a goal or cause); services (to a cause)	공헌	draft
+香港	ホンコン	Hong Kong	홍콩	draft
+国会議員	こっかいぎいん	member of the Diet; Diet member; member of parliament	국회의원	draft
+査察	ささつ	inspection (for compliance); investigation (tax, etc.)	사찰	draft
+事実上	じじつじょう	as a matter of fact; actually; effectively	사실상	draft
+次官	じかん	vice-minister; undersecretary	차관	draft
+自治体	じちたい	municipality; local government; self-governing body	지방자치단체	draft
+若手	わかて	young person	젊은 층, 신진	draft
+主席	しゅせき	head; chief	주석	draft
+周年	しゅうねん	whole year; entire year	주년	draft
+消費税	しょうひぜい	consumption tax (incl. sales tax, VAT, excise duty, etc.)	소비세	draft
+証人	しょうにん	witness	증인	draft
+常務	じょうむ	managing director; executive director	상무	draft
+審査	しんさ	judging; inspection; examination	심사	draft
+新生	しんせい	rebirth; new birth; nascent	신생	draft
+西側	にしがわ	west side; west bank	서쪽; 서방	draft
+税制	ぜいせい	tax system	세제	draft
+戦略	せんりゃく	strategy; tactics	전략	draft
+前日	ぜんじつ	previous day; day before; eve	전일	draft
+全日	ぜんじつ	all days	온종일	draft
+全面	ぜんめん	whole surface; entire	전면	draft
+双方	そうほう	both parties; both sides	쌍방	draft
+総額	そうがく	total amount (of money); total sum; sum total	총액	draft
+総長	そうちょう	president (of a university); vice-chancellor; chancellor	총장	draft
+総務	そうむ	general affairs; general business; manager	총무	draft
+蔵相	ぞうしょう	Minister of Finance	재무장관	draft
+太平洋	たいへいよう	Pacific Ocean	태평양	draft
+地検	ちけん	District Public Prosecutor's Office	지방검찰청	draft
+地裁	ちさい	district court	지방법원	draft
+中東	ちゅうとう	Middle East	중동	draft
+朝鮮	ちょうせん	Korea	조선	draft
+朝鮮民主主義人民共和国	ちょうせんみんしゅしゅぎじんみんきょうわこく	Democratic People's Republic of Korea (North Korea); DPRK	조선민주주의인민공화국	draft
+停戦	ていせん	armistice; ceasefire	정전	draft
+定数	ていすう	fixed number; quorum (for an assembly)	정수	draft
+撤退	てったい	evacuation; withdrawal; revocation	철수	draft
+転換	てんかん	conversion; diversion; changeover	전환	draft
+党首	とうしゅ	party leader	당수	draft
+党内	とうない	party-internal; within the party	당내	draft
+東海	とうかい	Tōkai region (of Honshu; incl. Aichi, Shizuoka, Mie and southern Gifu prefectures)	도카이 지방	draft
+東北	とうほく	north-east	동북; 도호쿠 지방	draft
+当面	とうめん	current; urgent; pressing	당면	draft
+同県	どうけん	the same prefecture	같은 현	draft
+同国	どうこく	same country; same province	같은 나라	draft
+同省	どうしょう	the said ministry; the same ministry	같은 부처	draft
+同党	どうとう	same (political) party	같은 당	draft
+日本語	にほんご	Japanese (language)	일본어	draft
+年金	ねんきん	annuity; pension	연금	draft
+年生	ねんせい	nth-year student; nth-year pupil	(몇) 학년	draft
+部隊	ぶたい	force; unit; corps	부대	draft
+副社長	ふくしゃちょう	executive vice-president	부사장	draft
+報告書	ほうこくしょ	(written) report	보고서	draft
+方式	ほうしき	form; method; system	방식	draft
+暴力団	ぼうりょくだん	bōryokudan; gangster organization (organisation); crime syndicate	폭력단	draft
+北方	ほっぽう	the north; northward; northern direction	북방	draft
+本会議	ほんかいぎ	plenary session; regular session	본회의	draft
+本塁打	ほんるいだ	home run	홈런	draft
+民主党	みんしゅとう	Democratic Party	민주당	draft
+役員	やくいん	director; executive	임원	draft
+与野党	よやとう	ruling and opposition parties; parties in and out of power	여야	draft
+容疑	ようぎ	suspicion; charge	용의	draft
+両党	りょうとう	both (political) parties	양당	draft
+連盟	れんめい	league; federation; union	연맹	draft
+路線	ろせん	route (bus, train, air, etc.); line	노선	draft
+会館	かいかん	meeting hall; assembly hall	회관	draft
+回戦	かいせん	event with ... rounds, innings, legs, etc.	(몇) 회전, 라운드	draft
+公明党	こうめいとう	Komeito (Japanese political party)	공명당	draft
+二百	にひゃく	200; two hundred	이백	draft
+今季	こんき	this season	이번 시즌	draft
+六十	ろくじゅう	sixty; 60	육십	draft
+民社党	みんしゃとう	Democratic Socialist Party	민사당	draft
+小選挙区	しょうせんきょく	small electoral district; single-member constituency	소선거구	draft
+圧力	あつりょく	pressure	압력	draft
+以前	いぜん	before; prior to; ago	이전	draft
+為替	かわせ	money order; draft	환, 환율	draft
+遺体	いたい	(dead) body; corpse; remains	시신	draft
+一層	いっそう	even more; still more; all the more	한층	draft
+一定	いってい	to fix; to settle; to standardize	일정	draft
+印象	いんしょう	impression	인상	draft
+運輸	うんゆ	transportation	운수	draft
+運用	うんよう	making use of; application; practical use	운용	draft
+演出	えんしゅつ	direction (of a play, film, etc.); production	연출	draft
+汚職	おしょく	corruption (esp. by a government employee); bribery; graft	부정부패, 독직	draft
+汚染	おせん	pollution; contamination	오염	draft
+応援	おうえん	aid; assistance; help	응원	draft
+応募	おうぼ	application; subscription; entry (competition, raffle, etc.)	응모	draft
+下車	げしゃ	alighting (from a train, bus, etc.); getting off; getting out (of a car)	하차	draft
+何度	なんど	how many times	몇 번	draft
+価値	かち	value; worth; merit	가치	draft
+歌手	かしゅ	singer	가수	draft
+課税	かぜい	taxation	과세	draft
+過程	かてい	process; course; mechanism	과정	draft
+解除	かいじょ	termination (of a contract); cancellation; rescinding	해제	draft
+解放	かいほう	release; unleashing; liberation	해방	draft
+絵画	かいが	painting; picture	회화	draft
+開幕	かいまく	raising the curtain	개막	draft
+外務	がいむ	foreign affairs	외무	draft
+格差	かくさ	qualitative difference; disparity; gap	격차	draft
+確認	かくにん	confirmation; verification; validation	확인	draft
+学園	がくえん	educational institution; school; academy	학교, 교육 기관	draft
+学者	がくしゃ	scholar; academic; scientist	학자	draft
+学習	がくしゅう	learning; study	학습	draft
+活発	かっぱつ	lively; active; vigorous	활발	draft
+株主	かぶぬし	shareholder; stockholder	주주	draft
+感覚	かんかく	sense; sensation; feeling	감각	draft
+感染	かんせん	infection; contagion; becoming infected	감염	draft
+基盤	きばん	base; basis; foundation	기반	draft
+期限	きげん	term; period; time frame	기한	draft
+機械	きかい	machine; mechanism	기계	draft
+帰国	きこく	return to one's country	귀국	draft
+気分	きぶん	feeling; mood; frame of mind	기분	draft
+規定	きてい	stipulation; prescription; provision	규정	draft
+起訴	きそ	prosecution; indictment	기소	draft
+義務	ぎむ	duty; obligation; responsibility	의무	draft
+急速	きゅうそく	rapid (e.g. progress)	급속	draft
+救援	きゅうえん	relief; rescue	구원	draft
+拒否	きょひ	refusal; rejection; denial	거부	draft
+許可	きょか	permission; approval; authorization	허가	draft
+距離	きょり	distance; range; interval	거리	draft
+供給	きょうきゅう	supply; provision; service	공급	draft
+強制	きょうせい	compulsion; coercion; forcing (to do)	강제	draft
+教室	きょうしつ	classroom; lecture room	교실	draft
+業績	ぎょうせき	achievement; performance; results	업적	draft
+勤務	きんむ	service; duty; work	근무	draft
+緊張	きんちょう	tension; strain; nervousness	긴장	draft
+近代	きんだい	present day; modern times; recent times	근대	draft
+金額	きんがく	amount of money; sum	금액	draft
+空気	くうき	air; atmosphere	공기	draft
+訓練	くんれん	training; drill; practice	훈련	draft
+経費	けいひ	expenses; expenditure; outgoings	경비	draft
+継続	けいぞく	continuation; continuance; maintenance	계속	draft
+警戒	けいかい	vigilance; caution; alertness	경계	draft
+決意	けつい	decision; determination; resolution	결의	draft
+決断	けつだん	decision; determination	결단	draft
+結成	けっせい	formation; combination	결성	draft
+建築	けんちく	construction; architecture (of buildings)	건축	draft
+建物	たてもの	building	건물	draft
+権限	けんげん	power; authority; jurisdiction	권한	draft
+原告	げんこく	plaintiff; accuser; prosecutor	원고	draft
+原油	げんゆ	crude oil	원유	draft
+減少	げんしょう	decrease; reduction; decline	감소	draft
+現金	げんきん	cash; ready money; money on hand	현금	draft
+現象	げんしょう	phenomenon	현상	draft
+後援	こうえん	support; backing	후원	draft
+公明	こうめい	fairness; openness; impartiality	공명	draft
+向上	こうじょう	elevation; rise; improvement	향상	draft
+好調	こうちょう	favourable; favorable; promising	호조	draft
+校長	こうちょう	principal; head teacher; headmaster	교장	draft
+構成	こうせい	composition; construction; formation	구성	draft
+航空機	こうくうき	aircraft	항공기	draft
+行使	こうし	use; exercise (of one's right, authority, power, etc.)	행사	draft
+講師	こうし	speaker; lecturer	강사	draft
+高校生	こうこうせい	senior high school student	고등학생	draft
+高齢	こうれい	advanced age; old age	고령	draft
+合計	ごうけい	sum total; total amount	합계	draft
+合同	ごうどう	combination; union; joining	합동	draft
+国営	こくえい	government management; state management	국영	draft
+国交	こっこう	diplomatic relations	국교	draft
+黒人	こくじん	black person	흑인	draft
+差別	さべつ	distinction; differentiation; discrimination	차별	draft
+再開	さいかい	reopening; resumption; restarting	재개	draft
+再建	さいけん	rebuilding; reconstruction; rehabilitation	재건	draft
+最低	さいてい	least; lowest; minimum	최저	draft
+災害	さいがい	calamity; disaster; misfortune	재해	draft
+材料	ざいりょう	materials; ingredients	재료	draft
+財界	ざいかい	financial world; business circles	재계	draft
+撮影	さつえい	photography (still or motion); photographing; filming	촬영	draft
+殺人	さつじん	murder; homicide; manslaughter	살인	draft
+参考	さんこう	reference; consultation	참고	draft
+残念	ざんねん	regrettable; unfortunate; disappointing	유감, 아쉬움	draft
+思想	しそう	thought; idea; ideology	사상	draft
+指揮	しき	command; direction; supervision	지휘	draft
+指定	してい	designation; specification; assignment	지정	draft
+支配	しはい	rule; domination; control	지배	draft
+死者	ししゃ	dead person; (the) deceased; (the) dead	사망자	draft
+氏名	しめい	(full) name; identity	성명, 이름	draft
+私立	しりつ	private (establishment)	사립	draft
+資格	しかく	qualifications; requirements; capabilities	자격	draft
+資源	しげん	resources	자원	draft
+資本	しほん	funds; capital	자본	draft
+児童	じどう	children; juvenile	아동	draft
+自主	じしゅ	independence; autonomy; self-reliance	자주	draft
+失業	しつぎょう	unemployment	실업	draft
+実行	じっこう	execution (e.g. of a plan); carrying out; (putting into) practice	실행	draft
+手紙	てがみ	letter; note	편지	draft
+手術	しゅじゅつ	surgery; operation; procedure	수술	draft
+手段	しゅだん	means; way; method	수단	draft
+授業	じゅぎょう	lesson; class; teaching	수업	draft
+収支	しゅうし	income and expenditure	수지	draft
+周囲	しゅうい	surroundings; environs	주위	draft
+就職	しゅうしょく	finding employment; getting a job	취직	draft
+集中	しゅうちゅう	concentration (on a task); focusing one's attention	집중	draft
+住所	じゅうしょ	address (of a home, business, etc.); residence; domicile	주소	draft
+従業員	じゅうぎょういん	employee; worker	종업원	draft
+重大	じゅうだい	serious; important; significant	중대	draft
+出演	しゅつえん	appearance (in a film, play, TV show, etc.); performance	출연	draft
+出席	しゅっせき	attendance; presence; appearance	출석	draft
+出版	しゅっぱん	publication	출판	draft
+勝負	しょうぶ	victory or defeat	승부	draft
+小学校	しょうがっこう	primary school; elementary school; grade school	초등학교	draft
+小説	しょうせつ	novel; story; (work of) fiction	소설	draft
+少数	しょうすう	small number; few; minority	소수	draft
+乗用車	じょうようしゃ	(passenger) car; automobile	승용차	draft
+場面	ばめん	scene; setting; place (where something happens)	장면	draft
+職業	しょくぎょう	occupation; profession; job	직업	draft
+職場	しょくば	one's post; place of work; workplace	직장	draft
+食事	しょくじ	meal (e.g. lunch, dinner)	식사	draft
+食品	しょくひん	food; food products; foodstuffs	식품	draft
+信用	しんよう	confidence; trust; faith	신용	draft
+信頼	しんらい	trust (in); confidence; faith	신뢰	draft
+新幹線	しんかんせん	Shinkansen; bullet train	신칸센	draft
+申請	しんせい	application; request; petition	신청	draft
+是正	ぜせい	correction; revision; redressing	시정	draft
+制限	せいげん	restriction; restraint; limitation	제한	draft
+制作	せいさく	work (film, book)	제작	draft
+性格	せいかく	character (of a person); personality; disposition	성격	draft
+成功	せいこう	success; achievement	성공	draft
+成績	せいせき	results; record; grades	성적	draft
+政局	せいきょく	political situation	정국	draft
+正義	せいぎ	justice; right; righteousness	정의	draft
+正午	しょうご	noon; midday	정오	draft
+生命	せいめい	life; existence	생명	draft
+請求	せいきゅう	claim; demand; charge	청구	draft
+青年	せいねん	youth; young man	청년	draft
+設計	せっけい	plan; design; layout	설계	draft
+設立	せつりつ	establishment; founding	설립	draft
+専攻	せんこう	major subject; special study	전공	draft
+選択	せんたく	choice; selection; option	선택	draft
+全部	ぜんぶ	all; entire; whole	전부	draft
+全力	ぜんりょく	all one's power (strength, energy, efforts); one's utmost	전력	draft
+相場	そうば	market price	시세	draft
+相当	そうとう	corresponding to (in meaning, function, etc.); being equivalent to	상당	draft
+相撲	すもう	sumo (wrestling)	스모	draft
+促進	そくしん	promotion; acceleration; encouragement	촉진	draft
+息子	むすこ	son	아들	draft
+卒業	そつぎょう	graduation; completion (of a course)	졸업	draft
+損害	そんがい	damage; injury; loss	손해	draft
+損失	そんしつ	loss (of assets, profit, etc.)	손실	draft
+多様	たよう	diverse; various	다양	draft
+妥協	だきょう	compromise; giving in	타협	draft
+打撃	だげき	blow; shock; strike	타격	draft
+体育	たいいく	physical education; PE; gym (class)	체육	draft
+態勢	たいせい	attitude; posture; preparedness	태세	draft
+代理	だいり	representation; agency; proxy	대리	draft
+大型	おおがた	large; large-sized; large-scale	대형	draft
+大使館	たいしかん	embassy	대사관	draft
+大臣	だいじん	cabinet minister	장관(대신)	draft
+大人	おとな	adult; grown-up	어른	draft
+大半	たいはん	majority; more than half; most (of)	대부분, 태반	draft
+大量	たいりょう	large quantity; massive (quantity); mass (e.g. mass production, mass transit, mass destruction)	대량	draft
+単位	たんい	unit (e.g. meters, grams, etc.); denomination	단위	draft
+誕生	たんじょう	birth (of a person); nativity	탄생	draft
+地位	ちい	(social) position; status; standing	지위	draft
+地下	ちか	underground; below the ground	지하	draft
+地価	ちか	the price of land	지가	draft
+地上	ちじょう	above ground; on the ground; earth's surface	지상	draft
+秩序	ちつじょ	order; discipline; regularity	질서	draft
+中学	ちゅうがく	junior high school; middle school; lower secondary school	중학	draft
+中学生	ちゅうがくせい	junior high school student; middle school pupil	중학생	draft
+中止	ちゅうし	interruption; discontinuance; suspension	중지	draft
+注目	ちゅうもく	notice; attention; observation	주목	draft
+著者	ちょしゃ	author (usu. of a particular book); writer	저자	draft
+挑戦	ちょうせん	challenge; defiance; dare	도전	draft
+追加	ついか	addition; supplement; appending	추가	draft
+低下	ていか	fall; decline; lowering	저하	draft
+定期	ていき	fixed period; fixed term	정기	draft
+抵抗	ていこう	resistance; opposition; standing up to	저항	draft
+提供	ていきょう	offer; tender; providing	제공	draft
+提出	ていしゅつ	presentation (of documents); submission (of an application, report, etc.); production (e.g. of evidence)	제출	draft
+徹底	てってい	thoroughness; completeness; consistency	철저	draft
+鉄道	てつどう	railroad; railway; rail transport	철도	draft
+電力	でんりょく	electric power	전력	draft
+登録	とうろく	registration; accession; register	등록	draft
+東欧	とうおう	Eastern Europe	동유럽	draft
+東西	とうざい	east and west	동서	draft
+当然	とうぜん	natural; right; proper	당연	draft
+答申	とうしん	report; reply; findings	답신	draft
+動向	どうこう	trend; tendency; movement	동향	draft
+同士	どうし	fellow; mutual; companion	동지; ~끼리	draft
+特定	とくてい	specific; particular; designated	특정	draft
+日常	にちじょう	everyday; daily; ordinary	일상	draft
+入札	にゅうさつ	bid; tender; bidding	입찰	draft
+任期	にんき	term of office	임기	draft
+年度	ねんど	fiscal year (usu. April 1 to March 31 in Japan); financial year	연도	draft
+燃料	ねんりょう	fuel	연료	draft
+脳死	のうし	brain death	뇌사	draft
+農家	のうか	farmer; farming family	농가	draft
+破壊	はかい	destruction; disruption	파괴	draft
+俳優	はいゆう	actor; actress; player	배우	draft
+廃止	はいし	abolition; discontinuance; discontinuation	폐지	draft
+売買	ばいばい	trade; buying and selling; trafficking (e.g. of humans, arms, drugs)	매매	draft
+賠償	ばいしょう	compensation; reparations; indemnity	배상	draft
+発生	はっせい	occurrence; incidence; outbreak	발생	draft
+発売	はつばい	sale; offering for sale; putting on sale	발매	draft
+反応	はんのう	reaction; response	반응	draft
+犯罪	はんざい	crime; offence; offense	범죄	draft
+範囲	はんい	extent; scope; sphere	범위	draft
+番号	ばんごう	number; series of digits	번호	draft
+比率	ひりつ	ratio; proportion; percentage	비율	draft
+微妙	びみょう	subtle; delicate; fine	미묘	draft
+美術館	びじゅつかん	art museum; art gallery	미술관	draft
+百貨店	ひゃっかてん	department store	백화점	draft
+不信	ふしん	distrust; mistrust; disbelief	불신	draft
+付近	ふきん	neighborhood; neighbourhood; vicinity	부근	draft
+普及	ふきゅう	diffusion; spread; popularization	보급	draft
+腐敗	ふはい	decomposition; putrefaction; putrescence	부패	draft
+部品	ぶひん	parts; accessories; components	부품	draft
+複雑	ふくざつ	complex; complicated; intricate	복잡	draft
+複数	ふくすう	plural; multiple	복수	draft
+物価	ぶっか	prices of commodities; prices (in general); cost-of-living	물가	draft
+物語	ものがたり	story; tale; narrative	이야기	draft
+物質	ぶっしつ	material; substance	물질	draft
+分析	ぶんせき	analysis	분석	draft
+雰囲気	ふんいき	atmosphere; mood; ambience	분위기	draft
+文字	もじ	letter (of an alphabet); character	문자	draft
+文部省	もんぶしょう	Ministry of Education, Science and Culture (1871-2001)	문부성	draft
+兵器	へいき	arms; weapon; ordnance	병기	draft
+兵士	へいし	soldier	병사	draft
+変更	へんこう	change; modification; alteration	변경	draft
+返還	へんかん	return; restoration	반환	draft
+勉強	べんきょう	study	공부	draft
+補助	ほじょ	assistance; support; help	보조	draft
+補償	ほしょう	compensation; reparation	보상	draft
+本格的	ほんかくてき	genuine; real; authentic	본격적	draft
+本来	ほんらい	originally; primarily	본래	draft
+未明	みめい	early dawn; grey of morning; gray of morning	미명	draft
+魅力	みりょく	charm; fascination; glamour	매력	draft
+模様	もよう	pattern; figure; design	무늬; 모양, 상황	draft
+野菜	やさい	vegetable	채소, 야채	draft
+唯一	ゆいいつ	only; sole; unique	유일	draft
+優先	ゆうせん	preference; priority; precedence	우선	draft
+友好	ゆうこう	friendship	우호	draft
+有権者	ゆうけんしゃ	(eligible) voter; elector; constituent	유권자	draft
+有名	ゆうめい	famous; well-known	유명	draft
+余裕	よゆう	surplus; margin; leeway	여유	draft
+預金	よきん	deposit; bank account	예금	draft
+要因	よういん	main cause; primary factor	요인	draft
+来月	らいげつ	next month	다음 달	draft
+来日	らいにち	coming to Japan; visit to Japan; arrival in Japan	일본 방문(일본에 옴)	draft
+理念	りねん	(Platonic) ideal (of how things ought to be, e.g. human rights); foundational principle; idea	이념	draft
+流通	りゅうつう	circulation (of money, goods, etc.); distribution	유통	draft
+倫理	りんり	ethics; morals	윤리	draft
+和解	わかい	reconciliation; amicable settlement; accommodation	화해	draft
+合併	がっぺい	merger (of companies, towns, etc.); combination; union	합병	draft
+発足	ほっそく	starting; inauguration; launch	발족	draft
+毎年	まいとし	every year; yearly; annually	매년	draft
+交代	こうたい	change; alternation; rotation	교대	draft
+対日	たいにち	toward Japan; with Japan	대일	draft
+両親	りょうしん	parents; both parents	부모, 양친	draft
+保証	ほしょう	guarantee; security; assurance	보증	draft
+割合	わりあい	rate; ratio; percentage	비율	draft
+演奏	えんそう	musical performance	연주	draft
+多角	たかく	many-sided; versatile; polygonal	다각	draft
+取締役	とりしまりやく	company director; board member	이사(회사 임원)	draft
+明治	めいじ	Meiji era (1868.9.8-1912.7.30)	메이지(시대)	draft
+慰安	いあん	solace; relaxation	위안	draft
+遺族	いぞく	bereaved family; surviving family; family of the deceased	유족	draft
+一億	いちおく	100,000,000; one hundred million; 10^8	일억	draft
+一回	いっかい	once; one time; one round	한 번, 1회	draft
+一気	いっき	one breath	단숨에	draft
+一本	いっぽん	one long cylindrical thing; one film, TV show, etc.; one goal, home run, etc.	한 자루(가늘고 긴 것 하나); 한 판	draft
+一連	いちれん	series; chain; sequence	일련	draft
+運輸省	うんゆしょう	Ministry of Transport	운수성	draft
+下院	かいん	lower house; lower legislative chamber	하원	draft
+介入	かいにゅう	intervention	개입	draft
+解明	かいめい	elucidation; explication; explaining	해명	draft
+環境庁	かんきょうちょう	Environment Agency	환경청	draft
+基本的	きほんてき	fundamental; basic	기본적	draft
+機器	きき	device; equipment; machinery	기기	draft
+逆転	ぎゃくてん	reversal (of a situation); turnaround; turnabout	역전	draft
+巨人	きょじん	giant; great man	거인	draft
+拠点	きょてん	base (of operations); site; location	거점	draft
+協調	きょうちょう	cooperation; conciliation; harmony	협조	draft
+教徒	きょうと	believer; adherent	교도	draft
+金融機関	きんゆうきかん	financial institutions; banking facilities	금융기관	draft
+銀座	ぎんざ	Ginza (district in Tokyo)	긴자	draft
+具体	ぐたい	concreteness; embodiment	구체	draft
+経営者	けいえいしゃ	manager; proprietor	경영자	draft
+研修	けんしゅう	training (esp. in-service); induction course	연수	draft
+県知事	けんちじ	prefectural governor	현지사	draft
+県内	けんない	within the prefecture	현내	draft
+原発	げんぱつ	nuclear power plant; nuclear power generation	원전(원자력 발전소)	draft
+現職	げんしょく	present post; current office; (an) incumbent	현직	draft
+個別	こべつ	individual; separate; personal	개별	draft
+公的	こうてき	public; official	공적	draft
+公判	こうはん	public hearing; trial	공판	draft
+公民	こうみん	citizen	공민	draft
+江戸	えど	Edo (shogunate capital; former name of Tokyo); Yedo	에도	draft
+高官	こうかん	high official	고관	draft
+国債	こくさい	national debt; national securities; government bonds	국채	draft
+国民投票	こくみんとうひょう	national referendum	국민투표	draft
+今春	こんしゅん	this spring; spring this year	올봄	draft
+懇談	こんだん	friendly chat; relaxed conversation; informal meeting	간담	draft
+債権	さいけん	credit; claim	채권	draft
+債務	さいむ	debt; liabilities; obligation to a person or party (usu. legal or contractual)	채무	draft
+再編	さいへん	reorganization; reorganisation; reshuffle	재편	draft
+最高裁	さいこうさい	Supreme Court	대법원(최고재판소)	draft
+財源	ざいげん	source of funds; resources; finances	재원	draft
+阪神	はんしん	Osaka-Kobe	한신(오사카·고베)	draft
+三千	さんぜん	3000; three thousand	삼천	draft
+三百	さんびゃく	300; three hundred	삼백	draft
+参加者	さんかしゃ	participant; entrant; player	참가자	draft
+司令官	しれいかん	commandant; commanding officer; general	사령관	draft
+指名	しめい	naming; nominating; designating	지명	draft
+支部	しぶ	branch; branch office; subdivision	지부	draft
+事前	じぜん	prior; beforehand; in advance	사전	draft
+事務次官	じむじかん	permanent vice-president; undersecretary; vice-minister	사무차관	draft
+時点	じてん	point in time; occasion	시점	draft
+次期	じき	next term; next period	차기	draft
+自社	じしゃ	one's company; company one works for	자사	draft
+実質	じっしつ	substance; essence	실질	draft
+社会主義	しゃかいしゅぎ	socialism	사회주의	draft
+主導	しゅどう	leadership; initiative; spearhead	주도	draft
+首都圏	しゅとけん	Greater Tokyo Metropolitan area	수도권	draft
+受賞	じゅしょう	winning a prize; receiving an award; being awarded	수상	draft
+終結	しゅうけつ	end; close	종결	draft
+十万	じゅうまん	100,000; hundred thousand	십만	draft
+出馬	しゅつば	running (for election); coming forward as a candidate	출마	draft
+所長	しょちょう	head (of an office, laboratory, etc.); chief	소장	draft
+所得税	しょとくぜい	income tax	소득세	draft
+省庁	しょうちょう	ministries and government offices; the authorities	정부 부처	draft
+証言	しょうげん	testimony; (verbal) evidence	증언	draft
+上位	じょうい	superior (in rank); top; ranking	상위	draft
+常任	じょうにん	standing; regular; permanent	상임	draft
+心不全	しんふぜん	heart failure	심부전	draft
+深夜	しんや	late at night	심야	draft
+進展	しんてん	progress; development	진전	draft
+陣営	じんえい	camp (supporters of a doctrine, party, etc.); faction (of a party)	진영	draft
+政治的	せいじてき	political	정치적	draft
+積極	せっきょく	active; positive; progressive	적극	draft
+先発	せんぱつ	starting in advance; starting first; going first	선발	draft
+選考	せんこう	selection; choice; screening	전형, 선발	draft
+前年度	ぜんねんど	preceding fiscal year	전년도	draft
+臓器	ぞうき	internal organs; viscera	장기	draft
+打線	だせん	batting line-up; batting order	타선	draft
+大規模	だいきぼ	large-scale	대규모	draft
+単独	たんどく	sole; single; solo	단독	draft
+担当者	たんとうしゃ	person in charge (e.g. of an area of work); person responsible; contact (person)	담당자	draft
+調達	ちょうたつ	supply; provision; raising	조달	draft
+通算	つうさん	total; sum; aggregate	통산	draft
+低迷	ていめい	hanging low (of clouds)	침체	draft
+途上国	とじょうこく	developing country	개발도상국	draft
+都道府県	とどうふけん	prefectures (of Japan); largest administrative divisions of Japan: Tokyo-to, Osaka-fu, Kyoto-fu, Hokkaido and the remaining prefectures	도도부현(일본의 광역 행정 구역)	draft
+東南	とうなん	south-east	동남	draft
+同月	どうげつ	the same month	같은 달	draft
+同氏	どうし	the said person; he; she	그 사람	draft
+得点	とくてん	scoring; score; points made	득점	draft
+内戦	ないせん	civil war	내전	draft
+日夜	にちや	day and night; around the clock; always	밤낮	draft
+年内	ねんない	remainder of the year; rest of the year	연내	draft
+廃棄	はいき	disposal; abandonment; scrapping	폐기	draft
+必要性	ひつようせい	necessity; need	필요성	draft
+百万	ひゃくまん	1,000,000; one million; million	백만	draft
+表明	ひょうめい	declaration; indication; representation	표명	draft
+評議	ひょうぎ	conference; discussion	평의	draft
+並立	へいりつ	standing abreast	병립	draft
+保全	ほぜん	preservation; conservation; maintenance	보전	draft
+包括	ほうかつ	inclusion; complete coverage; comprehensiveness	포괄	draft
+訪日	ほうにち	visit to Japan	일본 방문	draft
+本格	ほんかく	original method; original procedure; genuine way (of doing something)	본격	draft
+民主主義	みんしゅしゅぎ	democracy	민주주의	draft
+連合会	れんごうかい	association; federation	연합회	draft
+連勝	れんしょう	consecutive victories; series of victories; winning streak	연승	draft
+連覇	れんぱ	successive championships	연속 우승(연패)	draft
+労組	ろうそ	labor union; labour union; trade union	노조	draft
+一度	いちど	once; one time; on one occasion	한 번	draft
+七十	しちじゅう	seventy; 70	칠십	draft
+上院	じょういん	upper house; upper legislative chamber; senate	상원	draft
+内外	ないがい	inside and outside; interior and exterior	내외	draft
+決着	けっちゃく	conclusion; decision; end	결말, 결판	draft
+広報	こうほう	public relations; PR; publicity	홍보	draft
+首位	しゅい	first place; head position; leading position	수위	draft
+三十日	みそか	last day of the month	그믐날	draft
+部会	ぶかい	section meeting	부회	draft
+共和	きょうわ	republicanism	공화	draft
+高齢者	こうれいしゃ	old person; elderly person; senior citizen	고령자	draft
+国対	こくたい	Committee of the National Diet	국회대책위원회	draft
+今年度	こんねんど	this year; this fiscal year; this school year	올해(금년도)	draft
+防衛庁	ぼうえいちょう	Japan Defense Agency (became Ministry of Defense in January 2007)	방위청	draft
+最終的	さいしゅうてき	final; eventual; ultimate	최종적	draft
+四百	よんひゃく	400; four hundred	사백	draft
+特捜	とくそう	special investigation	특별수사	draft
+執行部	しっこうぶ	(the) executive; administration; leadership	집행부	draft
+障害者	しょうがいしゃ	disabled person; person with a (physical or mental) disability	장애인	draft
+悪化	あっか	deterioration; getting worse; worsening	악화	draft
+以下	いか	not exceeding ...; not more than ...; ... and under	이하	draft
+依然	いぜん	still; as yet; as it has been	여전히	draft
+意外	いがい	unexpected; surprising; unanticipated	의외	draft
+意義	いぎ	meaning; significance	의의	draft
+移転	いてん	moving; relocation; change of address	이전	draft
+移動	いどう	movement; transfer; migration	이동	draft
+遺跡	いせき	(archeological) remains; ruins; relics	유적	draft
+一切	いっさい	all; everything; entirety	일체, 전부; 일절(부정)	draft
+一体	いったい	(what) the heck; (why) in the world; (who) on earth	도대체; 일체	draft
+一致	いっち	agreement; accord; correspondence	일치	draft
+右翼	うよく	right wing	우익	draft
+運転手	うんてんしゅ	driver; chauffeur	운전기사	draft
+演劇	えんげき	drama; theatre; theater	연극	draft
+横綱	よこづな	yokozuna (highest rank in sumo); grand champion	요코즈나(스모 최고위)	draft
+化学	かがく	chemistry	화학	draft
+加入	かにゅう	joining (a club, organization, etc.); becoming a member; entry	가입	draft
+歌舞伎	かぶき	kabuki; traditional form of drama and music performed by male actors wearing makeup mainly in white and red	가부키	draft
+火山	かざん	volcano	화산	draft
+過半数	かはんすう	majority	과반수	draft
+画面	がめん	screen (of a TV, computer, etc.)	화면	draft
+会話	かいわ	conversation; talk; chat	회화	draft
+解消	かいしょう	cancellation; liquidation; resolution	해소	draft
+解説	かいせつ	explanation; commentary; exposition	해설	draft
+解体	かいたい	demolition; taking down; dismantling	해체	draft
+回収	かいしゅう	collection; recovery; withdrawal	회수	draft
+改造	かいぞう	remodeling; remodelling; reconstruction	개조	draft
+海軍	かいぐん	navy; naval force	해군	draft
+海上	かいじょう	(on the) sea; surface of the sea	해상	draft
+開会	かいかい	opening of a meeting	개회	draft
+獲得	かくとく	acquisition; possession	획득	draft
+確立	かくりつ	establishment; settlement	확립	draft
+学会	がっかい	learned society; scientific society; academy	학회	draft
+活躍	かつやく	activity (esp. energetic or successful); great efforts; active participation	활약	draft
+完成	かんせい	completion; perfection; accomplishment	완성	draft
+完全	かんぜん	perfect; complete	완전	draft
+感情	かんじょう	emotion; feeling; feelings	감정	draft
+感想	かんそう	impressions; thoughts; feelings	감상	draft
+歓迎	かんげい	welcome; (warm) reception	환영	draft
+看護婦	かんごふ	(female) nurse	간호사	draft
+観客	かんきゃく	spectator; audience	관객	draft
+季節	きせつ	season; time of year	계절	draft
+記憶	きおく	memory; recollection; remembrance	기억	draft
+貴重	きちょう	precious; valuable	귀중	draft
+救済	きゅうさい	relief; aid; help	구제	draft
+巨大	きょだい	huge; gigantic; enormous	거대	draft
+強力	きょうりょく	powerful; strong	강력	draft
+教科書	きょうかしょ	textbook; coursebook; schoolbook	교과서	draft
+教諭	きょうゆ	(licensed) teacher	교사(교유)	draft
+興味	きょうみ	interest (in something); curiosity (about something); zest (for)	흥미	draft
+金属	きんぞく	metal	금속	draft
+空間	くうかん	space; room; airspace	공간	draft
+軍縮	ぐんしゅく	reduction of armaments; disarmament	군축	draft
+刑事	けいじ	(police) detective	형사	draft
+計算	けいさん	calculation; computation; reckoning	계산	draft
+検事	けんじ	public prosecutor	검사	draft
+県立	けんりつ	prefectural; managed by a prefectural government	현립	draft
+原理	げんり	principle; theory; fundamental truth	원리	draft
+限界	げんかい	limit; bound	한계	draft
+個性	こせい	individuality; personality; quirk	개성	draft
+公害	こうがい	pollution; public nuisance; contamination	공해	draft
+公認	こうにん	official recognition; official approval; certification	공인	draft
+効率	こうりつ	efficiency	효율	draft
+工作	こうさく	handicraft	공작	draft
+抗議	こうぎ	protest; objection	항의	draft
+郊外	こうがい	suburb; residential area on the outskirt of a city; commuter belt	교외	draft
+項目	こうもく	item; heading; category	항목	draft
+高級	こうきゅう	high-class; high-grade; high-quality	고급	draft
+困難	こんなん	difficulty; hardship; trouble	곤란	draft
+根拠	こんきょ	basis; grounds; foundation	근거	draft
+再生	さいせい	restoration to life; coming to life again; resuscitation	재생	draft
+採決	さいけつ	vote; ballot; division	표결	draft
+細胞	さいぼう	cell	세포	draft
+裁判所	さいばんしょ	court; courthouse	법원(재판소)	draft
+在日	ざいにち	resident in Japan (of a foreigner); situated in Japan (e.g. of an embassy)	재일	draft
+財産	ざいさん	property; fortune; assets	재산	draft
+作曲	さっきょく	composition (of music); setting; writing music	작곡	draft
+司法	しほう	administration of justice; judicature	사법	draft
+市立	しりつ	municipal; city	시립	draft
+思惑	おもわく	expectation; anticipation; prediction	생각, 의도, 예상	draft
+指示	しじ	indication; denotation; designation	지시	draft
+指摘	してき	pointing out; identification	지적	draft
+支出	ししゅつ	expenditure; disbursement; expenses	지출	draft
+死亡	しぼう	death; dying; mortality	사망	draft
+視点	してん	point of view; viewpoint; angle	시점	draft
+治安	ちあん	public order; public peace; public security	치안	draft
+自転車	じてんしゃ	bicycle; bike	자전거	draft
+自動	じどう	automatic	자동	draft
+辞職	じしょく	resignation	사직	draft
+失敗	しっぱい	failure; mistake; blunder	실패	draft
+車両	しゃりょう	(wheeled) vehicle; car; (railroad) car	차량	draft
+主権	しゅけん	sovereignty; supremacy; dominion	주권	draft
+主体	しゅたい	main constituent; core; nucleus	주체	draft
+守備	しゅび	defense; defence	수비	draft
+趣旨	しゅし	meaning; point (e.g. of a statement); gist	취지	draft
+週刊	しゅうかん	weekly publication	주간	draft
+充実	じゅうじつ	fullness; completeness; perfection	충실	draft
+柔軟	じゅうなん	flexible; lithe; soft	유연	draft
+重視	じゅうし	regarding as important; attaching importance to; taking a serious view of	중시	draft
+重点	じゅうてん	important point; emphasis; stress	중점	draft
+瞬間	しゅんかん	moment; instant; second	순간	draft
+順調	じゅんちょう	favourable; favorable; doing well	순조로움	draft
+初日	しょにち	first day; opening day	첫날	draft
+所属	しょぞく	belonging to (a group, organization, etc.); affiliation (with); being attached to	소속	draft
+署名	しょめい	signature; autograph	서명	draft
+書店	しょてん	bookshop; bookstore	서점	draft
+助教授	じょきょうじゅ	assistant professor; associate professor	조교수	draft
+女優	じょゆう	actress; female actor	여배우	draft
+商業	しょうぎょう	commerce; trade; business	상업	draft
+商社	しょうしゃ	trading company	상사	draft
+小学生	しょうがくせい	elementary school student; primary school student; grade school student	초등학생	draft
+昭和	しょうわ	Shōwa era (1926.12.25-1989.1.7)	쇼와(시대)	draft
+症状	しょうじょう	symptoms; condition (of a patient)	증상	draft
+笑顔	えがお	smiling face; smile	웃는 얼굴	draft
+衝突	しょうとつ	collision; crash; impact	충돌	draft
+証拠	しょうこ	evidence; proof	증거	draft
+賞金	しょうきん	prize money; monetary award; reward	상금	draft
+植物	しょくぶつ	plant; vegetation; flora	식물	draft
+食料	しょくりょう	food	식량	draft
+心臓	しんぞう	heart	심장	draft
+心配	しんぱい	worry; concern; anxiety	걱정	draft
+心理	しんり	state of mind; mentality; psychology	심리	draft
+振興	しんこう	promotion; encouragement	진흥	draft
+森林	しんりん	forest; woods	삼림	draft
+人材	じんざい	capable person; talented person	인재	draft
+人類	じんるい	mankind; humanity	인류	draft
+世紀	せいき	century	세기	draft
+制定	せいてい	enactment; establishment; creation	제정	draft
+正面	しょうめん	front; frontage; facade	정면	draft
+生物	せいぶつ	living thing; organism; creature	생물	draft
+製作	せいさく	manufacture; production	제작	draft
+設定	せってい	establishment; creation; posing (a problem)	설정	draft
+説得	せっとく	persuasion	설득	draft
+絶対	ぜったい	absolutely; definitely; unconditionally	절대	draft
+占領	せんりょう	occupying; having (an area) all to oneself	점령	draft
+全面的	ぜんめんてき	total; complete; all-out	전면적	draft
+素材	そざい	ingredient; (raw) material; resource	소재	draft
+操作	そうさ	operation; management; handling	조작	draft
+窓口	まどぐち	counter; window; teller window	창구	draft
+増税	ぞうぜい	tax increase	증세	draft
+太陽	たいよう	Sun	태양	draft
+体質	たいしつ	constitution (physical); physical make-up; predisposition (to disease)	체질	draft
+対決	たいけつ	confrontation; showdown	대결	draft
+対抗	たいこう	opposition; rivalry; competition	대항	draft
+滞在	たいざい	stay; sojourn	체재	draft
+退職	たいしょく	retirement; resignation	퇴직	draft
+代行	だいこう	acting as agent for; acting on (someone's) behalf; executing business for	대행	draft
+大学院	だいがくいん	graduate school	대학원	draft
+大勢	おおぜい	crowd of people; great number of people	많은 사람	draft
+大戦	たいせん	great war; great battle	대전	draft
+単純	たんじゅん	simple; plain; uncomplicated	단순	draft
+担保	たんぽ	security; guarantee; collateral	담보	draft
+短期	たんき	short-term	단기	draft
+知識	ちしき	knowledge; information	지식	draft
+知人	ちじん	friend; acquaintance	지인	draft
+地帯	ちたい	zone; area; belt	지대	draft
+中学校	ちゅうがっこう	junior high school; middle school; lower secondary school	중학교	draft
+中堅	ちゅうけん	nucleus; backbone; mainstay	중견	draft
+注意	ちゅうい	attention; notice; heed	주의	draft
+注文	ちゅうもん	order (for an item)	주문	draft
+著書	ちょしょ	(written) work; book; writings	저서	draft
+貯金	ちょきん	putting money aside; savings; deposit (e.g. in a bank)	저금	draft
+懲役	ちょうえき	penal servitude; imprisonment with hard labor (hard labour)	징역	draft
+調印	ちょういん	signature; signing; sealing	조인	draft
+長女	ちょうじょ	eldest daughter; first-born daughter	장녀	draft
+長年	ながねん	many years; a long time	오랜 세월	draft
+賃金	ちんぎん	wages; pay	임금	draft
+定員	ていいん	fixed number (of people); prescribed number (of regular personnel, students, etc.); quota	정원	draft
+適切	てきせつ	appropriate; suitable; fitting	적절	draft
+適用	てきよう	application (of a rule, law, method, etc.)	적용	draft
+店舗	てんぽ	shop; store; establishment	점포	draft
+電子	でんし	electron	전자	draft
+電車	でんしゃ	train; electric train	전철	draft
+土曜	どよう	Saturday	토요일	draft
+東洋	とうよう	the East; the Orient; (East) Asia	동양	draft
+答弁	とうべん	response; reply; answer	답변	draft
+統計	とうけい	statistics	통계	draft
+統治	とうち	rule; reign; government	통치	draft
+闘争	とうそう	fight; battle; combat	투쟁	draft
+同一	どういつ	identical; same; one and the same	동일	draft
+同期	どうき	same period; corresponding period	동기	draft
+特殊	とくしゅ	special; particular; peculiar	특수	draft
+読者	どくしゃ	reader	독자	draft
+南部	なんぶ	southern part; the south (of a region)	남부	draft
+日中	にっちゅう	daytime; during the day	낮 동안; 일중(일본과 중국)	draft
+入院	にゅういん	hospitalization; hospitalisation	입원	draft
+入学	にゅうがく	admission (to a school or university); entrance; enrolment	입학	draft
+入試	にゅうし	entrance examination	입시	draft
+入社	にゅうしゃ	joining a company; getting a job with a company; starting work at a company	입사	draft
+入場	にゅうじょう	entrance; entering; admission	입장	draft
+年末	ねんまつ	end-of-year; year-end	연말	draft
+農協	のうきょう	agricultural cooperative	농협	draft
+農村	のうそん	agricultural community; farm village	농촌	draft
+農民	のうみん	farmer; peasant	농민	draft
+配分	はいぶん	distribution; allotment	배분	draft
+配慮	はいりょ	consideration; concern; attention	배려	draft
+博士	はかせ	expert; learned person	박사	draft
+博物館	はくぶつかん	museum	박물관	draft
+白書	はくしょ	white paper (government report)	백서	draft
+白人	はくじん	white person; Caucasian	백인	draft
+爆発	ばくはつ	explosion; detonation; blast	폭발	draft
+発見	はっけん	discovery; detection; finding	발견	draft
+発想	はっそう	idea; conception	발상	draft
+半数	はんすう	half the number; half (of an amount)	반수	draft
+半導体	はんどうたい	semiconductor	반도체	draft
+反省	はんせい	reflection; reconsideration; introspection	반성	draft
+犯行	はんこう	crime; criminal act; offence	범행	draft
+秘密	ひみつ	secret; secrecy; confidentiality	비밀	draft
+飛行	ひこう	flight; flying; aviation	비행	draft
+標準	ひょうじゅん	standard; criterion; norm	표준	draft
+表面	ひょうめん	surface; face	표면	draft
+不振	ふしん	dullness; slump; stagnation	부진	draft
+不正	ふせい	injustice; unfairness; wrongdoing	부정	draft
+不透明	ふとうめい	opaque; obscure; murky	불투명	draft
+夫妻	ふさい	husband and wife; married couple	부부	draft
+婦人	ふじん	woman; lady; adult female	부인	draft
+風景	ふうけい	scenery; scene; landscape	풍경	draft
+復活	ふっかつ	revival (of an old system, custom, fashion, etc.); restoration; return	부활	draft
+復帰	ふっき	return; reversion; comeback	복귀	draft
+物資	ぶっし	goods; materials; commodities	물자	draft
+分離	ぶんり	separation; partition; detachment	분리	draft
+分裂	ぶんれつ	split; division; break up	분열	draft
+変動	へんどう	change; fluctuation	변동	draft
+返済	へんさい	repayment; reimbursement; refund	상환, 변제	draft
+保健	ほけん	preservation of health; hygiene; sanitation	보건	draft
+募集	ぼしゅう	recruitment; invitation; selection	모집	draft
+法廷	ほうてい	court (of law); courtroom	법정	draft
+法的	ほうてき	legal	법적	draft
+暴力	ぼうりょく	violence; mayhem	폭력	draft
+冒頭	ぼうとう	beginning; opening; start	첫머리, 서두	draft
+北部	ほくぶ	northern part; the north (of a region)	북부	draft
+本名	ほんみょう	real name	본명	draft
+摩擦	まさつ	friction	마찰	draft
+麻薬	まやく	narcotic; drug; dope	마약	draft
+未来	みらい	(distant) future	미래	draft
+無職	むしょく	without an occupation; unemployed; jobless	무직	draft
+名人	めいじん	master; expert	명인	draft
+名簿	めいぼ	register of names; list of names; roll	명부	draft
+命令	めいれい	order; command; decree	명령	draft
+面積	めんせき	area (measurement); square measure; size (of land)	면적	draft
+予備	よび	reserve; spare	예비	draft
+予防	よぼう	prevention; protection (against); precaution	예방	draft
+曜日	ようび	day of the week	요일	draft
+要素	ようそ	element; component; factor	요소	draft
+要望	ようぼう	demand for; request	요망	draft
+抑制	よくせい	control; restraint; suppression	억제	draft
+翌日	よくじつ	next day	다음 날, 익일	draft
+立候補	りっこうほ	candidacy; standing as a candidate; bidding (to host an event, e.g. the Olympics)	입후보	draft
+立法	りっぽう	(enactment of) legislation; lawmaking	입법	draft
+列車	れっしゃ	train; railway train	열차	draft
+論文	ろんぶん	thesis; essay; treatise	논문	draft
+一家	いっか	a family; a household; a home	일가	draft
+顧客	こきゃく	customer; client; patron	고객	draft
+少女	しょうじょ	girl (usu. between 7 and 17); young lady	소녀	draft
+乗客	じょうきゃく	passenger	승객	draft
+半年	はんとし	half a year; six months	반년	draft
+位置	いち	place; position; location	위치	draft
+格好	かっこう	shape; form; figure	모양, 모습; 꼴	draft
+寄付	きふ	contribution; donation	기부	draft
+仕方	しかた	way; method; means	방법, 하는 수	draft
+実情	じつじょう	real condition; actual circumstances; actual state of affairs	실정	draft
+先頭	せんとう	head (of a line, group, etc.); front; lead	선두	draft
+専用	せんよう	(one's) exclusive use; private use; personal use	전용	draft
+台風	たいふう	typhoon; hurricane	대풍	draft
+中身	なかみ	contents; interior; filling	내용물, 알맹이	draft
+値段	ねだん	price; cost	가격, 값	draft
+日々	ひび	daily; everyday	나날, 매일	draft
+郵便	ゆうびん	mail service; postal service; mail	우편	draft
+有利	ゆうり	advantageous; favourable; better	유리	draft
+了承	りょうしょう	acknowledgement; acknowledgment; understanding	양해, 승낙	draft
+経済的	けいざいてき	economic; financial	경제적	draft
+日韓	にっかん	Japan and South Korea; Japanese-Korean	한일	draft
+圧倒的	あっとうてき	overwhelming	압도적	draft
+安打	あんだ	safe hit	안타	draft
+異例	いれい	exceptional; unusual; extraordinary	이례	draft
+移行	いこう	transition; changeover; switchover	이행	draft
+遺伝子	いでんし	gene	유전자	draft
+一位	いちい	first place; first rank	1위	draft
+一環	いっかん	link (e.g. in a chain of events); part (of a plan, campaign, activities, etc.)	일환	draft
+一斉	いっせい	simultaneous; all at once	일제히	draft
+会期	かいき	session (of a legislature)	회기	draft
+開票	かいひょう	counting ballots; tally (of votes)	개표	draft
+拡散	かくさん	spreading; disseminating; scattering	확산	draft
+学院	がくいん	institute; academy	학원	draft
+活性	かっせい	activity	활성	draft
+勧告	かんこく	advice; counsel; remonstrance	권고	draft
+官房	かんぼう	government secretariat	관방	draft
+犠牲者	ぎせいしゃ	victim (esp. someone killed); casualty	희생자	draft
+球場	きゅうじょう	baseball stadium; ballpark	구장	draft
+球団	きゅうだん	baseball team	구단	draft
+巨額	きょがく	huge sum (esp. of money); enormous sum; massive amount	거액	draft
+共産	きょうさん	communism	공산	draft
+強硬	きょうこう	firm; strong; unbending	강경	draft
+局面	きょくめん	position in a game; state of the game	국면	draft
+区内	くない	in a ward; within the ward	구 내	draft
+経緯	けいい	details; particulars; sequence of events	경위	draft
+警察庁	けいさつちょう	National Police Agency; NPA	경찰청	draft
+警備	けいび	defense; defence; guard	경비	draft
+研究者	けんきゅうしゃ	researcher	연구자	draft
+県議	けんぎ	prefectural assembly member	현 의원	draft
+後継	こうけい	succession	후계	draft
+後任	こうにん	successor	후임	draft
+構築	こうちく	construction; building; putting up	구축	draft
+皇太子	こうたいし	crown prince	황태자	draft
+講座	こうざ	course (e.g. of lectures)	강좌	draft
+国政	こくせい	national politics; political situation; statecraft	국정	draft
+国務長官	こくむちょうかん	Secretary of State	국무장관	draft
+座長	ざちょう	chairman	좌장	draft
+在住	ざいじゅう	residing; living; dwelling	거주	draft
+財団	ざいだん	foundation (institution); syndicate; group	재단	draft
+策定	さくてい	formulation (of a plan, policy, etc.); decision; settling on	책정	draft
+三塁	さんるい	third base	3루	draft
+参入	さんにゅう	entering (the marketplace); introducing (something) to the market; access	진입, 참여	draft
+四球	しきゅう	base on balls; walk; pass	볼넷	draft
+子会社	こがいしゃ	subsidiary (company)	자회사	draft
+市町村	しちょうそん	cities, towns and villages; municipalities	시정촌(시·읍·면)	draft
+志向	しこう	intention; aim; preference (for)	지향	draft
+諮問	しもん	consultation; question; enquiry	자문	draft
+次長	じちょう	vice-chief; vice-director; assistant director	차장	draft
+失点	しってん	lost point (in a game); point given away; conceded goal	실점	draft
+実質的	じっしつてき	substantial; real (as opposed to nominal)	실질적	draft
+社会面	しゃかいめん	social page (of newspaper); local news page	사회면	draft
+社内	しゃない	within a company; in-house	사내	draft
+主力	しゅりょく	main force; main strength	주력	draft
+手法	しゅほう	technique; method	수법	draft
+受注	じゅちゅう	accepting an order; receiving an order; orders received	수주	draft
+樹立	じゅりつ	establishment; founding; setting (a record)	수립	draft
+収益	しゅうえき	earnings; proceeds; returns	수익	draft
+終値	おわりね	closing price	종가	draft
+助成	じょせい	assisting; assistance; fostering	조성	draft
+上場	じょうじょう	listing (on the stock exchange, etc.); taking (a company) public	상장	draft
+条項	じょうこう	clause; article; stipulations	조항	draft
+食糧	しょくりょう	food (esp. staple food such as rice or wheat); provisions; rations	식량	draft
+信託	しんたく	trust; entrusting; leaving in someone's trust	신탁	draft
+世界的	せかいてき	worldwide; global; international	세계적	draft
+税率	ぜいりつ	tariff	세율	draft
+責任者	せきにんしゃ	person in charge (including a supervisory role for other staff); person responsible for ...; responsible party	책임자	draft
+先進	せんしん	advanced; developed	선진	draft
+戦術	せんじゅつ	tactics	전술	draft
+戦線	せんせん	(war) front	전선	draft
+全米	ぜんべい	all of the United States; the whole of the USA	미국 전역	draft
+創設	そうせつ	establishment; founding; organization	창설	draft
+打者	だしゃ	batter	타자	draft
+対外	たいがい	external; foreign; with foreign countries	대외	draft
+隊員	たいいん	troops; group members; team members	대원	draft
+代議	だいぎ	representing others in a conference	대의	draft
+団長	だんちょう	leader of a group	단장	draft
+中国人	ちゅうごくじん	Chinese person	중국인	draft
+中小企業	ちゅうしょうきぎょう	small and medium-sized enterprises; small and medium-sized businesses	중소기업	draft
+朝鮮半島	ちょうせんはんとう	Korean peninsula	한반도	draft
+聴取	ちょうしゅ	hearing (of a statement, opinion, explanation, etc.); asking; questioning (e.g. a suspect)	청취	draft
+通商	つうしょう	commerce; trade	통상	draft
+提言	ていげん	proposal; motion; recommendation	제언	draft
+鉄鋼	てっこう	iron and steel	철강	draft
+殿下	でんか	Your Highness; His Highness; Her Highness	전하	draft
+投球	とうきゅう	pitching; throwing a ball; bowling (in cricket)	투구	draft
+同点	どうてん	same score; deadlock; tie	동점	draft
+得票	とくひょう	number of votes polled; poll votes	득표	draft
+二死	にし	two out; two down (and one to go)	투아웃	draft
+二塁	にるい	second base	2루	draft
+二塁打	にるいだ	two-base hit; double	2루타	draft
+認定	にんてい	authorization; authorisation; acknowledgment	인정	draft
+農薬	のうやく	agricultural chemical; agrochemical; agrichemical	농약	draft
+売却	ばいきゃく	selling off; disposal by sale; sale	매각	draft
+被害者	ひがいしゃ	victim; injured party; sufferer	피해자	draft
+表示	ひょうじ	indication; expression; showing	표시	draft
+評論家	ひょうろんか	critic; reviewer; commentator	평론가	draft
+不祥事	ふしょうじ	scandal; impropriety; misconduct	불상사	draft
+不全	ふぜん	partial; incomplete; imperfect	불완전, 부전	draft
+復興	ふっこう	revival; reconstruction; restoration	부흥	draft
+陛下	へいか	Your Majesty; His Majesty; Her Majesty	폐하	draft
+保有	ほゆう	possession; retention; maintenance	보유	draft
+満塁	まんるい	bases loaded	만루	draft
+未満	みまん	less than; under; below	미만	draft
+問題点	もんだいてん	the problem (at issue); the point at issue; problematic issue	문제점	draft
+郵政省	ゆうせいしょう	(former) Ministry of Posts and Telecommunications (now Ministry of Internal Affairs and Communications)	우정성	draft
+予測	よそく	prediction; estimation	예측	draft
+要員	よういん	(necessary) personnel; required person	요원	draft
+利用者	りようしゃ	user; end-user; consumer	이용자	draft
+両院	りょういん	both houses of parliament; both upper and lower house	양원	draft
+両氏	りょうし	both persons	두 사람	draft
+両日	りょうじつ	both days; two days	이틀	draft
+連敗	れんぱい	consecutive defeats; series of defeats	연패	draft
+早急	そうきゅう	immediate; prompt; quick	시급, 조속	draft
+次々	つぎつぎ	in succession; one by one	잇따라, 차례차례	draft
+適時	てきじ	timely; opportune	적시	draft
+空爆	くうばく	aerial bombing	공습	draft
+経常	けいじょう	ordinary	경상	draft
+建設省	けんせつしょう	Ministry of Construction	건설성	draft
+公定歩合	こうていぶあい	official discount (bank) rate	공정 금리	draft
+八十	はちじゅう	eighty; 80	팔십	draft
+高裁	こうさい	High Court	고등법원	draft
+最多	さいた	most (numerous); largest (number of)	최다	draft
+終了後	しゅうりょうご	after the end (of something)	종료 후	draft
+売上高	うりあげだか	sales; amount sold; proceeds	매출액	draft
+無所属	むしょぞく	independent (esp. in politics); non-partisan	무소속	draft
+社会的	しゃかいてき	social; societal; societary	사회적	draft
+青山	せいざん	lush mountain; green mountain	청산	draft
+訪中	ほうちゅう	visit to China	방중	draft
+安心	あんしん	peace of mind; relief; (sense of) security	안심	draft
+意図	いと	intention; aim; design	의도	draft
+異常	いじょう	abnormal; unusual; extraordinary	이상	draft
+医薬品	いやくひん	medical and pharmaceutical products; medicinal supplies; drugs	의약품	draft
+育児	いくじ	childcare; child-rearing; nursing	육아	draft
+一種	いっしゅ	a kind; a sort; a variety	일종	draft
+一段	いちだん	even more; still more; much more	한층; 일단	draft
+引退	いんたい	retirement	은퇴	draft
+演技	えんぎ	acting; performance	연기	draft
+下旬	げじゅん	last third of a month; 21st to the last day of a month	하순	draft
+加工	かこう	manufacturing; processing; treatment	가공	draft
+火災	かさい	conflagration; fire	화재	draft
+画家	がか	painter; artist	화가	draft
+会計	かいけい	accounting; finance; account	회계	draft
+解釈	かいしゃく	interpretation; explanation; reading	해석	draft
+回数	かいすう	number of times; frequency; count	횟수	draft
+海岸	かいがん	seashore; coast; seaside	해안	draft
+海洋	かいよう	ocean; sea	해양	draft
+確定	かくてい	decision; settlement; confirmation	확정	draft
+革新	かくしん	reform; innovation	혁신	draft
+官庁	かんちょう	government office; government agency; authorities	관청	draft
+看護	かんご	nursing; (army) nurse	간호	draft
+看板	かんばん	signboard; sign; billboard	간판	draft
+気温	きおん	(air) temperature	기온	draft
+軌道	きどう	orbit; trajectory	궤도	draft
+偽造	ぎぞう	forgery; counterfeiting; fabrication	위조	draft
+犠牲	ぎせい	sacrifice	희생	draft
+脚本	きゃくほん	script; screenplay; scenario	각본	draft
+休暇	きゅうか	holiday; vacation; day off	휴가	draft
+休日	きゅうじつ	holiday; day off	휴일	draft
+急激	きゅうげき	sudden; abrupt; rapid	급격	draft
+急性	きゅうせい	acute (illness)	급성	draft
+給与	きゅうよ	pay; salary; wages	급여	draft
+漁業	ぎょぎょう	fishing industry; fishery	어업	draft
+競馬	けいば	horse racing	경마	draft
+強盗	ごうとう	robber; mugger	강도	draft
+教会	きょうかい	church; congregation	교회	draft
+空軍	くうぐん	air force	공군	draft
+軍人	ぐんじん	serviceman; servicewoman; soldier	군인	draft
+兄弟	きょうだい	brothers and sisters; siblings	형제	draft
+形式	けいしき	form (as opposed to substance)	형식	draft
+形成	けいせい	formation; molding; making (up)	형성	draft
+系列	けいれつ	series; sequence; system	계열	draft
+経過	けいか	passage (of time); elapsing; lapse	경과	draft
+警官	けいかん	police officer; policeman; constable	경관	draft
+芸能	げいのう	public entertainment; performing arts	예능	draft
+血液	けつえき	blood	혈액	draft
+見事	みごと	splendid; magnificent; excellent	훌륭함, 멋짐	draft
+元首	げんしゅ	sovereign; ruler; head of state	원수	draft
+原点	げんてん	starting point; origin; beginning	원점	draft
+原爆	げんばく	atomic bomb; A-bomb	원폭	draft
+玄関	げんかん	entrance; front door; entryway	현관	draft
+現役	げんえき	active duty; active service	현역	draft
+呼吸	こきゅう	breathing; respiration	호흡	draft
+故障	こしょう	fault; trouble; breakdown	고장	draft
+公表	こうひょう	official announcement; proclamation	공표	draft
+公務員	こうむいん	public employee; government employee; public-sector worker	공무원	draft
+公約	こうやく	public commitment; public promise; campaign pledge	공약	draft
+公立	こうりつ	public (institution)	공립	draft
+工夫	くふう	devising (a way); contriving; inventing	궁리, 고안	draft
+広場	ひろば	public square; square; plaza	광장	draft
+皇后	こうごう	empress (consort)	황후	draft
+行事	ぎょうじ	event; function	행사	draft
+合格	ごうかく	passing (an exam); pass; success	합격	draft
+国産	こくさん	domestically produced; domestic; Japanese-made	국산	draft
+今週	こんしゅう	this week	이번 주	draft
+左翼	さよく	left wing	좌익	draft
+詐欺	さぎ	fraud; swindle; graft	사기	draft
+最悪	さいあく	worst	최악	draft
+酸化	さんか	oxidation; oxidization	산화	draft
+死去	しきょ	death; decease; passing away	사망, 서거	draft
+死刑	しけい	death penalty; capital punishment	사형	draft
+視野	しや	field of vision; view	시야	draft
+執行	しっこう	execution; carrying out; performance	집행	draft
+室内	しつない	indoor; inside the room	실내	draft
+芝居	しばい	play; drama	연극	draft
+社会人	しゃかいじん	working adult; full-fledged member of society	사회인	draft
+借金	しゃっきん	debt; loan; liabilities	빚	draft
+主任	しゅにん	person in charge; senior staff; manager	주임	draft
+主役	しゅやく	leading part; leading actor; leading actress	주역	draft
+取得	しゅとく	obtaining (a qualification, right, object, etc.); acquisition (of land, property, etc.); gaining possession (of)	취득	draft
+種類	しゅるい	variety; kind; type	종류	draft
+趣味	しゅみ	hobby; pastime	취미	draft
+終戦	しゅうせん	end of war; cessation of hostilities	종전	draft
+終了	しゅうりょう	end; close; conclusion	종료	draft
+柔道	じゅうどう	judo	유도	draft
+出産	しゅっさん	childbirth; (giving) birth; delivery	출산	draft
+出発	しゅっぱつ	departure; leaving; setting off	출발	draft
+順位	じゅんい	order; rank; position (e.g. in a race)	순위	draft
+所有	しょゆう	possession; ownership	소유	draft
+庶民	しょみん	common people; ordinary people; masses	서민	draft
+書類	しょるい	document; papers	서류	draft
+商店	しょうてん	shop; store; firm	상점	draft
+将棋	しょうぎ	shogi; Japanese chess	장기	draft
+招待	しょうたい	invitation	초대	draft
+消極的	しょうきょくてき	negative; passive; half-hearted	소극적	draft
+紹介	しょうかい	introduction; presentation; referral	소개	draft
+衝撃	しょうげき	impact; shock; impulse	충격	draft
+上下	じょうげ	top and bottom; high and low; above and below	상하	draft
+常識	じょうしき	common sense; good sense; common knowledge	상식	draft
+譲歩	じょうほ	concession; conciliation; compromise	양보	draft
+審判	しんぱん	judgement; judgment; decision	심판	draft
+慎重	しんちょう	careful; cautious; prudent	신중	draft
+新規	しんき	new; fresh	신규	draft
+新聞社	しんぶんしゃ	newspaper company	신문사	draft
+申告	しんこく	report; return (e.g. tax); statement	신고	draft
+真相	しんそう	truth; real situation	진상	draft
+神経	しんけい	nerve	신경	draft
+神社	じんじゃ	Shinto shrine	신사	draft
+親子	おやこ	parent and child	부모와 자식	draft
+診断	しんだん	diagnosis; medical examination	진단	draft
+診療	しんりょう	diagnosis and treatment; medical care	진료	draft
+人形	にんぎょう	doll; puppet; marionette	인형	draft
+人工	じんこう	artificial; man-made; human work	인공	draft
+人種	じんしゅ	race (of people)	인종	draft
+図書館	としょかん	library	도서관	draft
+推定	すいてい	presumption; assumption	추정	draft
+数値	すうち	numerical value	수치	draft
+世帯	せたい	household; family	세대	draft
+世話	せわ	care; looking after; help	돌봄, 신세	draft
+是非	ぜひ	certainly; without fail	꼭, 제발; 시비	draft
+整理	せいり	sorting; arrangement; organization	정리	draft
+生涯	しょうがい	life; lifetime; career	생애	draft
+西欧	せいおう	Western Europe	서구	draft
+税金	ぜいきん	tax; duty	세금	draft
+接触	せっしょく	touch; contact; touching	접촉	draft
+先週	せんしゅう	last week; the week before	지난주	draft
+先輩	せんぱい	senior (at school, work, etc.); superior; elder	선배	draft
+宣伝	せんでん	publicity; advertisement; advertising	선전	draft
+戦前	せんぜん	pre-war days; before the war	전전	draft
+繊維	せんい	fibre; fiber	섬유	draft
+選出	せんしゅつ	election; selection; choice	선출	draft
+前期	ぜんき	first term; first half-year; preceding period	전기	draft
+捜索	そうさく	search (esp. for someone or something missing); manhunt	수색	draft
+早朝	そうちょう	early morning	이른 아침	draft
+側面	そくめん	side; flank; profile	측면	draft
+体重	たいじゅう	(body) weight	체중	draft
+体力	たいりょく	physical strength; power; stamina	체력	draft
+代金	だいきん	price; cost; charge	대금	draft
+大気	たいき	atmosphere; air	대기	draft
+大衆	たいしゅう	general public; the masses	대중	draft
+大蔵	おおくら	Ministry of Finance	대장성	draft
+大陸	たいりく	continent	대륙	draft
+達成	たっせい	achievement; attainment; accomplishment	달성	draft
+脱税	だつぜい	tax evasion	탈세	draft
+短大	たんだい	junior college; vocationally oriented post-secondary institution offering two or three-year programs	전문대학	draft
+地下鉄	ちかてつ	subway; metro; underground (railway)	지하철	draft
+地図	ちず	map; atlas; chart	지도	draft
+地点	ちてん	spot; point; place	지점	draft
+着実	ちゃくじつ	steady; sound; solid	착실	draft
+中継	ちゅうけい	relay; hook-up	중계	draft
+中旬	ちゅうじゅん	middle ten days of a month; 11th to 20th day of a month	중순	draft
+仲介	ちゅうかい	agency; intermediation	중개	draft
+駐車場	ちゅうしゃじょう	parking lot; car park; carpark	주차장	draft
+朝日	あさひ	morning sun	아침 해	draft
+調子	ちょうし	tune; tone; key	상태, 컨디션; 가락	draft
+追及	ついきゅう	investigation (e.g. into someone's guilt); questioning; pressing	추궁	draft
+定年	ていねん	(compulsory) retirement age; age limit	정년	draft
+哲学	てつがく	philosophy	철학	draft
+展示	てんじ	exhibition; display	전시	draft
+展望	てんぼう	view; outlook; prospect	전망	draft
+電波	でんぱ	radio wave; reception; signal	전파	draft
+登場	とうじょう	entrance (on the stage); appearance (in a book, film, etc.)	등장	draft
+都心	としん	city centre (esp. of Tokyo); heart of a city; downtown area	도심	draft
+倒産	とうさん	(corporate) bankruptcy; insolvency; commercial failure	도산	draft
+凍結	とうけつ	freezing (e.g. water)	동결	draft
+当事者	とうじしゃ	person concerned; interested party; related party	당사자	draft
+当日	とうじつ	day in question; appointed day; that very day	당일	draft
+討論	とうろん	debate; discussion	토론	draft
+透明	とうめい	transparent; clear	투명	draft
+得意	とくい	satisfaction; pride; triumph	자신 있음, 잘함; 득의	draft
+独特	どくとく	peculiarity; uniqueness; characteristic	독특	draft
+読書	どくしょ	reading (books)	독서	draft
+二階	にかい	second floor; upstairs	2층	draft
+日曜	にちよう	Sunday	일요일	draft
+入賞	にゅうしょう	winning a prize; placing (high; in a contest)	입상	draft
+任務	にんむ	duty; function; office	임무	draft
+認可	にんか	approval; license; licence	인가	draft
+熱心	ねっしん	zealous; enthusiastic; ardent	열심	draft
+俳句	はいく	haiku; 17-mora poem, usu. in 3 lines of 5, 7 and 5 morae	하이쿠	draft
+配当	はいとう	allotment; apportionment; share	배당	draft
+買収	ばいしゅう	acquisition (esp. corporate); buy-out; takeover	매수	draft
+爆弾	ばくだん	bomb	폭탄	draft
+発電	はつでん	generation of electricity; power generation	발전	draft
+罰金	ばっきん	fine; penalty	벌금	draft
+判定	はんてい	judgement; judgment; decision	판정	draft
+半面	はんめん	while; although; though	반면	draft
+犯人	はんにん	offender; criminal; culprit	범인	draft
+否定	ひてい	denial; negation; repudiation	부정	draft
+比較	ひかく	comparison	비교	draft
+避難	ひなん	taking refuge; finding shelter; evacuation	피난	draft
+飛行機	ひこうき	airplane; aeroplane; plane	비행기	draft
+表彰	ひょうしょう	(official) commendation; public recognition (of someone's achievements, good deeds, etc.); awarding	표창	draft
+評判	ひょうばん	reputation; (public) estimation; popularity	평판	draft
+不安定	ふあんてい	instability; insecurity; crankiness	불안정	draft
+不十分	ふじゅうぶん	insufficient; inadequate; imperfect	불충분	draft
+不当	ふとう	unfair; unjust; wrongful	부당	draft
+不法	ふほう	unlawful; illegal	불법	draft
+仏教	ぶっきょう	Buddhism	불교	draft
+文庫	ぶんこ	library; book collection	문고	draft
+文章	ぶんしょう	writing; composition; essay	문장	draft
+文明	ぶんめい	civilization; civilisation; culture	문명	draft
+閉鎖	へいさ	closing; closure	폐쇄	draft
+弁護	べんご	advocacy; defense; justification	변호	draft
+保安	ほあん	peace preservation; security	보안	draft
+保存	ほぞん	preservation; conservation; storage	보존	draft
+報酬	ほうしゅう	remuneration; recompense; reward	보수	draft
+豊富	ほうふ	abundant; plentiful; rich	풍부	draft
+本音	ほんね	real intention; motive; true opinion	본심	draft
+本体	ほんたい	substance; true form; true character	본체	draft
+本店	ほんてん	head office; main office; main store	본점	draft
+毎週	まいしゅう	every week	매주	draft
+満足	まんぞく	satisfaction; contentment; gratification	만족	draft
+漫画	まんが	cartoon; comic; comic strip	만화	draft
+無罪	むざい	innocence; being not guilty	무죄	draft
+無理	むり	unreasonable; unnatural; unjustifiable	무리	draft
+名義	めいぎ	name (esp. on a deed, contract, work, etc.); formal name; published name	명의	draft
+名目	めいもく	name; title; appellation	명목	draft
+免許	めんきょ	license; licence; permission	면허	draft
+約束	やくそく	promise; agreement; arrangement	약속	draft
+優秀	ゆうしゅう	superior; excellent; brilliant	우수	draft
+友達	ともだち	friend; companion	친구	draft
+容易	ようい	easy; simple; plain	쉬움, 용이	draft
+用意	ようい	preparation; arrangements; provision	용의	draft
+要旨	ようし	(main) point; gist; key points	요지	draft
+翌年	よくねん	following year	이듬해	draft
+理想	りそう	ideal; ideals	이상	draft
+理論	りろん	theory	이론	draft
+陸上	りくじょう	(on) land; ground; shore	육상	draft
+留学	りゅうがく	studying abroad	유학	draft
+留学生	りゅうがくせい	overseas student; exchange student	유학생	draft
+両者	りょうしゃ	pair; the two; both persons	양자	draft
+例外	れいがい	exception	예외	draft
+例年	れいねん	average (normal, ordinary) year	예년	draft
+冷静	れいせい	calmness; composure; coolness	냉정	draft
+歴史的	れきしてき	historical; traditional	역사적	draft
+連日	れんじつ	day after day; every day	연일	draft
+論争	ろんそう	dispute; controversy; debate	논쟁	draft
+論理	ろんり	logic	논리	draft
+化粧	けしょう	make-up; makeup; cosmetics	화장	draft
+主人	しゅじん	head (of a household); proprietor (of a store); proprietress	주인; 남편	draft
+他人	たにん	another person; other people; others	타인, 남	draft
+毎月	まいつき	every month; each month; monthly	매월	draft
+明日	あした	tomorrow	내일	draft
+刺激	しげき	stimulus; stimulation; irritation (esp. of the body, e.g. skin, eyes)	자극	draft
+収集	しゅうしゅう	collecting; accumulating; gathering	수집	draft
+出版社	しゅっぱんしゃ	publisher; publishing house; publishing company	출판사	draft
+侵略	しんりゃく	invasion (e.g. of a country); raid; aggression	침략	draft
+率直	そっちょく	frank; candid; straightforward	솔직	draft
+必死	ひっし	frantic; frenetic; desperate	필사적	draft
+昼食	ちゅうしょく	lunch; midday meal	점심	draft
+付属	ふぞく	being attached (to); being affiliated (to); belonging (to)	부속	draft
+平成	へいせい	Heisei era (1989.1.8-2019.4.30)	헤이세이(시대)	draft
+路上	ろじょう	on the road; on the street; in the street	노상	draft
+小型	こがた	small-sized; small-scale; miniature	소형	draft
+違憲	いけん	unconstitutionality	위헌	draft
+一階	いっかい	first floor; ground floor	1층	draft
+一首	いっしゅ	one tanka; one poem	(시) 한 수	draft
+一週間	いっしゅうかん	one week	일주일	draft
+一般的	いっぱんてき	general; popular; common	일반적	draft
+一歩	いっぽ	(a) step; one step	한 걸음	draft
+一方的	いっぽうてき	one-sided; unilateral; arbitrary	일방적	draft
+院長	いんちょう	director (of a hospital, institution, academy, etc.); superintendent; rector	원장	draft
+下落	げらく	depreciation; decline; fall	하락	draft
+家電	かでん	household (electrical) appliances; home appliances; consumer electronics	가전	draft
+過激	かげき	extreme (measure, idea, etc.); radical; violent (language)	과격	draft
+介護	かいご	nursing; care; caregiving	간호, 돌봄	draft
+観点	かんてん	point of view; viewpoint; standpoint	관점	draft
+関与	かんよ	participation; taking part in; participating in	관여	draft
+基調	きちょう	basic tone; underlying tone; basic theme	기조	draft
+気象庁	きしょうちょう	(Japanese) Meteorological Agency; JMA	기상청	draft
+供与	きょうよ	giving; provision; furnishing	공여	draft
+共和党	きょうわとう	Republican Party	공화당	draft
+脅威	きょうい	threat; menace	위협	draft
+九州	きゅうしゅう	Kyūshū (southernmost of the four main islands of Japan)	규슈	draft
+軍部	ぐんぶ	military authorities; army circles	군부	draft
+形態	けいたい	form; shape; figure	형태	draft
+経験者	けいけんしゃ	experienced person; person who has had a particular experience	경험자	draft
+劇団	げきだん	troupe; theatrical company	극단	draft
+懸命	けんめい	eager; earnest; strenuous	열심, 필사적	draft
+後退	こうたい	retreat; falling back; moving backwards	후퇴	draft
+公選	こうせん	public election; election by popular vote	공선	draft
+公邸	こうてい	official residence	공관, 관저	draft
+口座	こうざ	account (e.g. bank)	계좌	draft
+抗争	こうそう	rivalry; feud; conflict	항쟁	draft
+攻勢	こうせい	offensive (movement); aggression	공세	draft
+構図	こうず	composition (of painting); structural outline; compositional arrangement	구도	draft
+合弁	ごうべん	joint management; pool	합작	draft
+国王	こくおう	king; queen; monarch	국왕	draft
+最新	さいしん	latest; newest; late-breaking (news)	최신	draft
+在庫	ざいこ	stock; inventory	재고	draft
+財団法人	ざいだんほうじん	incorporated foundation; juridical foundation	재단법인	draft
+財務	ざいむ	financial affairs	재무	draft
+作成	さくせい	making (a report, plan, contract, etc.); drawing up; writing out	작성	draft
+三時	さんじ	3 o'clock	세 시	draft
+三役	さんやく	three highest ranks (wrestling, unions, etc.)	삼역(스모 상위 3계급)	draft
+残留	ざんりゅう	staying behind; remaining; residual	잔류	draft
+市議	しぎ	city councillor; city councilor; city assemblyman	시 의원	draft
+指数	しすう	index; index number; indicator	지수	draft
+指標	しひょう	index; indices; indicator	지표	draft
+支給	しきゅう	provision; supply; payment	지급	draft
+視聴率	しちょうりつ	ratings (e.g. of a television program); audience rating; viewing rate	시청률	draft
+事項	じこう	matter; item; facts	사항	draft
+室長	しつちょう	section chief; laboratory manager; office head	실장	draft
+質疑	しつぎ	question	질의	draft
+実務	じつむ	(practical) business; business practice; business affairs	실무	draft
+主人公	しゅじんこう	protagonist; main character; hero	주인공	draft
+主流	しゅりゅう	(the) mainstream	주류	draft
+手数料	てすうりょう	(handling) fee; charge (e.g. for a cancellation); commission	수수료	draft
+収賄	しゅうわい	accepting a bribe	수뢰	draft
+終日	しゅうじつ	all day; for a whole day	종일	draft
+終盤	しゅうばん	endgame; final stage	종반	draft
+従軍	じゅうぐん	military service; serving in a war; taking part in a campaign	종군	draft
+春闘	しゅんとう	spring labor offensive; annual spring wage bargaining round	춘투(봄철 임금 교섭)	draft
+準決勝	じゅんけっしょう	semifinal	준결승	draft
+女子大	じょしだい	women's college; women's university	여자대학	draft
+小学	しょうがく	elementary school; primary school; grade school	초등학교	draft
+新作	しんさく	new work; new production; new composition	신작	draft
+人員	じんいん	number of persons; personnel	인원	draft
+税収	ぜいしゅう	tax yields; revenue	세수	draft
+折衝	せっしょう	negotiation	절충	draft
+先行	せんこう	going ahead; going first	선행	draft
+鮮明	せんめい	vivid; clear; distinct	선명	draft
+争点	そうてん	point at issue	쟁점	draft
+走者	そうしゃ	runner	주자	draft
+側近	そっきん	close aide (of a powerful person); close associate; entourage	측근	draft
+大賞	たいしょう	big prize; first prize	대상	draft
+大西洋	たいせいよう	Atlantic Ocean	대서양	draft
+談合	だんごう	bid rigging; collusion (on contract bidding); (illegal) price-fixing agreement	담합	draft
+中島	なかじま	island in a pond or river	(호수·강의) 섬	draft
+中盤	ちゅうばん	middle stage; middle phase; middle game	중반	draft
+直面	ちょくめん	confrontation	직면	draft
+適正	てきせい	reasonable; suitable	적정	draft
+店頭	てんとう	shopfront; storefront; shopwindow	매장 앞, 점포	draft
+電機	でんき	electrical machinery; appliances	전기	draft
+頭取	とうどり	leader; head; chief	(은행) 행장	draft
+同行	どうこう	accompanying (someone); going with; travelling together	동행	draft
+同町	どうちょう	the same town; that town	같은 정(마을)	draft
+同年	どうねん	that year; same year; same age	같은 해; 동갑	draft
+同僚	どうりょう	coworker; co-worker; colleague	동료	draft
+特例	とくれい	special case; exception	특례	draft
+内需	ないじゅ	domestic demand	내수	draft
+内政	ないせい	domestic affairs; internal administration	내정	draft
+二度	にど	two times; twice	두 번	draft
+日系	にっけい	(of) Japanese descent	일본계	draft
+日経	にっけい	Nikkei (newspaper, share index)	닛케이	draft
+抜本的	ばっぽんてき	drastic; radical	근본적, 발본적	draft
+批准	ひじゅん	ratification	비준	draft
+非公式	ひこうしき	informal; unofficial	비공식	draft
+不信任	ふしんにん	non-confidence; lack of confidence	불신임	draft
+布施	ふせ	alms-giving; charity	보시	draft
+変革	へんかく	change; transformation; reform	변혁	draft
+保育	ほいく	nurturing; rearing; childcare	보육	draft
+民営	みんえい	private management	민영	draft
+銘柄	めいがら	brand; make; description	상표, 종목	draft
+擁立	ようりつ	backing (for a position); giving support to; helping (someone) to a position	옹립	draft
+零時	れいじ	twelve o'clock; midnight; noon	영시	draft
+連携	れんけい	cooperation; coordination; collaboration	연계	draft
+労働省	ろうどうしょう	Ministry of Labour (now Ministry of Health, Labour and Welfare)	노동성	draft
+労働党	ろうどうとう	Labour Party; Labor Party	노동당	draft
+来春	らいしゅん	next spring	내년 봄	draft
+大和	やまと	(ancient) Japan; Yamato kingdom; state of Yamato	야마토(옛 일본)	draft
+育成	いくせい	rearing; training; nurture	육성	draft
+大卒	だいそつ	university graduate; having graduated from university	대졸	draft
+打席	だせき	batter's box; one's turn at bat	타석	draft
+岐阜	ぎふ	Gifu (city, prefecture)	기후(지명)	draft
+廃案	はいあん	rejected bill (project)	폐기된 법안	draft
+報道陣	ほうどうじん	press corps	보도진	draft
+経常利益	けいじょうりえき	current profits; ordinary profit; income before income taxes	경상이익	draft
+減益	げんえき	decrease in profits	감익	draft
+大関	おおぜき	ōzeki (second highest rank in sumo)	오제키(스모 제2위)	draft
+速球	そっきゅう	fastball	속구	draft
+対米	たいべい	relating to the USA; toward America; with America	대미	draft
+支店長	してんちょう	branch manager; manager of a branch office	지점장	draft
+郵政	ゆうせい	postal system	우정	draft
+補正予算	ほせいよさん	revised budget; supplementary budget	추가경정예산	draft
+独立国	どくりつこく	independent state; independent nation	독립국	draft
+新政	しんせい	new government; new administration	신정	draft
+青木	あおき	Japanese laurel (Aucuba japonica); spotted laurel	식나무; 아오키(성)	draft
+平壌	ピョンヤン	Pyongyang (North Korea)	평양	draft
+山形	やまがた	Yamagata (city, prefecture)	야마가타(지명)	draft
+法相	ほうしょう	Minister of Justice	법무장관	draft
+都議	とぎ	Metropolitan assemblyman	도쿄도 의원	draft
+民放	みんぽう	commercial broadcast	민영 방송	draft
+通産相	つうさんしょう	Minister of International Trade and Industry	통산상(통상산업장관)	draft
+以後	いご	after this; from now on; hereafter	이후	draft
+依頼	いらい	request; commission; entrusting (with a matter)	의뢰	draft
+移民	いみん	immigration; emigration	이민	draft
+違法	いほう	illegal; illicit; unlawful	위법	draft
+遺憾	いかん	regrettable; unsatisfactory; deplorable	유감	draft
+医者	いしゃ	doctor; physician	의사	draft
+一瞬	いっしゅん	instant; moment; for an instant	한순간	draft
+一生懸命	いっしょうけんめい	very hard; with utmost effort; as hard as one can	열심히, 최선을 다해	draft
+一面	いちめん	one face; one surface	일면; 온통	draft
+印刷	いんさつ	printing	인쇄	draft
+運賃	うんちん	(passenger) fare	운임	draft
+栄養	えいよう	nutrition; nourishment	영양	draft
+衛生	えいせい	hygiene; sanitation; cleanliness	위생	draft
+駅前	えきまえ	in front of a station	역 앞	draft
+延期	えんき	postponement; deferment; adjournment	연기	draft
+演習	えんしゅう	practice; exercise; drill	연습	draft
+往復	おうふく	making a round trip; going and returning; coming and going	왕복	draft
+屋根	やね	roof	지붕	draft
+温泉	おんせん	hot spring	온천	draft
+温暖	おんだん	warm; mild; temperate	온난	draft
+温度	おんど	temperature	온도	draft
+家事	かじ	housework; domestic chores	가사	draft
+貨物	かもつ	cargo; freight	화물	draft
+開設	かいせつ	establishment; opening; setting up	개설	draft
+外貨	がいか	foreign currency; foreign money; foreign exchange	외화	draft
+外部	がいぶ	outside (e.g. of a building); exterior	외부	draft
+街頭	がいとう	(on the) street	가두	draft
+学科	がっか	subject (of study); course of study	학과	draft
+学長	がくちょう	(university) president; chancellor; principal	학장	draft
+活用	かつよう	practical use; application; making good use of	활용	draft
+感動	かんどう	being deeply moved emotionally; excitement; passion	감동	draft
+肝臓	かんぞう	liver	간장	draft
+気象	きしょう	weather (conditions)	기상	draft
+気配	けはい	indication; sign; hint	기색, 낌새	draft
+規則	きそく	rule; regulation	규칙	draft
+議題	ぎだい	topic of discussion; agenda	의제	draft
+給食	きゅうしょく	provision of lunch (e.g. at office, school, etc.); providing a meal; lunch service	급식	draft
+給料	きゅうりょう	salary; wages; pay	급료	draft
+居住	きょじゅう	residence; living (at, in); abode	거주	draft
+漁船	ぎょせん	fishing boat	어선	draft
+強気	つよき	confident; assured; self-assured	강경함, 자신만만	draft
+恐怖	きょうふ	fear; dread; dismay	공포	draft
+教員	きょういん	teacher; instructor; teaching staff	교원	draft
+極端	きょくたん	extreme; extremity	극단	draft
+近所	きんじょ	neighbourhood; neighborhood; vicinity	근처, 이웃	draft
+金銭	きんせん	money; cash	금전	draft
+区域	くいき	area; zone; district	구역	draft
+苦労	くろう	trouble; hardship; difficulty	고생	draft
+軍隊	ぐんたい	armed forces; military; troops	군대	draft
+掲載	けいさい	publication (e.g. of an article in a newspaper); carrying (e.g. a story); running (e.g. a serial)	게재	draft
+携帯	けいたい	carrying (on one's person or in the hand)	휴대; 휴대전화	draft
+警告	けいこく	warning; caution; admonition	경고	draft
+欠陥	けっかん	defect; fault; flaw	결함	draft
+健全	けんぜん	healthy; sound; wholesome	건전	draft
+権威	けんい	authority; power; influence	권위	draft
+元気	げんき	lively; full of spirit; energetic	건강함, 기운참	draft
+原稿	げんこう	manuscript; copy; draft	원고	draft
+原作	げんさく	original work	원작	draft
+言語	げんご	language	언어	draft
+限定	げんてい	limit; restriction	한정	draft
+古代	こだい	ancient times; distant past; antiquity	고대	draft
+後期	こうき	latter period; second half; late stage	후기	draft
+交付	こうふ	delivery; issuance; handing over	교부	draft
+光景	こうけい	scene; spectacle; sight	광경	draft
+工学	こうがく	engineering	공학	draft
+高層	こうそう	high-rise (building); multistory; multistoried	고층	draft
+高速	こうそく	high-speed; rapid; express	고속	draft
+高速道路	こうそくどうろ	highway; freeway; expressway	고속도로	draft
+高度	こうど	altitude; height; elevation	고도	draft
+高等	こうとう	high class; high grade	고등	draft
+合理化	ごうりか	rationalization; making (something) conform to reason; justification	합리화	draft
+国外	こくがい	outside the country; abroad	국외	draft
+国際化	こくさいか	internationalization; internationalisation	국제화	draft
+国鉄	こくてつ	national railway	국철(옛 일본국유철도)	draft
+国土	こくど	country; territory; domain	국토	draft
+左右	さゆう	left and right; right and left	좌우	draft
+栽培	さいばい	cultivation	재배	draft
+作者	さくしゃ	creator (of a work); author; writer	작자	draft
+参議院	さんぎいん	House of Councillors (upper house of the National Diet of Japan)	참의원	draft
+残高	ざんだか	(bank) balance; remainder	잔고	draft
+死体	したい	dead body; corpse; cadaver	시체	draft
+視察	しさつ	inspection; observation	시찰	draft
+詩人	しじん	poet	시인	draft
+次回	じかい	next time (occasion)	다음 번	draft
+自国	じこく	one's own country	자국	draft
+自殺	じさつ	suicide	자살	draft
+実用	じつよう	practical use; utility	실용	draft
+謝罪	しゃざい	apology	사죄	draft
+主演	しゅえん	starring (in a film, play, etc.); playing the leading part	주연	draft
+種目	しゅもく	item; event	종목	draft
+習慣	しゅうかん	habit	습관	draft
+週末	しゅうまつ	weekend	주말	draft
+宿泊	しゅくはく	accommodation; lodging	숙박	draft
+縮小	しゅくしょう	reduction; curtailment; cut	축소	draft
+出荷	しゅっか	shipping; shipment; forwarding	출하	draft
+出来事	できごと	occurrence; happening; incident	일, 사건	draft
+初期	しょき	early days; early years; early stages	초기	draft
+助手	じょしゅ	assistant; helper	조수	draft
+女王	じょおう	queen; female monarch; female sovereign	여왕	draft
+商売	しょうばい	trade; business; commerce	장사	draft
+将軍	しょうぐん	general	장군	draft
+小川	おがわ	stream; brook; creek	시내, 개울	draft
+消防	しょうぼう	fire fighting	소방	draft
+証明	しょうめい	proof; testimony; demonstration	증명	draft
+象徴	しょうちょう	symbol (of something abstract); emblem; (symbolic) representation	상징	draft
+上空	じょうくう	sky; the skies; high-altitude sky	상공	draft
+上司	じょうし	(one's) superior; (one's) boss; the higher-ups	상사	draft
+条例	じょうれい	regulations; rules	조례	draft
+色彩	しきさい	colour; color; hue	색채	draft
+信号	しんごう	signal; signalling; signaling	신호	draft
+身長	しんちょう	height (of a person); stature	신장	draft
+進学	しんがく	advancing to the next stage of education; going on to (high school, college, etc.)	진학	draft
+進路	しんろ	route; course; path	진로	draft
+水道	すいどう	water supply; water service; waterworks	수도	draft
+水面	すいめん	water's surface	수면	draft
+世間	せけん	world; society; people	세상, 세간	draft
+正月	しょうがつ	New Year (esp. first three days)	설, 정월	draft
+正当	せいとう	just; justifiable; right	정당	draft
+西部	せいぶ	western part; the west (of a region)	서부	draft
+席上	せきじょう	at the meeting; on the occasion	석상	draft
+先日	せんじつ	the other day; a few days ago	요전, 일전	draft
+戦車	せんしゃ	tank (military vehicle)	전차	draft
+前後	ぜんご	front and rear; front and back; before and behind	전후	draft
+前進	ぜんしん	advance; moving forward; progress	전진	draft
+全身	ぜんしん	whole (body); full-length (e.g. portrait)	전신	draft
+創立	そうりつ	establishment; founding; organization	창립	draft
+操縦	そうじゅう	steering; piloting; flying	조종	draft
+総数	そうすう	total (number); count	총수	draft
+騒音	そうおん	noise; din	소음	draft
+体調	たいちょう	physical condition; state of health; shape	컨디션, 몸 상태	draft
+待遇	たいぐう	treatment; reception; service	대우	draft
+大丈夫	だいじょうぶ	safe; secure; sound	괜찮음	draft
+大胆	だいたん	bold; daring; audacious	대담	draft
+知恵	ちえ	wisdom; wit; sagacity	지혜	draft
+知的	ちてき	intellectual	지적	draft
+中立	ちゅうりつ	neutrality	중립	draft
+彫刻	ちょうこく	carving; engraving; sculpture	조각	draft
+調停	ちょうてい	mediation; arbitration; intervention	조정	draft
+追放	ついほう	exile; banishment; eviction	추방	draft
+通過	つうか	passing through (a tunnel, station, town, etc.); passing by (e.g. of a typhoon); transit	통과	draft
+通勤	つうきん	commuting to work	통근	draft
+提携	ていけい	cooperation; tie-up; joint business	제휴	draft
+適当	てきとう	suitable; proper; appropriate	적당	draft
+天気	てんき	weather	날씨	draft
+登校	とうこう	attendance (at school); going to school	등교	draft
+登山	とざん	mountain climbing; mountaineering; ascent of a mountain	등산	draft
+都会	とかい	city	도시	draft
+冬季	とうき	winter season; winter	동계	draft
+東部	とうぶ	eastern part; the east (of a region)	동부	draft
+当分	とうぶん	for the present; for the time being	당분간	draft
+討議	とうぎ	debate; discussion	토의	draft
+動機	どうき	motive; incentive	동기	draft
+同意	どうい	agreement; consent; approval	동의	draft
+特集	とくしゅう	feature (e.g. newspaper); special edition; report	특집	draft
+独裁	どくさい	dictatorship; despotism; autocracy	독재	draft
+独占	どくせん	monopoly; monopolization; exclusivity	독점	draft
+突破	とっぱ	breaking through; breakthrough; penetration	돌파	draft
+二重	にじゅう	double; two-fold; two layers	이중	draft
+熱帯	ねったい	tropics	열대	draft
+念頭	ねんとう	(on one's) mind; heed	염두	draft
+敗戦	はいせん	defeat; lost battle; losing a war	패전	draft
+肺炎	はいえん	pneumonia	폐렴	draft
+拍手	はくしゅ	clapping hands; applause	박수	draft
+爆撃	ばくげき	bombing (raid)	폭격	draft
+発電所	はつでんしょ	power plant; power station	발전소	draft
+判事	はんじ	judge; judiciary	판사	draft
+半島	はんとう	peninsula	반도	draft
+繁栄	はんえい	prosperity; thriving; flourishing	번영	draft
+悲劇	ひげき	tragedy; tragic drama; tragic play	비극	draft
+非難	ひなん	criticism; blame; censure	비난	draft
+不在	ふざい	absence	부재	draft
+不良	ふりょう	bad; poor; inferior	불량	draft
+敷地	しきち	site; plot; lot	부지	draft
+父母	ふぼ	father and mother; parents	부모	draft
+副作用	ふくさよう	side effect; adverse reaction	부작용	draft
+複合	ふくごう	composite; combined; complex	복합	draft
+分割	ぶんかつ	partition; division; separation	분할	draft
+噴火	ふんか	eruption; volcanic eruption	분화	draft
+文芸	ぶんげい	literature	문예	draft
+便利	べんり	convenient; handy; useful	편리	draft
+捕虜	ほりょ	prisoner (of war); POW; captive	포로	draft
+方面	ほうめん	direction; district; area	방면	draft
+法学	ほうがく	law; jurisprudence	법학	draft
+防災	ぼうさい	disaster preparedness; prevention of damage resulting from a natural disaster; protection against disaster	방재	draft
+本質	ほんしつ	essence; true nature; substance	본질	draft
+本物	ほんもの	genuine article; real thing; real deal	진짜	draft
+翻訳	ほんやく	translation	번역	draft
+未定	みてい	not yet fixed; undecided; pending	미정	draft
+無線	むせん	radio (communication)	무선	draft
+名称	めいしょう	name; title	명칭	draft
+迷惑	めいわく	trouble; bother; annoyance	폐, 성가심	draft
+木造	もくぞう	wooden; made of wood; wooden construction	목조	draft
+目玉	めだま	eyeball	눈알; 핵심	draft
+夜間	やかん	night; nighttime	야간	draft
+役所	やくしょ	government office; public office	관청	draft
+有罪	ゆうざい	guilt; culpability	유죄	draft
+誘拐	ゆうかい	abduction; kidnapping; kidnaping	유괴	draft
+夕食	ゆうしょく	evening meal; dinner	저녁 식사	draft
+予約	よやく	reservation; appointment; booking	예약	draft
+余地	よち	space; room; unused land	여지	draft
+来週	らいしゅう	next week	다음 주	draft
+離婚	りこん	divorce	이혼	draft
+陸軍	りくぐん	army	육군	draft
+立派	りっぱ	splendid; fine; handsome	훌륭함	draft
+列島	れっとう	archipelago; chain of islands	열도	draft
+一生	いっしょう	whole life; a lifetime; all through life	일생	draft
+施行	しこう	putting in force (a law); putting into operation; putting into effect	시행	draft
+出生	しゅっしょう	birth	출생	draft
+人数	にんずう	the number of people	인원수	draft
+南西	なんせい	southwest	남서	draft
+年々	ねんねん	year by year; annually; every year	해마다	draft
+北東	ほくとう	northeast	북동	draft
+流行	りゅうこう	fashion; trend; vogue	유행	draft
+砂漠	さばく	desert	사막	draft
+中核	ちゅうかく	kernel; core; nucleus	중핵	draft
+貯蓄	ちょちく	savings	저축	draft
+補佐	ほさ	aid; help; assistance	보좌	draft
+膨大	ぼうだい	huge; vast; enormous	방대	draft
+末期	まっき	last years; closing years; last days	말기	draft
+最大限	さいだいげん	maximum	최대한	draft
+根本	こんぽん	root; source; origin	근본	draft
+一角	いっかく	corner; section; point	일각	draft
+一挙	いっきょ	one effort; one action	단번에, 일거	draft
+一枚	いちまい	one (thin, flat object); one sheet	한 장	draft
+飲食	いんしょく	food and drink; eating and drinking	음식	draft
+価値観	かちかん	sense of values; values; value system	가치관	draft
+改定	かいてい	revision (of a rule, price, etc.); alteration; change	개정	draft
+開示	かいじ	release (of information, documents, etc.); disclosure; display	개시	draft
+既存	きそん	existing	기존	draft
+機種	きしゅ	model (of machine, device)	기종	draft
+技術者	ぎじゅつしゃ	engineer; technical expert; technician	기술자	draft
+供述	きょうじゅつ	affidavit; deposition; testimony	진술	draft
+業種	ぎょうしゅ	type of industry	업종	draft
+極東	きょくとう	Far East	극동	draft
+近年	きんねん	recent years	근년	draft
+契機	けいき	opportunity; chance	계기	draft
+敬称	けいしょう	honorific title; honorific term of address	경칭	draft
+経済界	けいざいかい	economic world; financial circles; business community	경제계	draft
+件数	けんすう	number of cases, incidents, items, messages, accounts, etc.	건수	draft
+憲章	けんしょう	charter	헌장	draft
+懸案	けんあん	pending question; unresolved problem	현안	draft
+県民	けんみん	resident of a prefecture; citizen of a prefecture	현민	draft
+原案	げんあん	original plan; original bill; original motion	원안	draft
+原子炉	げんしろ	atomic reactor; nuclear reactor	원자로	draft
+個人的	こじんてき	personal; individual; private	개인적	draft
+孤児	こじ	orphan	고아	draft
+護憲	ごけん	protecting the constitution	호헌	draft
+公算	こうさん	probability; likelihood	공산	draft
+公聴会	こうちょうかい	public hearing	공청회	draft
+攻防	こうぼう	offense and defense; offence and defence	공방	draft
+行革	ぎょうかく	administrative reform	행정 개혁	draft
+告示	こくじ	notice; bulletin	고시	draft
+告発	こくはつ	indictment; prosecution; complaint	고발	draft
+国務省	こくむしょう	Department of State (US); State Department	국무성	draft
+骨髄	こつずい	bone marrow; medulla	골수	draft
+今秋	こんしゅう	this autumn; this fall; autumn of this year	올가을	draft
+債券	さいけん	bond; debenture	채권	draft
+歳出	さいしゅつ	annual expenditure (of a state, organization, etc.)	세출	draft
+在宅	ざいたく	being at home; being in	재택	draft
+三十八度線	さんじゅうはちどせん	38th parallel (that demarcates North Korea and South Korea)	38선	draft
+三振	さんしん	strikeout	삼진	draft
+使途	しと	purpose for which money is spent; the way money is spent; how goods are used	용도	draft
+指針	ししん	needle (compass, gauge, etc.); hand (clock); indicator	지침	draft
+施策	しさく	policy; measure	시책	draft
+死後	しご	after death	사후	draft
+私邸	してい	private residence	사저	draft
+視聴者	しちょうしゃ	viewer (esp. of television, streaming video content); audience; viewership	시청자	draft
+自立	じりつ	independence; self-reliance	자립	draft
+式典	しきてん	ceremony; rites	식전	draft
+主将	しゅしょう	commander-in-chief; supreme commander	주장	draft
+主導権	しゅどうけん	hegemony; leadership; initiative	주도권	draft
+取締役会	とりしまりやくかい	board of directors	이사회	draft
+十億	じゅうおく	1,000,000,000; billion	십억	draft
+出資	しゅっし	investment; contribution; financing	출자	draft
+出来高	できだか	yield; crop; production	생산량; 거래량	draft
+初代	しょだい	first generation; founder	초대	draft
+書簡	しょかん	letter; note; epistle	서간	draft
+商法	しょうほう	business practice; business method; commerce	상법	draft
+小島	こじま	small island; islet	작은 섬	draft
+上限	じょうげん	upper limit	상한	draft
+譲渡	じょうと	transfer; assignment; conveyance	양도	draft
+侵害	しんがい	infringement; violation; invasion	침해	draft
+新設	しんせつ	establishing; founding; setting up	신설	draft
+親方	おやかた	master; boss; chief	우두머리; (스모) 오야카타	draft
+震源	しんげん	hypocentre (of an earthquake); hypocenter; focus	진원	draft
+人的	じんてき	human; personal	인적	draft
+人道	じんどう	humanity	인도	draft
+制球	せいきゅう	(pitcher's) control	제구	draft
+政令	せいれい	government ordinance; cabinet order	정령	draft
+先制	せんせい	head start; initiative; preemption	선제	draft
+戦力	せんりょく	war potential; military strength; fighting power	전력	draft
+選挙戦	せんきょせん	election campaign	선거전	draft
+選抜	せんばつ	selection; choice; picking out	선발	draft
+前面	ぜんめん	front part; frontage; facade	전면	draft
+祖国	そこく	homeland; motherland; fatherland	조국	draft
+掃海	そうかい	sweeping the sea for mines; dragging for mines	소해	draft
+総会屋	そうかいや	extortionist that threatens to disrupt stock-holder meetings; sokaiya	총회꾼	draft
+総括	そうかつ	summarization; summary; generalization	총괄	draft
+装備	そうび	equipment	장비	draft
+走行	そうこう	running (of a car, bus, etc.); traveling; travelling	주행	draft
+贈賄	ぞうわい	giving a bribe; bribery	뇌물 공여(증뢰)	draft
+即時	そくじ	prompt; immediate; in real time	즉시	draft
+速報	そくほう	news flash; prompt report; bulletin	속보	draft
+多額	たがく	large (amount of money); huge; hefty	거액	draft
+多彩	たさい	colourful; colorful; multicoloured	다채로움	draft
+打開	だかい	break in the deadlock	타개	draft
+大企業	だいきぎょう	large company; large enterprise; large corporation	대기업	draft
+大相撲	おおずもう	professional sumo wrestling	프로 스모	draft
+地盤	じばん	ground; crust (earth); bed (gravel, river, etc.)	지반	draft
+中期	ちゅうき	middle period	중기	draft
+中原	ちゅうげん	middle of a field; middle of a country; field of contest	중원	draft
+中部	ちゅうぶ	center; centre; middle	중부	draft
+町長	ちょうちょう	town mayor	정장(읍장)	draft
+調書	ちょうしょ	protocol; written evidence; record (investigation, interrogation, etc.)	조서	draft
+定例	ていれい	regular; ordinary (e.g. session of parliament)	정례	draft
+締結	ていけつ	conclusion; execution (of a contract); entering (into treaty)	체결	draft
+撤廃	てっぱい	annulment; abolition; repeal	철폐	draft
+天皇陛下	てんのうへいか	His Majesty the Emperor	일왕(천황 폐하)	draft
+土俵	どひょう	(wrestling) ring	(스모) 씨름판	draft
+党員	とういん	party member	당원	draft
+特使	とくし	special envoy	특사	draft
+二次	にじ	second	이차	draft
+日報	にっぽう	daily report	일보	draft
+日本海	にほんかい	Sea of Japan	동해(일본 명칭: 일본해)	draft
+農産物	のうさんぶつ	agricultural produce	농산물	draft
+発注	はっちゅう	ordering (materials); placing an order; order	발주	draft
+被災	ひさい	suffering (from a disaster); being hit (by an earthquake, typhoon, etc.); falling victim (to)	재해를 입음, 피해	draft
+被爆	ひばく	being bombed	피폭	draft
+百億	ひゃくおく	10,000,000,000; ten billion	백억	draft
+舞踊	ぶよう	dancing; dance	무용	draft
+文民	ぶんみん	civilian	문민	draft
+捕鯨	ほげい	whaling; whale hunting; whale fishing	포경	draft
+募金	ぼきん	fundraising; collection of contributions	모금	draft
+法制	ほうせい	legislation; laws	법제	draft
+法務省	ほうむしょう	Ministry of Justice	법무성	draft
+訪米	ほうべい	visit to the United States	방미	draft
+本格化	ほんかくか	regularization; regularisation; getting up speed	본격화	draft
+野生	やせい	wild	야생	draft
+容認	ようにん	approval; acceptance; toleration	용인	draft
+用地	ようち	site	용지	draft
+離脱	りだつ	withdrawal; secession; separation	이탈	draft
+流出	りゅうしゅつ	outflow; effluence; efflux	유출	draft
+力士	りきし	sumo wrestler; rikishi	스모 선수	draft
+臨床	りんしょう	clinical (e.g. pathology, training, trial)	임상	draft
+労使	ろうし	labour and management; labor and management	노사	draft
+労働組合	ろうどうくみあい	labor union; labour union; trade union	노동조합	draft
+依存	いぞん	dependence; reliance	의존	draft
+九十	きゅうじゅう	ninety; 90	구십	draft
+早々	そうそう	as soon as ...; just after ...; immediately after ...	~하자마자; 일찍	draft
+故郷	ふるさと	hometown; birthplace; native place	고향	draft
+大口	おおぐち	big mouth; mouth opened wide	큰 입; 큰 몫(고액)	draft
+離党	りとう	secession from a political party	탈당	draft
+党議	とうぎ	party conference; party council	당의	draft
+国軍	こくぐん	national armed forces	국군	draft
+昨秋	さくしゅう	autumn of last year; fall of last year	작년 가을	draft
+産業界	さんぎょうかい	the industrial world	산업계	draft
+大綱	たいこう	fundamental principles; main lines	대강	draft
+当地	とうち	this place; here	이곳	draft
+日本一	にほんいち	Japan's best; number one in Japan	일본 제일	draft
+相談役	そうだんやく	counselor; counsellor; adviser	고문, 상담역	draft
+精神的	せいしんてき	mental; spiritual; emotional	정신적	draft
+地方自治体	ちほうじちたい	local authority; local government; locality	지방자치단체	draft
+西日本	にしにほん	western Japan (usu. Chūbu region and westward)	서일본	draft
+四千	よんせん	four thousand; 4,000	사천	draft
+本因坊	ほんいんぼう	Hon'inbō; Honinbo; grandmaster	혼인보(바둑 칭호)	draft
+先住	せんじゅう	original inhabitant; aboriginal	원주(먼저 살던)	draft
+初戦	しょせん	first match (in a series)	첫 경기	draft
+安易	あんい	easy; simple	안이	draft
+暗殺	あんさつ	assassination	암살	draft
+案内	あんない	guidance; leading (the way); showing around	안내	draft
+衣装	いしょう	clothing; costume; outfit	의상	draft
+遺産	いさん	inheritance; bequest; legacy	유산	draft
+一員	いちいん	one person; one member	일원	draft
+一流	いちりゅう	first-class; first-rate; top-flight	일류	draft
+運命	うんめい	fate; destiny; lot	운명	draft
+英雄	えいゆう	hero; heroine; great person	영웅	draft
+円安	えんやす	depreciation of the yen; weak yen	엔저(엔화 약세)	draft
+沿岸	えんがん	coast; shore	연안	draft
+音声	おんせい	voice; speech	음성	draft
+家賃	やちん	rent	집세	draft
+架空	かくう	fictitious; imaginary; fanciful	가공	draft
+河川	かせん	rivers	하천	draft
+画像	がぞう	image; picture; portrait	화상	draft
+回転	かいてん	rotation; revolution; turn	회전	draft
+階級	かいきゅう	(social) class	계급	draft
+階段	かいだん	stairs; stairway; staircase	계단	draft
+外科	げか	surgery (branch of medicine)	외과	draft
+概念	がいねん	general idea; concept; notion	개념	draft
+覚悟	かくご	readiness; (mental) preparedness	각오	draft
+楽器	がっき	musical instrument	악기	draft
+漢字	かんじ	kanji; Chinese character	한자	draft
+鑑定	かんてい	judgement; judgment; expert opinion	감정	draft
+既成	きせい	established; existing; accomplished	기성	draft
+記述	きじゅつ	description; account	기술	draft
+記念日	きねんび	memorial day; commemoration day; anniversary	기념일	draft
+喫煙	きつえん	smoking (tobacco)	흡연	draft
+虐殺	ぎゃくさつ	slaughter; massacre	학살	draft
+休業	きゅうぎょう	suspension of business; temporary closure (of a store, school, etc.); shutdown	휴업	draft
+究明	きゅうめい	investigation (esp. in academic and scientific contexts); finding out the facts; bringing (a matter) to light	구명	draft
+共産主義	きょうさんしゅぎ	communism	공산주의	draft
+強烈	きょうれつ	strong; intense; severe	강렬	draft
+教訓	きょうくん	lesson; precept; teachings	교훈	draft
+近郊	きんこう	outskirts; environs (of a city); surrounding area	근교	draft
+区間	くかん	section (of track, etc.); segment; dimension	구간	draft
+苦情	くじょう	complaint; troubles; objection	불만, 항의	draft
+空中	くうちゅう	(in) the air; midair; sky	공중	draft
+空白	くうはく	blank space (in a document)	공백	draft
+軍備	ぐんび	armaments; military preparations	군비	draft
+経由	けいゆ	going through; going via; going by way of	경유	draft
+検定	けんてい	official certification; official approval; inspection	검정	draft
+原料	げんりょう	raw materials; ingredient	원료	draft
+減速	げんそく	deceleration	감속	draft
+限度	げんど	limit; bounds	한도	draft
+古典	こてん	classic (work, esp. book); the classics	고전	draft
+固定	こてい	fixing (in place); being fixed (in place); securing	고정	draft
+孤立	こりつ	isolation; being alone; being friendless	고립	draft
+五分	ごぶ	half; 50%	반반; 5분	draft
+誤解	ごかい	misunderstanding	오해	draft
+交通事故	こうつうじこ	traffic accident	교통사고	draft
+公正	こうせい	justice; fairness; impartiality	공정	draft
+公団	こうだん	public corporation	공단	draft
+控訴	こうそ	appeal to a higher court; intermediate appeal	항소	draft
+合宿	がっしゅく	lodging together; training camp; boarding house	합숙	draft
+国道	こくどう	national road; national highway	국도	draft
+再三	さいさん	again and again; repeatedly	재삼	draft
+産地	さんち	producing area; place of origin; growing district	산지	draft
+使命	しめい	mission; errand	사명	draft
+時計	とけい	clock; watch; timepiece	시계	draft
+時速	じそく	speed (per hour)	시속	draft
+自衛	じえい	self-defense; self-defence	자위	draft
+実家	じっか	(one's parents') home	친정, 본가	draft
+実践	じっせん	practice; putting into practice; implementation	실천	draft
+収穫	しゅうかく	harvest; crop; ingathering	수확	draft
+修理	しゅうり	repair; mending; fixing	수리	draft
+重量	じゅうりょう	weight	중량	draft
+出張	しゅっちょう	business trip; official trip	출장	draft
+書道	しょどう	calligraphy (esp. Asian calligraphy based on Chinese characters)	서예	draft
+昇進	しょうしん	promotion; advancement; rising in rank	승진	draft
+上映	じょうえい	screening (a movie); showing	상영	draft
+上演	じょうえん	performance (of a play, opera, etc.); staging; presentation	상연	draft
+植民地	しょくみんち	colony	식민지	draft
+職務	しょくむ	professional duties	직무	draft
+心境	しんきょう	state of mind; mental state; mental attitude	심경	draft
+新鮮	しんせん	fresh; new	신선	draft
+真実	しんじつ	truth; reality	진실	draft
+進行	しんこう	moving forward (e.g. of a vehicle); onward movement	진행	draft
+進歩	しんぽ	progress; advance; improvement	진보	draft
+人質	ひとじち	hostage	인질	draft
+水泳	すいえい	swimming	수영	draft
+水田	すいでん	(water-filled) paddy field	논	draft
+睡眠	すいみん	sleep	수면	draft
+数量	すうりょう	quantity; volume; amount	수량	draft
+制約	せいやく	limitation; restriction; condition	제약	draft
+成人	せいじん	adult; grown-up	성인	draft
+成分	せいぶん	ingredient; component; composition	성분	draft
+正直	しょうじき	honest; frank; candid	정직	draft
+生存	せいぞん	existence; being; life	생존	draft
+青春	せいしゅん	youth; adolescence; springtime of life	청춘	draft
+先端	せんたん	pointed end; tip; point	첨단, 끝	draft
+全般	ぜんぱん	(the) whole	전반	draft
+素直	すなお	obedient; meek; docile	순수함, 고분고분함	draft
+創刊	そうかん	foundation (of a newspaper, magazine, etc.); starting; launching	창간	draft
+創造	そうぞう	creation	창조	draft
+倉庫	そうこ	storehouse; warehouse; godown	창고	draft
+想像	そうぞう	imagination; supposition; guess	상상	draft
+騒動	そうどう	riot; rebellion; turmoil	소동	draft
+速度	そくど	speed; velocity; pace	속도	draft
+多少	たしょう	a little; some; somewhat	다소	draft
+体系	たいけい	system; organization; organisation	체계	draft
+体操	たいそう	gymnastics; physical exercises	체조	draft
+台所	だいどころ	kitchen	부엌	draft
+大工	だいく	carpenter	목수	draft
+大正	たいしょう	Taishō era (1912.7.30-1926.12.25); Taisho era	다이쇼(시대)	draft
+脱出	だっしゅつ	escape; getting away (from); getting out (of)	탈출	draft
+脱退	だったい	withdrawal (e.g. from an organization); secession; leaving	탈퇴	draft
+短歌	たんか	tanka; 31-mora Japanese poem	단카(일본 정형시)	draft
+短縮	たんしゅく	shortening; contraction; reduction	단축	draft
+談話	だんわ	talk; conversation; dialogue	담화	draft
+中絶	ちゅうぜつ	abortion	중절	draft
+中道	ちゅうどう	middle of the road; centrism; moderation	중도	draft
+抽選	ちゅうせん	lottery; raffle; drawing (of lots)	추첨	draft
+朝刊	ちょうかん	morning edition (of a daily newspaper); morning paper	조간	draft
+追悼	ついとう	mourning	추도	draft
+通達	つうたつ	notification; official notice; directive (e.g. from higher to lower levels of the administration)	통지, 지시	draft
+通知	つうち	notice; notification; report	통지	draft
+通訳	つうやく	interpretation (i.e. oral translation)	통역	draft
+通話	つうわ	telephone call; speaking over the telephone; (Internet) voice call	통화	draft
+帝国	ていこく	empire	제국	draft
+摘発	てきはつ	exposing; unmasking; laying bare	적발	draft
+撤回	てっかい	withdrawal; retraction; revocation	철회	draft
+天井	てんじょう	ceiling	천장	draft
+天然	てんねん	nature; spontaneity	천연	draft
+店員	てんいん	employee (of a store); shop assistant; clerk	점원	draft
+点検	てんけん	detailed inspection; thorough examination; checking	점검	draft
+都合	つごう	circumstances; condition; convenience	형편, 사정	draft
+都立	とりつ	metropolitan; managed by the Tokyo Metropolitan Government	도쿄도립	draft
+動物園	どうぶつえん	zoo; zoological gardens	동물원	draft
+同志	どうし	like-mindedness; (being of the) same mind; shared sentiment	동지	draft
+道具	どうぐ	tool; implement; instrument	도구	draft
+特色	とくしょく	characteristic; (distinctive) feature; peculiarity	특색	draft
+突然	とつぜん	abrupt; sudden; unexpected	돌연	draft
+日記	にっき	diary; journal	일기	draft
+入国	にゅうこく	entry into a country	입국	draft
+妊娠	にんしん	pregnancy; conception; gestation	임신	draft
+年収	ねんしゅう	annual income	연 수입, 연봉	draft
+年代	ねんだい	age; era; period	연대	draft
+農地	のうち	agricultural land; farmland	농지	draft
+農林	のうりん	agriculture and forestry	농림	draft
+排除	はいじょ	exclusion; removal; elimination	배제	draft
+敗北	はいぼく	defeat; loss; reverse	패배	draft
+背中	せなか	back (of the body)	등	draft
+反響	はんきょう	echo; reverberation	반향	draft
+反撃	はんげき	counterattack; counteroffensive; counterblow	반격	draft
+品質	ひんしつ	quality (of a product or a service)	품질	draft
+貧困	ひんこん	poverty; penury; need	빈곤	draft
+不可欠	ふかけつ	indispensable; essential	불가결	draft
+不可能	ふかのう	impossible	불가능	draft
+不自由	ふじゆう	discomfort; inconvenience	불자유	draft
+普段	ふだん	usual; normal; everyday	평소	draft
+負債	ふさい	debt; liabilities	부채	draft
+分担	ぶんたん	taking on one's share (e.g. of work); dividing (work, expenses, etc.) between; apportionment	분담	draft
+平等	びょうどう	equality; impartiality; evenness	평등	draft
+弁当	べんとう	bento; Japanese box lunch	도시락	draft
+放射能	ほうしゃのう	radioactivity	방사능	draft
+邦人	ほうじん	Japanese national (esp. abroad)	(해외의) 일본인	draft
+亡命	ぼうめい	fleeing from one's country; seeking asylum; defection	망명	draft
+妨害	ぼうがい	obstruction; hindrance; blocking	방해	draft
+暴動	ぼうどう	insurrection; riot; uprising	폭동	draft
+防御	ぼうぎょ	defense; defence; safeguard	방어	draft
+本国	ほんごく	home country; one's own country; country of origin	본국	draft
+本番	ほんばん	performance (as opposed to practice); going before an audience or on-air; take	실전, 본방송	draft
+未遂	みすい	failed attempt (at a crime, suicide, etc.)	미수	draft
+民衆	みんしゅう	people; populace; masses	민중	draft
+無効	むこう	invalid; void; ineffective	무효	draft
+矛盾	むじゅん	contradiction; inconsistency	모순	draft
+面接	めんせつ	interview (e.g. for a job)	면접	draft
+木材	もくざい	lumber; timber; wood	목재	draft
+目前	もくぜん	before one's very eyes; under one's nose; imminence	목전	draft
+役者	やくしゃ	actor; actress	배우	draft
+癒着	ゆちゃく	adhesion; conglutination; accretion	유착	draft
+勇気	ゆうき	courage; bravery; valour	용기	draft
+有無	うむ	existence or nonexistence; presence or absence	유무	draft
+有料	ゆうりょう	fee-charging; paid; not free	유료	draft
+郵便局	ゆうびんきょく	post office	우체국	draft
+夕方	ゆうがた	early evening (usu. from 3pm to 6pm); dusk	저녁	draft
+予報	よほう	forecast; prediction	예보	draft
+幼児	ようじ	young child; toddler	유아	draft
+幼稚園	ようちえん	kindergarten (in Japan, non-compulsory education from age 3 until primary school); preschool	유치원	draft
+容器	ようき	container; receptacle; vessel	용기	draft
+様相	ようそう	aspect; phase; condition	양상	draft
+用語	ようご	term; terminology	용어	draft
+用紙	ようし	blank form	용지	draft
+養成	ようせい	training; education; development	양성	draft
+了解	りょうかい	comprehension; consent; understanding	이해, 양해	draft
+両方	りょうほう	both; both sides; both parties	양쪽	draft
+両面	りょうめん	both sides; two sides; double-sided	양면	draft
+恋人	こいびと	lover; sweetheart; boyfriend	연인	draft
+連休	れんきゅう	consecutive holidays	연휴	draft
+連帯	れんたい	solidarity	연대	draft
+一言	ひとこと	single word; a few words; brief comment	한마디	draft
+重傷	じゅうしょう	serious wound; serious injury	중상	draft
+方々	かたがた	people; (all) persons; everyone	여러분, 분들	draft
+肝心	かんじん	essential; important; crucial	중요함, 핵심	draft
+国々	くにぐに	countries; (various) nations	여러 나라	draft
+具合	ぐあい	condition; state	상태, 형편	draft
+消印	けしいん	postmark; (postal) cancellation mark	소인	draft
+個々	ここ	individual; one by one; separate	개개	draft
+手当	てあて	salary; pay; compensation	수당; 치료	draft
+時々	ときどき	sometimes; occasionally; at times	가끔	draft
+不要	ふよう	unnecessary; unneeded	불필요	draft
+偏差値	へんさち	deviation value (usu. scaled to mean of 50, standard deviation of 10, and often used for academic grades); deviation; T-score	편차치(표준 점수)	draft
+委託	いたく	entrusting (something to a person); consignment (of goods); putting in someone's charge	위탁	draft
+医大	いだい	medical university; medical college; medical school	의대	draft
+一時的	いちじてき	temporary; transitory; short-lived	일시적	draft
+一線	いっせん	one line; (a) single line	일선	draft
+一年生	いちねんせい	first-year student; first-year pupil	1학년	draft
+一発	いっぱつ	one shot; one charge; one explosion	한 방	draft
+一票	いっぴょう	one vote; one ballot	한 표	draft
+一律	いちりつ	uniform; even; across-the-board	일률적	draft
+一塁	いちるい	first base	1루	draft
+飲料	いんりょう	beverage; drink	음료	draft
+右派	うは	right wing	우파	draft
+下位	かい	low rank; lower position; subordinate position	하위	draft
+化学兵器	かがくへいき	chemical weapon	화학무기	draft
+仮称	かしょう	temporary name; provisional name	가칭	draft
+家宅	かたく	domicile; premises	가택	draft
+解任	かいにん	dismissal (from a post); discharge; removal	해임	draft
+回線	かいせん	circuit; line	회선	draft
+回避	かいひ	evasion; avoidance	회피	draft
+改憲	かいけん	constitutional change; revising the constitution	개헌	draft
+開戦	かいせん	outbreak of war; starting a war	개전	draft
+外交官	がいこうかん	diplomat	외교관	draft
+概算	がいさん	approximation; rough estimate; ballpark figure	어림셈, 개산	draft
+核実験	かくじっけん	nuclear (bomb) test	핵실험	draft
+核燃料	かくねんりょう	nuclear fuel	핵연료	draft
+学芸	がくげい	arts and sciences; liberal arts	학예	draft
+学術	がくじゅつ	science; learning; scholarship	학술	draft
+完封	かんぷう	total blockage; complete shutdown; stopping completely	완봉	draft
+慣行	かんこう	customary practice; habit; traditional event	관행	draft
+管理職	かんりしょく	management; managerial position; administrative post	관리직	draft
+機運	きうん	opportunity; chance; good time (to do)	기운	draft
+帰還	きかん	return (home); repatriation	귀환	draft
+亀裂	きれつ	crack; crevice; fissure	균열	draft
+宮内庁	くないちょう	Imperial Household Agency	궁내청	draft
+緊密	きんみつ	rigour; rigor; closeness	긴밀	draft
+近畿	きんき	Kinki (region around Osaka, Kyoto, Nara)	긴키 지방	draft
+経企庁	けいきちょう	Economic Planning Agency (1955-2001)	경제기획청	draft
+経済企画庁	けいざいきかくちょう	Economic Planning Agency (1955-2001)	경제기획청	draft
+決定的	けっていてき	definite; final; decisive	결정적	draft
+結婚式	けっこんしき	marriage ceremony; wedding; nuptials	결혼식	draft
+結集	けっしゅう	concentration (of efforts, forces, etc.); gathering together; regimentation	결집	draft
+結束	けっそく	union; unity; solidarity	결속	draft
+研究員	けんきゅういん	researcher; lab worker	연구원	draft
+故人	こじん	the deceased; the departed	고인	draft
+公社	こうしゃ	public corporation	공사	draft
+効果的	こうかてき	effective; successful	효과적	draft
+厚相	こうしょう	Welfare Minister	후생장관	draft
+好機	こうき	good opportunity; chance	호기	draft
+控除	こうじょ	subtraction; deduction (e.g. of tax)	공제	draft
+更新	こうしん	renewal; update; replacement	갱신	draft
+皇居	こうきょ	Imperial Palace (of Japan); imperial residence	황거(일본 왕궁)	draft
+皇室	こうしつ	Imperial household	황실	draft
+高騰	こうとう	sharp rise (in prices); steep rise; substantial increase	급등(고등)	draft
+合憲	ごうけん	constitutionality	합헌	draft
+国務	こくむ	affairs of state	국무	draft
+今夏	こんか	this summer; next summer; last summer	올여름	draft
+左派	さは	left wing	좌파	draft
+差益	さえき	marginal profits	차익	draft
+再発	さいはつ	return; relapse; recurrence	재발	draft
+採択	さいたく	adoption; selection; choice	채택	draft
+斎場	さいじょう	funeral hall	장례식장	draft
+裁判官	さいばんかん	judge	재판관	draft
+殺害	さつがい	killing; murder	살해	draft
+参拝	さんぱい	going and worshipping (at a shrine or temple); visit (to a shrine or temple to worship)	참배	draft
+参謀	さんぼう	staff officer; military staff	참모	draft
+山岳	さんがく	mountain chain; mountains	산악	draft
+司令部	しれいぶ	headquarters	사령부	draft
+市中	しちゅう	in the city	시중	draft
+支障	ししょう	obstacle; hindrance; impediment	지장	draft
+私的	してき	private; personal	사적	draft
+視線	しせん	one's line of sight; one's gaze; one's eyes (looking)	시선	draft
+試算	しさん	trial calculation; preliminary calculation; estimation	시산	draft
+疾患	しっかん	disease; illness; disorder	질환	draft
+社会福祉	しゃかいふくし	social welfare	사회복지	draft
+首長	しゅちょう	head (of organization, organisation); chief	수장; (지방자치단체) 장	draft
+需給	じゅきゅう	supply and demand	수급	draft
+修復	しゅうふく	restoration; repair; mending	수복	draft
+集計	しゅうけい	totalization; totalisation; aggregation	집계	draft
+宿舎	しゅくしゃ	lodging (house); accommodation; hotel	숙사	draft
+出身者	しゅっしんしゃ	alumnus (alumnae); graduate; old boy (girl)	출신자	draft
+順守	じゅんしゅ	observance (of laws, rules, etc.); adherence; obeying	준수	draft
+召集	しょうしゅう	convening; calling together (e.g. parliament); call-up (for military service)	소집	draft
+商工	しょうこう	commerce and industry	상공	draft
+上田	じょうでん	high rice field; very fertile rice field	비옥한 논; 우에다(성)	draft
+新型	しんがた	new type; new style; new model	신형	draft
+神宮	じんぐう	high-status Shinto shrine with connection to imperial family; imperial Shinto shrine	신궁	draft
+人件費	じんけんひ	personnel expenses; labor cost; labour cost	인건비	draft
+数百	すうひゃく	several hundred; hundreds (of)	수백	draft
+生息	せいそく	inhabiting; living	서식	draft
+青少年	せいしょうねん	young people (ages 12 to 25); youth; the younger generation	청소년	draft
+戦時	せんじ	wartime	전시	draft
+全額	ぜんがく	total (money); full amount; sum	전액	draft
+阻止	そし	obstruction; prevention; hindrance	저지	draft
+創業	そうぎょう	establishment (of a business); founding	창업	draft
+操業	そうぎょう	operation (of a machine, factory, fishing boat, etc.); work	조업	draft
+総合的	そうごうてき	comprehensive; composite; all-round	종합적	draft
+草案	そうあん	draft (for a speech, bill, etc.)	초안	draft
+増殖	ぞうしょく	increase; multiplication; propagation	증식	draft
+他国	たこく	foreign country; another country	타국	draft
+対戦	たいせん	fighting (against); taking on (an opponent); facing	대전	draft
+退陣	たいじん	resignation; stepping down; retirement	퇴진	draft
+代理店	だいりてん	agency; agent	대리점	draft
+大物	おおもの	important person; influential figure; big shot	거물	draft
+第一歩	だいいっぽ	first step	첫걸음	draft
+第三者	だいさんしゃ	third party; third person; outsider	제삼자	draft
+谷川	たにがわ	mountain stream	계곡물	draft
+単身	たんしん	alone; by oneself; unaccompanied	단신	draft
+炭素	たんそ	carbon (C)	탄소	draft
+中小	ちゅうしょう	small and medium	중소	draft
+中南米	ちゅうなんべい	Central and South America	중남미	draft
+駐在	ちゅうざい	residence; stay; (job) posting	주재	draft
+駐日	ちゅうにち	resident in Japan (of a foreign ambassador, government official, etc.)	주일	draft
+駐留	ちゅうりゅう	stationing (e.g. of troops); garrison	주둔	draft
+庁舎	ちょうしゃ	government office building	청사	draft
+長期的	ちょうきてき	long-term	장기적	draft
+長距離	ちょうきょり	long distance; long haul	장거리	draft
+撤去	てっきょ	removal; taking away; dismantling (a building, facilities, etc.)	철거	draft
+土木	どぼく	engineering works; civil engineering; public works	토목	draft
+同席	どうせき	being present (at the same meeting, occasion, etc.); attendance (with); sitting with	동석	draft
+特派員	とくはいん	(special) correspondent (e.g. for a newspaper)	특파원	draft
+内務	ないむ	internal or domestic affairs	내무	draft
+内訳	うちわけ	itemization (of expenses); the items; breakdown	내역	draft
+南米	なんべい	South America	남미	draft
+難色	なんしょく	disapproval; reluctance; unwillingness	난색	draft
+日産	にっさん	daily output	일일 생산량; 닛산	draft
+濃度	のうど	concentration; density	농도	draft
+波紋	はもん	ripple; ring on the water	파문	draft
+排出	はいしゅつ	discharge; evacuation; emission (e.g. of CO2)	배출	draft
+背後	はいご	back; rear	배후	draft
+背任	はいにん	breach of trust; malfeasance; malpractice	배임	draft
+拍車	はくしゃ	(riding) spur	박차	draft
+被告人	ひこくにん	accused; defendant; prisoner at the bar	피고인	draft
+筆頭	ひっとう	brush tip	필두	draft
+不動	ふどう	immovable; motionless; firm	부동	draft
+普賢	ふげん	Samantabhadra (bodhisattva); Universal Compassion	보현(보살)	draft
+部員	ぶいん	staff; member (club, society, etc.)	부원	draft
+保持	ほじ	retention; maintenance; preservation	유지, 보유	draft
+保守党	ほしゅとう	Conservative Party	보수당	draft
+捕手	ほしゅ	catcher	포수	draft
+母体	ぼたい	mother's body (esp. when pregnant or after giving birth)	모체	draft
+報復	ほうふく	retaliation; revenge; reprisal	보복	draft
+放射性	ほうしゃせい	radioactive	방사성	draft
+放射線	ほうしゃせん	radiation	방사선	draft
+暴行	ぼうこう	assault; outrage; act of violence	폭행	draft
+本拠	ほんきょ	stronghold; inner citadel; base	본거지	draft
+民族主義	みんぞくしゅぎ	nationalism	민족주의	draft
+無償	むしょう	without compensation; without reward; without pay	무상	draft
+免疫	めんえき	immunity; immunization; immunisation	면역	draft
+有価証券	ゆうかしょうけん	marketable securities; stocks and bonds	유가증권	draft
+有機	ゆうき	organic	유기	draft
+用品	ようひん	articles; supplies (e.g. office supplies); things (for)	용품	draft
+要綱	ようこう	main principle; gist; general plan	요강	draft
+流動	りゅうどう	flow	유동	draft
+療法	りょうほう	(method of) treatment; therapy; remedy	요법	draft
+歴代	れきだい	successive generations; successive emperors	역대	draft
+連載	れんさい	serialization; serialisation; serial story	연재	draft
+一行	いちぎょう	(one) line; (one) row	한 줄; 일행	draft
+直球	ちょっきゅう	straight ball (pitch)	직구	draft
+火砕流	かさいりゅう	pyroclastic flow	화쇄류	draft
+数々	かずかず	many; numerous; various	여러 가지, 수많은	draft
+侵攻	しんこう	invasion	침공	draft
+代々	だいだい	for generations; from generation to generation; generation after generation	대대	draft
+円相場	えんそうば	yen exchange rate	엔 시세(환율)	draft
+完投	かんとう	going the whole distance; pitching a whole game	완투	draft
+左腕	ひだりうで	left arm	왼팔; 좌완	draft
+拠出	きょしゅつ	donation; contribution	갹출	draft
+皇民党	こうみんとう	Imperialist Party	황민당	draft
+銃撃	じゅうげき	shooting; gunning (down)	총격	draft
+農政	のうせい	agricultural administration	농정	draft
+文相	ぶんしょう	Minister of Education, Science and Culture	문부장관	draft
+昨年度	さくねんど	previous year (fiscal, academic, etc.)	작년도	draft
+防護	ぼうご	protection	방호	draft
+対照的	たいしょうてき	contrastive	대조적	draft
+新法	しんぽう	new law	신법	draft
+政務次官	せいむじかん	deputy minister; assistant minister	정무차관	draft
+避難民	ひなんみん	evacuees; displaced persons; refugees	피난민	draft
+大野	おおの	large field	넓은 들	draft
+本件	ほんけん	this matter; this case	본건	draft
+農相	のうしょう	Minister of Agriculture	농림장관	draft
+無死	むし	no outs	노아웃	draft
+貸出用	かしだしよう	circulation or lending (e.g. library books)	대출용	draft
+何人	なにびと	anyone; any person; whoever	누구든지	draft
+衣料	いりょう	clothing	의류	draft
+一帯	いったい	whole area; whole region	일대	draft
+右手	みぎて	right hand	오른손	draft
+王国	おうこく	kingdom; monarchy	왕국	draft
+王子	おうじ	prince	왕자	draft
+化石	かせき	fossil	화석	draft
+家具	かぐ	furniture	가구	draft
+過失	かしつ	accident (caused by negligence); error; blunder	과실	draft
+過剰	かじょう	excess; surplus; superabundance	과잉	draft
+会費	かいひ	membership fee	회비	draft
+解雇	かいこ	dismissal (of an employee); discharge; firing	해고	draft
+改良	かいりょう	improvement; reform	개량	draft
+絵本	えほん	picture book	그림책	draft
+活力	かつりょく	vitality; energy; dynamism	활력	draft
+刊行	かんこう	publication; issue	간행	draft
+感謝	かんしゃ	thanks; gratitude; appreciation	감사	draft
+観察	かんさつ	observation; survey; watching	관찰	draft
+気候	きこう	climate	기후	draft
+気味	きみ	sensation; feeling	기분, 낌새; ~기미	draft
+休憩	きゅうけい	rest; break; recess	휴식, 휴게	draft
+急増	きゅうぞう	rapid increase; sharp rise; proliferation	급증	draft
+求人	きゅうじん	recruiting; job offer; job vacancy	구인	draft
+牛肉	ぎゅうにく	beef	쇠고기	draft
+牛乳	ぎゅうにゅう	(cow's) milk	우유	draft
+強引	ごういん	overbearing; coercive; pushy	억지, 강압적	draft
+教養	きょうよう	(understanding or appreciation of) culture; (one's) education; cultivation	교양	draft
+禁煙	きんえん	abstaining from smoking; quitting smoking	금연	draft
+筋肉	きんにく	muscle	근육	draft
+金曜	きんよう	Friday	금요일	draft
+苦手	にがて	poor (at); weak (in); not very good (at)	서투름; 질색	draft
+刑務所	けいむしょ	prison; jail; gaol	형무소	draft
+結構	けっこう	splendid; nice; wonderful	훌륭함; 충분함, 됐음(사양); 꽤	draft
+月刊	げっかん	monthly publication; monthly issue	월간	draft
+見学	けんがく	inspection; study by observation; field trip	견학	draft
+元日	がんじつ	New Year's Day	설날(1월 1일)	draft
+言論	げんろん	(one's) speech; expression of views; discussion	언론	draft
+後輩	こうはい	junior (at work, school, etc.); younger people; younger student	후배	draft
+後方	こうほう	rear; back; behind	후방	draft
+厚生	こうせい	welfare; public welfare; social welfare	후생	draft
+工芸	こうげい	industrial arts; craft	공예	draft
+拘束	こうそく	restriction; restraint; binding	구속	draft
+校舎	こうしゃ	school building; schoolhouse	교사	draft
+講義	こうぎ	lecture	강의	draft
+豪華	ごうか	extravagant; lavish; opulent	호화	draft
+国旗	こっき	national flag	국기	draft
+国語	こくご	national language	국어	draft
+混迷	こんめい	turmoil; chaos; confusion	혼미	draft
+砂糖	さとう	sugar	설탕	draft
+座席	ざせき	seat (esp. in public places or places with assigned seating); seating	좌석	draft
+最小限	さいしょうげん	minimum; lowest; minimal	최소한	draft
+才能	さいのう	talent; ability	재능	draft
+採算	さいさん	profit	채산	draft
+参照	さんしょう	reference (e.g. to a dictionary, passage, footnotes); consultation; comparison	참조	draft
+賛否	さんぴ	yes and no; for and against	찬반	draft
+酸性	さんせい	acidity	산성	draft
+酸素	さんそ	oxygen (O)	산소	draft
+残業	ざんぎょう	overtime (work)	잔업, 야근	draft
+司会	しかい	leading a meeting; presiding over a meeting; officiating at a ceremony	사회	draft
+思考	しこう	thought; consideration; thinking	사고	draft
+支社	ししゃ	branch office	지사	draft
+紙面	しめん	space on a page (e.g. in a newspaper)	지면	draft
+資本主義	しほんしゅぎ	capitalism	자본주의	draft
+飼育	しいく	breeding; raising; rearing	사육	draft
+寺院	じいん	Buddhist temple	사원	draft
+持続	じぞく	continuation; persisting; lasting	지속	draft
+執筆	しっぴつ	writing; authoring	집필	draft
+実感	じっかん	real feeling; actual feeling	실감	draft
+車内	しゃない	inside a car (train, bus, etc.)	차내	draft
+若干	じゃっかん	some; few; a number of	약간	draft
+手前	てまえ	before oneself; in front of one; nearby	바로 앞; 체면	draft
+受信	じゅしん	receiving (a message, letter, email, etc.); reception (radio, TV, etc.)	수신	draft
+収容	しゅうよう	accommodation; taking in; receiving	수용	draft
+襲撃	しゅうげき	(surprise) attack; assault; raid	습격	draft
+住宅地	じゅうたくち	housing district; residential district	주택지	draft
+出口	でぐち	exit; way out	출구	draft
+出力	しゅつりょく	output (electrical, signal, etc.)	출력	draft
+奨励	しょうれい	encouragement; promotion; inducement	장려	draft
+照明	しょうめい	illumination; lighting	조명	draft
+証書	しょうしょ	document (of proof); certificate; paper	증서	draft
+上陸	じょうりく	landing; going ashore; disembarkation	상륙	draft
+冗談	じょうだん	joke; jest; funny story	농담	draft
+情熱	じょうねつ	passion; enthusiasm; zeal	정열	draft
+食堂	しょくどう	dining room; dining hall; cafeteria	식당	draft
+神話	しんわ	myth; mythology	신화	draft
+親類	しんるい	relative; relation; kin	친척	draft
+身元	みもと	(one's) identity; background; upbringing	신원	draft
+制服	せいふく	uniform	제복	draft
+性能	せいのう	ability; performance; efficiency	성능	draft
+正規	せいき	regular; normal; formal	정규	draft
+清算	せいさん	(financial) settlement; squaring accounts; clearing debts	청산	draft
+西洋	せいよう	the West; the Occident; Western countries	서양	draft
+切手	きって	stamp (postage)	우표	draft
+絶好	ぜっこう	best; ideal; perfect	절호	draft
+潜在	せんざい	potentiality; dormancy; latency	잠재	draft
+船長	せんちょう	ship's captain; skipper	선장	draft
+船舶	せんぱく	vessel; ship; shipping	선박	draft
+選定	せんてい	selection	선정	draft
+前夜	ぜんや	last night; the previous night	전야	draft
+創作	そうさく	creation; production; creative work (novel, film, etc.)	창작	draft
+増大	ぞうだい	enlargement; increase	증대	draft
+造船	ぞうせん	shipbuilding	조선	draft
+測定	そくてい	measurement	측정	draft
+尊重	そんちょう	respect; esteem; regard	존중	draft
+大事	だいじ	important; serious; crucial	소중함, 중요함	draft
+大部分	だいぶぶん	most part; greater part; majority	대부분	draft
+宅地	たくち	building lot; residential land	택지	draft
+団地	だんち	multi-unit apartments; apartment complex	(아파트) 단지	draft
+地獄	じごく	hell realm; Naraka	지옥	draft
+着陸	ちゃくりく	landing; alighting; touch down	착륙	draft
+中華	ちゅうか	China	중화; 중국 요리	draft
+中年	ちゅうねん	middle-age; middle age; midlife	중년	draft
+朝食	ちょうしょく	breakfast	아침 식사	draft
+調理	ちょうり	cooking; food preparation	조리	draft
+頂点	ちょうてん	vertex; apex	정점	draft
+賃貸	ちんたい	leasing (out); renting out; hiring out	임대	draft
+通行	つうこう	passage (of people or vehicles); passing (through); traffic	통행	draft
+天候	てんこう	weather	날씨, 기후	draft
+展覧会	てんらんかい	exhibition	전람회	draft
+伝説	でんせつ	legend; folklore; tradition	전설	draft
+統制	とうせい	regulation; control	통제	draft
+到着	とうちゃく	arrival	도착	draft
+特許	とっきょ	patent	특허	draft
+独身	どくしん	unmarried; single	독신	draft
+日頃	ひごろ	usual; normal; everyday	평소	draft
+日付	ひづけ	date; dating	날짜	draft
+入選	にゅうせん	being selected (for a prize, exhibition, etc.); being accepted; winning	입선	draft
+任意	にんい	optional; voluntary; arbitrary	임의	draft
+納税	のうぜい	payment of taxes	납세	draft
+派手	はで	showy; loud; flashy	화려함	draft
+配置	はいち	arrangement (of resources); deployment; stationing	배치	draft
+白紙	はくし	white paper; flyleaf	백지	draft
+迫力	はくりょく	impressiveness; impact; force	박력	draft
+発掘	はっくつ	excavation; exhumation; digging up	발굴	draft
+罰則	ばっそく	punishment; penalty	벌칙	draft
+悲観	ひかん	pessimism; (taking a) gloomy view; discouragement	비관	draft
+疲労	ひろう	fatigue; weariness; exhaustion	피로	draft
+皮膚	ひふ	skin	피부	draft
+評論	ひょうろん	criticism; critique; review	평론	draft
+品種	ひんしゅ	type (of goods); sort	품종	draft
+敏感	びんかん	sensitive; alert; aware	민감	draft
+不幸	ふこう	unhappiness; sorrow; misfortune	불행	draft
+不利	ふり	disadvantage; handicap; unfavorable position	불리	draft
+文化財	ぶんかざい	cultural assets; cultural property	문화재	draft
+文句	もんく	complaint; grumbling; objection	불평; 문구	draft
+平年	へいねん	non-leap year	평년	draft
+弊害	へいがい	harmful effect; harmful influence; evil practice	폐해	draft
+米価	べいか	rice price	쌀값	draft
+別荘	べっそう	holiday house; vacation home; villa	별장	draft
+返事	へんじ	reply; answer; response	대답	draft
+法務	ほうむ	judicial affairs	법무	draft
+冒険	ぼうけん	adventure; venture	모험	draft
+密接	みっせつ	close (relationship, connection, etc.); intimate; near	밀접	draft
+無縁	むえん	unrelated; unconnected; irrelevant	무연	draft
+面倒	めんどう	trouble; bother	귀찮음, 번거로움	draft
+目安	めやす	criterion; standard; yardstick	기준, 목표	draft
+役人	やくにん	government official	관리, 공무원	draft
+油田	ゆでん	oil field	유전	draft
+誘導	ゆうどう	guidance; leading; induction	유도	draft
+夕刊	ゆうかん	evening edition (of a daily newspaper); evening paper	석간	draft
+利害	りがい	advantages and disadvantages; interests (of parties)	이해	draft
+立体	りったい	solid body; three-dimensional object	입체	draft
+旅客	りょかく	passenger	여객	draft
+両手	りょうて	both hands; both arms	양손	draft
+領域	りょういき	territory; domain	영역	draft
+冷蔵庫	れいぞうこ	refrigerator; fridge	냉장고	draft
+老後	ろうご	old age	노후	draft
+姉妹	しまい	sisters	자매	draft
+代替	だいたい	substitution	대체	draft
+昼間	ひるま	daytime; during the day; time from sunrise until sunset	낮	draft
+墓地	ぼち	cemetery; graveyard	묘지	draft
+本文	ほんぶん	text (of a book, document, etc.); body (of a letter)	본문	draft
+足元	あしもと	at one's feet; underfoot; one's step (as in "watch your step")	발밑	draft
+運送	うんそう	transport; freight; shipping	운송	draft
+様々	さまざま	various; varied; diverse	여러 가지, 다양	draft
+続々	ぞくぞく	successively; one after another	속속	draft
+擁護	ようご	protection; defence; support	옹호	draft
+水産	すいさん	aquatic products (e.g. seafood); fisheries	수산	draft
+住居	じゅうきょ	dwelling; house; residence	주거	draft
+異論	いろん	different opinion; objection	이론	draft
+遺骨	いこつ	cremated remains (esp. the bones); ashes	유골	draft
+医科	いか	medical science; medical department	의과	draft
+域内	いきない	inside the area	역내	draft
+一括	いっかつ	lumping together; summing up; bundle	일괄	draft
+一審	いっしん	first instance; first trial	1심	draft
+一党	いっとう	one party; one faction; one clique	일당	draft
+王座	おうざ	throne	왕좌	draft
+王将	おうしょう	(senior player's) king	왕장(쇼기의 왕)	draft
+何回	なんかい	how many times	몇 번	draft
+科学技術庁	かがくぎじゅつちょう	Science and Technology Agency (1956-2001)	과학기술청	draft
+菓子	かし	confectionery; sweets; candy	과자	draft
+会議室	かいぎしつ	conference room; council room	회의실	draft
+会頭	かいとう	society president	회장	draft
+解禁	かいきん	lifting a ban; raising an embargo; opening a season (hunting, fishing, etc.)	해금	draft
+海域	かいいき	area of sea; waters	해역	draft
+外資	がいし	foreign capital (e.g. in a company); foreign investment	외자	draft
+拡充	かくじゅう	expansion	확충	draft
+額面	がくめん	face value; par	액면	draft
+滑走	かっそう	gliding; sliding; skating (on ice)	활주	draft
+感性	かんせい	sensitivity; sensitiveness; sense (of ...)	감성	draft
+歓声	かんせい	cheer; shout of joy	환성	draft
+管内	かんない	within the jurisdiction (of); one's jurisdiction	관내	draft
+艦隊	かんたい	(naval) fleet; armada	함대	draft
+機動	きどう	maneuver (usu. of military force); manoeuvre	기동	draft
+規格	きかく	standard; norm	규격	draft
+記載	きさい	mention (in a document); record; entry	기재	draft
+起用	きよう	appointment (to a position, job, etc.); being used for a role; promotion	기용	draft
+技術的	ぎじゅつてき	technical; technological	기술적	draft
+宮殿	きゅうでん	palace	궁전	draft
