@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canResume, currentItem, planToday, recordAnswer, startSession } from '../../js/core/session.js';
+import { canResume, currentItem, newKanjiCandidates, planToday, recordAnswer, startSession } from '../../js/core/session.js';
 import { isoLocal } from '../../js/core/clock.js';
 
 const T0 = new Date(2026, 10, 30, 8, 0, 0);
@@ -95,4 +95,28 @@ test('끝난 세션은 이어 하지 않음', () => {
   let s = startSession({ reviews: ['a'], news: [] }, T0);
   s = recordAnswer(s, true).state;
   assert.ok(!canResume(s, T0));
+});
+
+test('새 한자 후보: 학습 목록 → 아는 한자와 같은 음부 → 낮은 급수·빈도순', () => {
+  const kanji = {
+    一: { jlpt: 5, freq: 2, fam: null, rep: 'いち' },
+    人: { jlpt: 5, freq: 5, fam: null, rep: 'じん' },
+    共: { jlpt: 3, freq: 600, fam: '共', rep: 'きょう' },
+    港: { jlpt: 3, freq: 495, fam: '共', rep: 'こう' },
+    供: { jlpt: 3, freq: 300, fam: '共', rep: 'きょう' },
+    湾: { jlpt: 1, freq: 1200, fam: null, rep: 'わん' },
+    浸: { jlpt: 1, freq: 1500, fam: null, rep: 'しん' },
+    丶: { jlpt: null, freq: null, fam: null, rep: null }, // 대표 음독 없음 → 제외
+  };
+  const cards = { 'k:共:meaning': { stage: 2 } }; // 共을 배우는 중
+  const got = newKanjiCandidates({ kanji, cards, studyList: ['浸', '共', '浸'] });
+  assert.deepEqual(got, ['k:浸:on', 'k:供:on', 'k:港:on', 'k:一:on', 'k:人:on', 'k:湾:on']);
+  // 아무것도 모를 때는 급수·빈도순
+  assert.deepEqual(newKanjiCandidates({ kanji, cards: {} }).slice(0, 3), ['k:一:on', 'k:人:on', 'k:供:on']);
+});
+
+test('새 한자 후보를 planToday에 넣으면 기본 4개', () => {
+  const kanji = Object.fromEntries(['一', '二', '三', '四', '五'].map((c, i) => [c, { jlpt: 5, freq: i + 1, fam: null, rep: 'x' }]));
+  const plan = planToday({ cards: {}, now: T0, newCandidates: newKanjiCandidates({ kanji, cards: {} }) });
+  assert.deepEqual(plan.news, ['k:一:on', 'k:二:on', 'k:三:on', 'k:四:on']);
 });

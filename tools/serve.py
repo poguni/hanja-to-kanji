@@ -32,6 +32,12 @@ class Server(ThreadingHTTPServer):
     request_queue_size = 128
     daemon_threads = True
 
+    def handle_error(self, request, client_address):
+        # 브라우저가 내려받기 도중 페이지를 닫으면(테스트 끝 등) 연결이 끊긴다. 정상이므로 기록하지 않는다.
+        if isinstance(sys.exc_info()[1], (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
+
 
 def main() -> None:
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000

@@ -1,4 +1,4 @@
-// 부팅: 저장소 → 테마 → 라우터. (데이터 로드는 M1-3에서 오늘 화면과 함께 붙인다)
+// 부팅: 저장소 → 테마 → 라우터. 데이터는 화면이 loadCore()로 기다리고, 나머지 파일은 첫 화면 뒤에 미리 받는다.
 
 import { openStore } from './core/storage.js';
 import { applyTheme } from './ui/theme.js';
@@ -7,6 +7,7 @@ import { startRouter } from './ui/router.js';
 import { createStore } from './ui/store.js';
 import { renderShell } from './ui/screens/shell.js';
 import { SCREENS } from './ui/screens/index.js';
+import { loadCore, preloadRest } from './ui/data.js';
 
 const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 
@@ -22,6 +23,7 @@ async function boot() {
     renderShell(app, route, SCREENS[route.name]({ route, parts: theme.parts, storage, ui }));
     window.scrollTo(0, 0);
   });
+  loadCore().then(() => setTimeout(preloadRest, 0), () => {});
 }
 
 boot();

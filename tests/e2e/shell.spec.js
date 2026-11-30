@@ -10,6 +10,7 @@ async function open(page, route) {
   await page.goto(`/#/${route}`);
   await expect(page.locator('main h1')).toBeVisible();
   if (route === 'dev') await expect(page.locator('.board')).toBeVisible(); // 데이터를 다 불러올 때까지
+  if (route === 'today') await expect(page.locator('.today-route')).toBeVisible();
 }
 
 test('메뉴 위치와 순서 (DESIGN 6.1)', async ({ page }) => {

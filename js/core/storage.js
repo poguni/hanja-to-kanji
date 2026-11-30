@@ -14,11 +14,12 @@ export const KEYS = {
   session: 'h2k.session',
   userFalseFriends: 'h2k.user.falsefriends',
   placement: 'h2k.placement',
+  studyList: 'h2k.studylist', // 탐색에서 '학습 목록에 추가'한 한자(새 한자 선택 1순위)
 };
 export const DEFAULT_SETTINGS = {
   theme: 'transit', newPerDay: 4, reviewCap: 30, meaningLang: 'ko', furigana: 'auto', tts: { voice: 'ja-JP', rate: 1.0 },
 };
-const EMPTY = { cards: {}, log: [], daily: {}, session: null, userFalseFriends: [], placement: null };
+const EMPTY = { cards: {}, log: [], daily: {}, session: null, userFalseFriends: [], placement: null, studyList: [] };
 const LOG_KEEP_MS = 365 * 24 * 3600e3;
 
 export function openStore(backend) {

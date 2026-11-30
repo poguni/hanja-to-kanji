@@ -26,6 +26,26 @@ export function planToday({ cards, now = clockNow(), newPerDay = 4, reviewCap = 
   return { reviews, news, overdue: due.length, catchUp, estimateSec, estimateMin: Math.ceil(estimateSec / 60) };
 }
 
+/**
+ * 새 한자 후보(카드 ID `k:한자:on`, 우선순위 순, PRD F1).
+ * ① 학습 목록에 추가한 한자 → ② 이미 카드가 있는 한자와 음부가 같은 한자 → ③ 나머지.
+ * ②·③ 안에서는 낮은 급수(N5 먼저) → 빈도순. 카드가 이미 있거나 대표 음독이 없는 한자는 뺀다.
+ */
+export function newKanjiCandidates({ kanji, cards, studyList = [] }) {
+  const studied = new Set(Object.keys(cards).filter((id) => id.startsWith('k:')).map((id) => id.split(':')[1]));
+  const knownFams = new Set([...studied].map((c) => kanji[c]?.fam).filter(Boolean));
+  const open = (c) => kanji[c]?.rep && !studied.has(c);
+  const rank = (c) => [-(kanji[c].jlpt ?? 0), kanji[c].freq ?? Infinity];
+  const byRank = (a, b) => {
+    const [ra, rb] = [rank(a), rank(b)];
+    return ra[0] - rb[0] || ra[1] - rb[1] || (a < b ? -1 : 1);
+  };
+  const rest = Object.keys(kanji).filter(open).sort(byRank);
+  const listed = [...new Set(studyList)].filter(open);
+  const fam = rest.filter((c) => knownFams.has(kanji[c].fam));
+  return [...new Set([...listed, ...fam, ...rest])].map((c) => `k:${c}:on`);
+}
+
 /** 복습 → 새 한자 순서의 세션 */
 export function startSession(plan, now = clockNow()) {
   return {
