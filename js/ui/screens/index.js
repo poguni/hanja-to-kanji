@@ -8,6 +8,7 @@ import { todayScreen } from './today.js';
 import { sessionScreen } from './session.js';
 import { settingsScreen } from './settings.js';
 import { placementScreen } from './placement.js';
+import { mapScreen } from './map.js';
 
 function upcoming(titleKey) {
   return () => h('div', { class: 'screen' },
@@ -22,7 +23,7 @@ export const SCREENS = {
   placement: placementScreen,
   explore: upcoming('nav.explore'),
   rules: upcoming('nav.rules'),
-  map: upcoming('nav.map'),
+  map: mapScreen,
   false: upcoming('nav.false'),
   log: upcoming('nav.log'),
   settings: settingsScreen,

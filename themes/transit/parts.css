@@ -45,3 +45,20 @@
   .tp-ko { display: inline; font-size: 14px; }
   .tp-badges { display: flex; gap: var(--space-1); margin-left: auto; }
 }
+
+/* ---- LevelProgress: 급수 노선 (N5 → N1) ---- */
+.level-progress { min-width: 0; }
+.lp-line { list-style: none; margin: 0; padding: 0; position: relative; display: flex; justify-content: space-between; }
+.lp-line::before,
+.lp-line::after { content: ''; position: absolute; left: 11px; top: 10px; height: 8px; border-radius: 4px; }
+.lp-line::before { right: 11px; background: var(--line); }
+.lp-line::after { width: calc((100% - 22px) * var(--lp-passed, 0)); background: var(--text); }
+.lp-stop { position: relative; z-index: 1; width: 22px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.lp-dot {
+  display: block; box-sizing: border-box; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%;
+  background: var(--surface); border: 5px solid var(--line);
+}
+.lp-stop[data-state="done"] .lp-dot { background: var(--text); border-color: var(--text); }
+.lp-stop[data-state="current"] .lp-dot { border-color: var(--text); }
+.lp-name { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.lp-stop[data-state="ahead"] .lp-name { font-weight: 400; color: var(--text-muted); }

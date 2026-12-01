@@ -1,5 +1,5 @@
 // 음운 노선도 테마 전용 부품 (DESIGN 8.2). 네 부품 모두 두 테마가 같은 입력을 받는다.
-// M1에서는 TodayProgress만 구현하고, ExploreView·LevelProgress·Streak는 해당 단계(M3·M2·M5)에서 추가한다.
+// TodayProgress(M1)·LevelProgress(M2-2)를 구현했고, ExploreView·Streak는 해당 단계(M3·M5)에서 추가한다.
 
 import { h, ja } from '../../js/ui/dom.js';
 import { t } from '../../js/ui/i18n.js';
@@ -36,5 +36,23 @@ export function TodayProgress({ reviews, newKanji, etaMin }) {
             h('span', { class: 'tp-ko' }, `${s.kanji.ko} → `, ja(t('progress.unknown'))),
             h('span', { class: 'tp-badges' }, s.kanji.rules.map((r) => ruleBadge(r))))
           : h('span', { class: 'tp-name' }, h('span', { class: 'tp-short' }, s.label), h('span', { class: 'tp-long' }, s.long ?? s.label)));
+    })));
+}
+
+/**
+ * 급수 진행: N5 → N1 가로 노선. 정복한 급수는 꽉 찬 역, 진행 중(일부 정복)은 테두리 역 + 백분율, 남은 급수는 회색 역.
+ * 입력 { levels: [{ level: 'N5', mastered, total }] }
+ */
+export function LevelProgress({ levels }) {
+  const stateOf = (l) => (l.total && l.mastered >= l.total ? 'done' : l.mastered > 0 ? 'current' : 'ahead');
+  const lastStarted = levels.map(stateOf).findLastIndex((s) => s !== 'ahead');
+  const passed = Math.max(lastStarted, 0) / Math.max(levels.length - 1, 1);
+  return h('section', { class: 'level-progress', 'aria-label': t('level.label'), style: `--lp-passed:${passed}` },
+    h('ol', { class: 'lp-line' }, levels.map((l) => {
+      const state = stateOf(l);
+      const pct = l.total ? Math.floor((l.mastered / l.total) * 100) : 0;
+      return h('li', { class: 'lp-stop', 'data-state': state, 'aria-label': t('level.stop', { level: l.level, n: l.mastered, total: l.total, pct }) },
+        h('i', { class: 'lp-dot', 'aria-hidden': 'true' }),
+        h('span', { class: 'lp-name num', 'aria-hidden': 'true' }, state === 'current' ? `${l.level} ${pct}%` : l.level));
     })));
 }

@@ -143,3 +143,70 @@ body:has(.session) { padding-bottom: 0; }
 }
 .placement-known { grid-area: known; font-weight: 700; text-align: right; }
 .placement-acc { grid-area: acc; font-size: 13px; }
+
+/* ---- 정복 지도 ---- */
+.map-top { display: flex; flex-direction: column; gap: var(--space-5); }
+.map-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.map-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: 13px; }
+.map-legend li { display: flex; align-items: center; gap: 6px; }
+.view-toggle-tab[aria-pressed="true"] { background: var(--text); color: var(--surface); font-weight: 700; }
+
+.map-level { padding: 0; }
+.map-summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);
+  min-height: 56px; padding: var(--space-3) 28px; cursor: pointer; list-style: none;
+}
+.map-summary::-webkit-details-marker { display: none; }
+.map-summary::before { content: '▸'; font-size: 14px; }
+.map-level[open] > .map-summary::before { content: '▾'; }
+.map-summary-title { font-weight: 700; font-size: 17px; }
+.map-bar {
+  flex: 1 1 160px; height: 8px; border-radius: 2px; background: var(--line);
+  background-image: linear-gradient(var(--text), var(--text));
+  background-size: calc(var(--done, 0) * 100%) 100%; background-repeat: no-repeat;
+}
+.map-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 4px;
+  padding: 0 28px var(--space-6);
+}
+
+/* 칸 상태: 색 외에 모양으로도 구분 (DESIGN 5장) — 모름 점선 · 학습 중 테두리 · 익숙함 회색 채움 · 졸업 검정 채움 · 최근 틀림 점 */
+.mc {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 44px; height: 44px; padding: 0; border-radius: var(--radius-sm); cursor: pointer;
+  font: inherit; font-family: var(--font-ja); font-size: 20px; line-height: 1;
+  background: var(--surface); color: var(--text-muted); border: 1px dashed var(--line-dim);
+}
+.mc[data-s="learning"] { color: var(--text); border: var(--border-strong) solid var(--text); }
+.mc[data-s="familiar"] { color: var(--text); background: var(--line-dim); border: var(--border-strong) solid var(--line-dim); }
+.mc[data-s="graduated"] { color: var(--surface); background: var(--text); border: var(--border-strong) solid var(--text); }
+.mc[data-wrong]::after {
+  content: ''; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--text);
+}
+.mc[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; box-shadow: 0 0 0 5px var(--text); z-index: 1; }
+.mc-sample { display: inline-block; min-width: 22px; width: 22px; height: 22px; cursor: default; }
+
+.map-one { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.map-one-char { font-size: 56px; font-weight: 700; line-height: 1; }
+.map-one p { margin: 0; }
+.map-one-ko { font-size: 15px; }
+.map-one-rep { font-size: 22px; font-weight: 700; }
+.map-open { display: flex; align-items: center; min-height: 44px; margin-left: auto; font-weight: 700; }
+.map-count { margin: 0; font-weight: 700; }
+.card > .map-message { margin-top: var(--space-3); font-weight: 700; }
+.map-message:empty { display: none; }
+
+@media (max-width: 639px) {
+  .map-summary { padding: var(--space-3) var(--space-5); }
+  .map-grid { padding: 0 var(--space-4) var(--space-5); }
+  .map-tools { flex-direction: column; align-items: flex-start; }
+  /* 스마트폰: 고른 칸이 있을 때만 탭 바 위에 붙는 패널 */
+  .map-panel[data-empty] { display: none; }
+  .map-panel {
+    position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: 5;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet);
+  }
+  .map .screen-body { padding-bottom: 220px; }
+  .map-one-char { font-size: 44px; }
+}
