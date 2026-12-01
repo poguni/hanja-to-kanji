@@ -15,6 +15,8 @@ const NEW_PER_DAY = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const REVIEW_CAPS = [10, 20, 30, 50, 80, 100];
 const TTS_SAMPLE = 'こんにちは';
 const JA_TEXT = /[぀-ヿ㐀-鿿]/;
+// GitHub Pages는 .md를 원문 그대로 보여 주므로, 표가 정리되어 보이는 저장소 화면으로 연결한다
+const ATTRIBUTION_URL = 'https://github.com/poguni/hanja-to-kanji/blob/main/ATTRIBUTION.md';
 
 /** 이름표 + 입력 요소(+ 도움말). label로 감싸 누를 수 있는 높이를 44px 이상으로 */
 const field = (label, control, note = null) => h('label', { class: 'field' },
@@ -39,7 +41,8 @@ function studyCard(storage) {
       field(t('settings.reviewCap'), select(s.reviewCap, caps.map((n) => [n, t('settings.count', { n })]), (v) => set({ reviewCap: Number(v) })), t('settings.reviewCapNote')),
       field(t('settings.order'), select(s.order, [['family', t('settings.orderFamily')], ['level', t('settings.orderLevel')]], (v) => set({ order: v }))),
       field(t('settings.meaning'), select(s.meaningLang, [['ko', t('settings.meaningKo')], ['en', t('settings.meaningEn')], ['both', t('settings.meaningBoth')]], (v) => set({ meaningLang: v }))),
-      field(t('settings.furigana'), select(s.furigana, [['auto', t('settings.furiganaAuto')], ['always', t('settings.furiganaAlways')], ['never', t('settings.furiganaNever')]], (v) => set({ furigana: v })), t('settings.furiganaNote'))));
+      field(t('settings.furigana'), select(s.furigana, [['auto', t('settings.furiganaAuto')], ['always', t('settings.furiganaAlways')], ['never', t('settings.furiganaNever')]], (v) => set({ furigana: v })), t('settings.furiganaNote'))),
+    actions(h('a', { class: 'btn btn-secondary', href: buildHash('placement') }, t('placement.retake'))));
 }
 
 /** 발음 듣기 (PRD F17): 음성·속도·자동 재생. 일본어 음성이 없으면 설치 방법만 */
@@ -190,7 +193,7 @@ function aboutCard() {
     h('p', {}, t('about.license')),
     h('p', { class: 'muted' }, t('about.jlpt')),
     h('p', { class: 'muted' }, t('about.version'), ' ', version),
-    h('ul', { class: 'link-list' }, h('li', {}, h('a', { href: 'ATTRIBUTION.md' }, t('about.more')))));
+    h('ul', { class: 'link-list' }, h('li', {}, h('a', { href: ATTRIBUTION_URL }, t('about.more')))));
 }
 
 // 스마트폰 탭 바의 '더보기'는 이 화면이며, 탭에 없는 주의 어휘·기록으로 가는 길을 둔다

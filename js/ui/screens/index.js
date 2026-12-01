@@ -1,4 +1,4 @@
-// 화면 목록. 아직 만들지 않은 화면은 제목과 "다음 단계에서 열려요" 안내만 보여 준다(구현 계획 M2 이후).
+// 화면 목록. 아직 만들지 않은 화면은 제목과 "다음 단계에서 열려요" 안내만 보여 준다(구현 계획 M2-2 이후).
 
 import { h } from '../dom.js';
 import { t } from '../i18n.js';
@@ -7,6 +7,7 @@ import { devScreen } from './dev.js';
 import { todayScreen } from './today.js';
 import { sessionScreen } from './session.js';
 import { settingsScreen } from './settings.js';
+import { placementScreen } from './placement.js';
 
 function upcoming(titleKey) {
   return () => h('div', { class: 'screen' },
@@ -18,7 +19,7 @@ function upcoming(titleKey) {
 export const SCREENS = {
   today: todayScreen,
   session: sessionScreen,
-  placement: upcoming('placement.title'),
+  placement: placementScreen,
   explore: upcoming('nav.explore'),
   rules: upcoming('nav.rules'),
   map: upcoming('nav.map'),

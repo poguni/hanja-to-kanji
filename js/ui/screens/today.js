@@ -7,11 +7,12 @@ import { now } from '../../core/clock.js';
 import { backupDue } from '../../core/storage.js';
 import { canResume, NEW_SEC, newKanjiCandidates, planToday, REVIEW_SEC } from '../../core/session.js';
 import { studyDay } from '../../core/srs.js';
-import { primaryButton } from '../components/button.js';
+import { primaryButton, secondaryButton } from '../components/button.js';
 import { ruleBadge } from '../components/rule-badge.js';
 import { warnCard } from '../components/warn-card.js';
 import { loadCore } from '../data.js';
 import { screenHead } from './shell.js';
+import { skipPlacement } from './placement.js';
 
 /**
  * 저장된 카드·설정으로 오늘 할 일을 만든다(학습 세션도 이 계획으로 시작).
@@ -72,6 +73,15 @@ function draw(root, data, { parts, storage }) {
       stat(counts.reviews, t('review')), stat(counts.news, t('kanji.new'), true), stat(counts.min, t('today.minutes'))),
   });
 
+  // 첫 실행(진단 기록도 카드도 없음): 수준 진단을 권한다 (PRD F2)
+  const firstRun = storage.read('placement') === null && Object.keys(storage.read('cards')).length === 0;
+  const welcome = firstRun ? h('section', { class: 'card today-welcome' },
+    h('h2', { class: 'card-title' }, t('placement.welcomeTitle')),
+    h('p', {}, t('placement.welcomeBody')),
+    h('div', { class: 'settings-actions' },
+      primaryButton({ label: t('placement.start'), onClick: () => { location.hash = buildHash('placement'); } }),
+      secondaryButton({ label: t('placement.skip'), onClick: () => { skipPlacement(storage); draw(root, data, { parts, storage }); } }))) : null;
+
   const route = h('section', { class: 'card today-route' },
     parts.TodayProgress({ reviews: vm.progress, newKanji, etaMin: counts.min }),
     total > 0
@@ -91,7 +101,7 @@ function draw(root, data, { parts, storage }) {
       : null),
   ];
 
-  root.replaceChildren(head, h('div', { class: 'screen-body' }, h('div', { class: 'col-main' }, route), h('div', { class: 'col-side' }, side)));
+  root.replaceChildren(head, h('div', { class: 'screen-body' }, h('div', { class: 'col-main' }, welcome, route), h('div', { class: 'col-side' }, side)));
 }
 
 export function todayScreen(ctx) {

@@ -126,3 +126,20 @@ body:has(.session) { padding-bottom: 0; }
   .field-input, .field-range { flex-basis: 100%; }
   .settings-actions .btn { flex: 1 1 auto; }
 }
+
+/* ---- 수준 진단 ---- */
+.placement-actions { gap: var(--space-3); }
+.placement-actions .btn-secondary { width: 100%; }
+.placement-rows { list-style: none; margin: var(--space-4) 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.placement-row {
+  display: grid; grid-template-columns: 40px 1fr 88px; grid-template-areas: "level bar known" "level acc acc";
+  align-items: center; gap: var(--space-1) var(--space-3);
+}
+.placement-level { grid-area: level; font-size: 18px; font-weight: 700; }
+.placement-bar {
+  grid-area: bar; height: 10px; border-radius: 2px; background: var(--line);
+  background-image: linear-gradient(var(--text), var(--text));
+  background-size: calc(var(--done, 0) * 100%) 100%; background-repeat: no-repeat;
+}
+.placement-known { grid-area: known; font-weight: 700; text-align: right; }
+.placement-acc { grid-area: acc; font-size: 13px; }

@@ -156,7 +156,7 @@ test('설정 화면: 가로 스크롤 없음, 44px, lang="ja", 데이터 출처�
   await openSettings(page, { cards: CARDS });
   await expect(page.getByText(/KANJIDIC2·JMdict/)).toBeVisible();
   await expect(page.getByText('앱의 급수는 비공식 추정이에요')).toBeVisible();
-  await expect(page.getByRole('link', { name: '출처와 라이선스 전체 보기' })).toHaveAttribute('href', 'ATTRIBUTION.md');
+  await expect(page.getByRole('link', { name: '출처와 라이선스 전체 보기' })).toHaveAttribute('href', /ATTRIBUTION\.md$/);
   await auditPage(page);
   await page.getByRole('button', { name: '초기화하기' }).click();
   await auditPage(page); // 확인 상자
