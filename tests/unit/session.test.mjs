@@ -111,6 +111,8 @@ test('새 한자 후보: 학습 목록 → 아는 한자와 같은 음부 → �
   const cards = { 'k:共:meaning': { stage: 2 } }; // 共을 배우는 중
   const got = newKanjiCandidates({ kanji, cards, studyList: ['浸', '共', '浸'] });
   assert.deepEqual(got, ['k:浸:on', 'k:供:on', 'k:港:on', 'k:一:on', 'k:人:on', 'k:湾:on']);
+  // 설정 '급수 우선': 음부 가족을 건너뛰고 학습 목록 → 급수·빈도순
+  assert.deepEqual(newKanjiCandidates({ kanji, cards, studyList: ['浸'], order: 'level' }), ['k:浸:on', 'k:一:on', 'k:人:on', 'k:供:on', 'k:港:on', 'k:湾:on']);
   // 아무것도 모를 때는 급수·빈도순
   assert.deepEqual(newKanjiCandidates({ kanji, cards: {} }).slice(0, 3), ['k:一:on', 'k:人:on', 'k:供:on']);
 });

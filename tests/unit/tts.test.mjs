@@ -70,3 +70,15 @@ test('음성 목록이 늦게 오면 voiceschanged를 기다리고, 끝내 없�
   assert.equal(none.spoken.length, 0);
   assert.equal(await createTts({ synth: undefined, Utterance }).ready, false); // Web Speech API가 없는 브라우저
 });
+
+test('설정 화면용 일본어 음성 목록, 음성을 바꾸면 refresh로 다시 고른다', async () => {
+  const synth = fakeSynth([V('Kyoko', 'ja-JP', true), V('Otoya', 'ja-JP'), V('Samantha', 'en-US')]);
+  let voice = 'ja-JP';
+  const tts = createTts({ synth, Utterance, getSettings: () => ({ voice }) });
+  await tts.ready;
+  assert.deepEqual(tts.voices(), [{ id: 'Kyoko', name: 'Kyoko' }, { id: 'Otoya', name: 'Otoya' }]);
+  assert.equal(tts.voiceName(), 'Kyoko');
+  voice = 'Otoya';
+  tts.refresh();
+  assert.equal(tts.voiceName(), 'Otoya');
+});

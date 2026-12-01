@@ -4,6 +4,7 @@ import { h, ja } from '../dom.js';
 import { t } from '../i18n.js';
 import { buildHash } from '../router.js';
 import { now } from '../../core/clock.js';
+import { backupDue } from '../../core/storage.js';
 import { canResume, NEW_SEC, newKanjiCandidates, planToday, REVIEW_SEC } from '../../core/session.js';
 import { studyDay } from '../../core/srs.js';
 import { primaryButton } from '../components/button.js';
@@ -23,7 +24,7 @@ export function todayPlan({ kanji }, storage, at = now()) {
   const learned = saved?.day === studyDay(at) ? saved.items.filter((i) => i.kind === 'new' && !i.retry).length : 0;
   const plan = planToday({
     cards, now: at, newPerDay: Math.max(0, settings.newPerDay - learned), reviewCap: settings.reviewCap,
-    newCandidates: newKanjiCandidates({ kanji, cards, studyList: storage.read('studyList') }),
+    newCandidates: newKanjiCandidates({ kanji, cards, studyList: storage.read('studyList'), order: settings.order }),
   });
   return { plan, reviewCap: settings.reviewCap };
 }
@@ -85,7 +86,9 @@ function draw(root, data, { parts, storage }) {
         ja(k.char, { class: 'today-new-char' }),
         h('span', { class: 'today-new-ko' }, k.ko),
         h('span', { class: 'today-new-badges' }, k.rules.map((r) => ruleBadge(r))))))) : null,
-    h('div', { class: 'today-notices' }), // 7일 백업 알림 자리 (M1-6)
+    h('div', { class: 'today-notices' }, backupDue(storage) // 마지막 내보내기 후 7일 (PRD F18)
+      ? warnCard({ title: t('backup.dueTitle'), body: t('backup.dueBody'), action: { label: t('backup.dueAction'), href: buildHash('settings') } })
+      : null),
   ];
 
   root.replaceChildren(head, h('div', { class: 'screen-body' }, h('div', { class: 'col-main' }, route), h('div', { class: 'col-side' }, side)));

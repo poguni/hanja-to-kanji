@@ -15,12 +15,16 @@ export const KEYS = {
   userFalseFriends: 'h2k.user.falsefriends',
   placement: 'h2k.placement',
   studyList: 'h2k.studylist', // 탐색에서 '학습 목록에 추가'한 한자(새 한자 선택 1순위)
+  backup: 'h2k.backup', // { lastExport }: 7일 백업 알림
 };
 export const DEFAULT_SETTINGS = {
-  theme: 'transit', newPerDay: 4, reviewCap: 30, meaningLang: 'ko', furigana: 'auto', tts: { voice: 'ja-JP', rate: 1.0, autoPlay: false },
+  theme: 'transit', newPerDay: 4, reviewCap: 30, order: 'family', meaningLang: 'ko', furigana: 'auto', tts: { voice: 'ja-JP', rate: 1.0, autoPlay: false },
 };
-const EMPTY = { cards: {}, log: [], daily: {}, session: null, userFalseFriends: [], placement: null, studyList: [] };
+const EMPTY = { cards: {}, log: [], daily: {}, session: null, userFalseFriends: [], placement: null, studyList: [], backup: {} };
 const LOG_KEEP_MS = 365 * 24 * 3600e3;
+const BACKUP_EVERY_MS = 7 * 24 * 3600e3;
+// 학습 기록(초기화 대상). 설정은 남긴다
+const RECORDS = ['cards', 'log', 'daily', 'session', 'userFalseFriends', 'placement', 'studyList', 'backup'];
 
 export function openStore(backend) {
   if (backend.getItem(KEYS.version) === null) backend.setItem(KEYS.version, String(SCHEMA));
@@ -28,7 +32,7 @@ export function openStore(backend) {
     read(name) {
       const raw = backend.getItem(KEYS[name]);
       const value = raw === null ? structuredClone(EMPTY[name] ?? null) : JSON.parse(raw);
-      return name === 'settings' ? { ...DEFAULT_SETTINGS, ...value } : value;
+      return name === 'settings' ? { ...DEFAULT_SETTINGS, ...value, tts: { ...DEFAULT_SETTINGS.tts, ...value?.tts } } : value;
     },
     write(name, value) {
       backend.setItem(KEYS[name], JSON.stringify(value));
@@ -52,6 +56,7 @@ export function exportData(store, { now = clockNow(), dataVersion }) {
     log: store.read('log'),
     daily: store.read('daily'),
     userFalseFriends: store.read('userFalseFriends'),
+    studyList: store.read('studyList'),
   };
 }
 
@@ -73,8 +78,9 @@ const lastTime = (card) => (card?.last ? Date.parse(card.last) : -Infinity);
 
 /** 덮어쓰기(replace) 또는 병합(merge: 같은 카드는 더 최근에 학습한 쪽, 설정은 지금 것 유지) */
 export function importData(store, obj, mode) {
+  store.remove('session'); // 진행 중인 세션은 가져온 카드와 맞지 않을 수 있다
   if (mode === 'replace') {
-    for (const name of ['settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends']) store.write(name, obj[name] ?? EMPTY[name]);
+    for (const name of ['settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends', 'studyList']) store.write(name, obj[name] ?? EMPTY[name]);
     return;
   }
   const cards = { ...store.read('cards') };
@@ -99,6 +105,21 @@ export function importData(store, obj, mode) {
   const ff = new Map(store.read('userFalseFriends').map((f) => [f.w, f]));
   for (const f of obj.userFalseFriends ?? []) if (!ff.has(f.w)) ff.set(f.w, f);
   store.write('userFalseFriends', [...ff.values()]);
+  store.write('studyList', [...new Set([...store.read('studyList'), ...(obj.studyList ?? [])])]);
+}
+
+/** 학습 기록 초기화: 카드·기록·통계·세션 등을 지우고 설정만 남긴다 */
+export function resetRecords(store) {
+  for (const name of RECORDS) store.remove(name);
+}
+
+/**
+ * 백업 알림(PRD F18): 마지막 내보내기(없으면 첫 학습일)부터 7일이 지났으면 true.
+ * 아직 학습한 적이 없으면 알리지 않는다.
+ */
+export function backupDue(store, now = clockNow()) {
+  const since = store.read('backup').lastExport ?? Object.keys(store.read('daily')).sort()[0]?.concat('T00:00:00');
+  return Boolean(since) && now.getTime() - Date.parse(since) >= BACKUP_EVERY_MS;
 }
 
 /** 1년 지난 응답 기록을 지우고, 그날 요약이 없으면 기록으로 만든다 */

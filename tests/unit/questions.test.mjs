@@ -84,3 +84,13 @@ test('추천 단어: 모르는 한자가 오늘 한자 하나뿐인 단어가 �
   assert.deepEqual(recommendWords({ char: '港', words: ws, kanji: k, known: new Set(['空']) }), ['空港', '港湾']);
   assert.deepEqual(recommendWords({ char: '港', words: ws, kanji: k, known: new Set(['漁']), exclude: new Set(['空港']), limit: 1 }), ['漁港']);
 });
+
+test('뜻 표기 설정: 영어 우선·병기는 보기와 정답이 모두 같은 표기, 영어에는 한국어 직역 오답을 넣지 않는다', () => {
+  const en = buildQuestion('w:学校:meaning', createQuizData({ kanji, rules, words, falseFriends, meaningLang: 'en' }));
+  assert.equal(en.choices[en.answer].text, words['学校'].en[0]);
+  const both = buildQuestion('w:学校:meaning', createQuizData({ kanji, rules, words, falseFriends, meaningLang: 'both' }));
+  assert.equal(both.choices[both.answer].text, `학교 (${words['学校'].en[0]})`);
+  assert.equal(kanjiMeaning(kanji['港'], 'both'), '물 갈라질 항 (harbor)');
+  const ff = buildQuestion('w:勉強:meaning', createQuizData({ kanji, rules, words, falseFriends, meaningLang: 'en' }));
+  assert.ok(!ff.choices.some((c) => c.wrongType === 'falsefriend'));
+});

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compactLog, DEFAULT_SETTINGS, exportData, importData, KEYS, openStore, previewImport, SCHEMA } from '../../js/core/storage.js';
+import { backupDue, compactLog, DEFAULT_SETTINGS, exportData, importData, KEYS, openStore, previewImport, resetRecords, SCHEMA } from '../../js/core/storage.js';
 
 const T0 = new Date(2026, 10, 30, 8, 0, 0);
 
@@ -25,6 +25,7 @@ function sampleStore() {
   store.write('log', [{ t: '2026-11-30T07:41:12+09:00', card: 'w:空港:read', ok: true, ms: 4210, hint: false, rules: ['fin_ng_u'], wrongType: null, fast: false, unk: false }]);
   store.write('daily', { '2026-11-30': { reviews: 18, new: 4, correct: 15, minutes: 7 } });
   store.write('placement', { takenAt: '2026-11-30', levels: { N5: 0.97 } });
+  store.write('studyList', ['港']);
   return store;
 }
 
@@ -45,6 +46,8 @@ test('없는 값은 기본값, 설정은 기본 설정과 합쳐 읽는다', () 
   store.write('settings', { newPerDay: 2 });
   assert.equal(store.read('settings').newPerDay, 2);
   assert.equal(store.read('settings').reviewCap, 30);
+  store.write('settings', { tts: { rate: 0.9 } }); // 발음 설정도 빠진 값은 기본값
+  assert.deepEqual(store.read('settings').tts, { voice: 'ja-JP', rate: 0.9, autoPlay: false });
 });
 
 test('내보내기 JSON은 PRD 9.2 구조', () => {
@@ -53,7 +56,7 @@ test('내보내기 JSON은 PRD 9.2 구조', () => {
   assert.equal(out.schema, SCHEMA);
   assert.equal(out.dataVersion, '2026.11');
   assert.equal(Date.parse(out.exportedAt), T0.getTime());
-  assert.deepEqual(Object.keys(out), ['app', 'schema', 'exportedAt', 'dataVersion', 'settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends']);
+  assert.deepEqual(Object.keys(out), ['app', 'schema', 'exportedAt', 'dataVersion', 'settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends', 'studyList']);
 });
 
 test('내보내기 → 새 저장소에 가져오기(덮어쓰기) 왕복 후 같음', () => {
@@ -89,6 +92,38 @@ test('병합: 같은 카드는 더 최근 기록, 기록·일별 요약은 합�
   assert.equal(store.read('log').length, 2); // 같은 기록은 한 번만
   assert.deepEqual(Object.keys(store.read('daily')).sort(), ['2026-11-30', '2026-12-01']);
   assert.equal(store.read('settings').newPerDay, 6);
+});
+
+test('가져오면 진행 중인 세션은 지우고, 병합하면 학습 목록도 합친다', () => {
+  const store = sampleStore();
+  store.write('session', { day: '2026-11-30', items: [], pos: 0 });
+  const incoming = exportData(sampleStore(), { now: T0, dataVersion: '2026.11' });
+  incoming.studyList = ['港', '川'];
+  importData(store, incoming, 'merge');
+  assert.equal(store.read('session'), null);
+  assert.deepEqual(store.read('studyList'), ['港', '川']);
+});
+
+test('초기화는 학습 기록만 지우고 설정은 남긴다', () => {
+  const store = sampleStore();
+  store.write('backup', { lastExport: '2026-11-30T08:00:00+09:00' });
+  resetRecords(store);
+  assert.deepEqual(store.read('cards'), {});
+  assert.deepEqual(store.read('daily'), {});
+  assert.deepEqual(store.read('backup'), {});
+  assert.equal(store.read('placement'), null);
+  assert.equal(store.read('settings').newPerDay, 6);
+});
+
+test('백업 알림: 마지막 내보내기(없으면 첫 학습일)부터 7일이 지나면', () => {
+  const store = openStore(memoryBackend());
+  assert.equal(backupDue(store, T0), false); // 학습 기록이 없으면 알리지 않음
+  store.write('daily', { '2026-11-25': { reviews: 1, new: 0, correct: 1, minutes: 1 } });
+  assert.equal(backupDue(store, T0), false); // 첫 학습 5일 뒤
+  assert.equal(backupDue(store, new Date(2026, 11, 2, 0, 0)), true); // 첫 학습 7일 뒤
+  store.write('backup', { lastExport: '2026-11-30T08:00:00+09:00' });
+  assert.equal(backupDue(store, new Date(2026, 11, 7, 7, 59)), false);
+  assert.equal(backupDue(store, new Date(2026, 11, 8, 9, 0)), true); // 내보내기 8일 뒤
 });
 
 test('1년 지난 응답 기록은 일별 요약으로 압축', () => {

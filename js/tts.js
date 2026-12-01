@@ -14,9 +14,11 @@ export function speechText(text, { kanji = {}, words = {} } = {}) {
   return toHiragana(text);
 }
 
+const japanese = (voices) => voices.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith('ja'));
+
 /** 일본어 음성 고르기: 설정의 음성(이름·URI)이 있으면 그것, 없으면 기기 음성 → 첫 일본어 음성 */
 export function pickVoice(voices, preferred = null) {
-  const ja = voices.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith('ja'));
+  const ja = japanese(voices);
   return ja.find((v) => v.voiceURI === preferred || v.name === preferred)
     ?? ja.find((v) => v.localService)
     ?? ja[0]
@@ -53,6 +55,10 @@ export function createTts({ synth = globalThis.speechSynthesis, Utterance = glob
     ready,
     available: () => Boolean(voice),
     voiceName: () => voice?.name ?? null,
+    /** 고를 수 있는 일본어 음성 [{ id(voiceURI), name }] (설정 화면) */
+    voices: () => (synth && Utterance ? japanese(synth.getVoices()).map((v) => ({ id: v.voiceURI, name: v.name })) : []),
+    /** 설정에서 음성을 바꾼 뒤 다시 고른다 */
+    refresh,
     /** 읽기 시작하면 true. 이전 소리는 끊는다 */
     speak(text) {
       if (!voice || !text) return false;

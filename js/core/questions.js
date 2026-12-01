@@ -24,19 +24,22 @@ export function canReadQuiz(word) {
   return Boolean(word?.seg?.length) && !KATAKANA.test(word.r);
 }
 
-/** 한자의 한국어 뜻: '배울 학' */
-export const kanjiMeaning = (k) => `${k.hun[0] ?? ''} ${k.ko[0]}`.trim();
-export const wordMeaning = (w) => w.ko ?? w.en[0];
+// 뜻 표기(설정 meaningLang): ko 한국어 우선 · en 영어 우선 · both 병기 '항구 항 (harbor)'
+const pickMeaning = (ko, en, lang) => (lang === 'en' ? en ?? ko : lang === 'both' && ko && en ? `${ko} (${en})` : ko ?? en);
+
+/** 한자의 뜻: '배울 학' */
+export const kanjiMeaning = (k, lang = 'ko') => pickMeaning(`${k.hun[0] ?? ''} ${k.ko[0]}`.trim(), k.en?.[0], lang);
+export const wordMeaning = (w, lang = 'ko') => pickMeaning(w.ko, w.en?.[0], lang);
 
 /** 세션마다 한 번 만드는 문제 재료 */
-export function createQuizData({ kanji, rules, words, falseFriends = [] }) {
+export function createQuizData({ kanji, rules, words, falseFriends = [], meaningLang = 'ko' }) {
   const cache = new Map();
   const memo = (key, make) => {
     if (!cache.has(key)) cache.set(key, make());
     return cache.get(key);
   };
   return {
-    kanji, rules, words,
+    kanji, rules, words, meaningLang,
     koIndex: buildKoIndex(kanji),
     falseFriends: new Map(falseFriends.map((f) => [f.w, f])),
     kanjiOfLevel: (jlpt) => memo(`k${jlpt}`, () => Object.values(kanji).filter((k) => k.jlpt === jlpt && k.rep)),
@@ -67,8 +70,8 @@ export function buildQuestion(card, qd, seed = seedOf(card)) {
       const fillers = qd.kanjiOfLevel(k.jlpt).map((x) => x.rep);
       return { ...base, mode: 'reading', ...readingChoices({ answer: k.rep, segs, alts: k.on.map(toHiragana), kanji, koIndex: qd.koIndex, fillers, rand }) };
     }
-    const pool = qd.kanjiOfLevel(k.jlpt).filter((x) => x !== k).map(kanjiMeaning);
-    return { ...base, mode: 'meaning', ...meaningChoices({ answer: kanjiMeaning(k), pool, rand }) };
+    const pool = qd.kanjiOfLevel(k.jlpt).filter((x) => x !== k).map((x) => kanjiMeaning(x, qd.meaningLang));
+    return { ...base, mode: 'meaning', ...meaningChoices({ answer: kanjiMeaning(k, qd.meaningLang), pool, rand }) };
   }
 
   const w = qd.words[key];
@@ -79,9 +82,10 @@ export function buildQuestion(card, qd, seed = seedOf(card)) {
     const fillers = qd.wordsOfLevel(w.jlpt).filter((x) => x !== w && canReadQuiz(x)).map((x) => x.r);
     return { ...base, mode: 'reading', ...readingChoices({ answer: w.r, segs: w.seg, alts: w.alt, kanji, koIndex: qd.koIndex, fillers, rand }) };
   }
-  const pool = qd.wordsOfLevel(w.jlpt).filter((x) => x !== w && x.pos[0] === w.pos[0]).map(wordMeaning);
-  const falseMeaning = qd.falseFriends.get(key)?.koFalse ?? null;
-  return { ...base, mode: 'meaning', ...meaningChoices({ answer: wordMeaning(w), pool, falseMeaning, rand }) };
+  const pool = qd.wordsOfLevel(w.jlpt).filter((x) => x !== w && x.pos[0] === w.pos[0]).map((x) => wordMeaning(x, qd.meaningLang));
+  // 한국어 직역 오답은 한국어 뜻만 보일 때 넣는다(영어·병기에서는 그 보기만 모양이 달라 티가 나므로)
+  const falseMeaning = qd.meaningLang === 'ko' ? qd.falseFriends.get(key)?.koFalse ?? null : null;
+  return { ...base, mode: 'meaning', ...meaningChoices({ answer: wordMeaning(w, qd.meaningLang), pool, falseMeaning, rand }) };
 }
 
 const VOICED = 'がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ';

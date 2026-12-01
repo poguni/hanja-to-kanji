@@ -36,7 +36,8 @@ export function sessionScreen({ storage, tts }) {
 
 function run(root, data, storage, tts) {
   const { kanji, rules, words, families } = data;
-  const qd = createQuizData(data);
+  const { meaningLang } = storage.read('settings');
+  const qd = createQuizData({ ...data, meaningLang });
   const rulesOf = (ids) => ids.map((id) => ({ id, ...rules[id] }));
   const say = (text) => tts?.speak(speechText(text, { kanji, words }));
 
@@ -130,7 +131,7 @@ function run(root, data, storage, tts) {
     return infoBoard({
       kanji: { char, ko: k.ko[0], hun: k.hun[0], rep: k.rep, kun: k.kun[0]?.replace(/[.-]/g, ''), jlpt: k.jlpt },
       rules: rulesOf(k.rules).map((rule) => ({ rule, example: [`${k.ko[0]} → `, ja(k.rep)] })),
-      words: added.map((w) => ({ w, r: words[w].r, ko: wordMeaning(words[w]) })),
+      words: added.map((w) => ({ w, r: words[w].r, ko: wordMeaning(words[w], meaningLang) })),
       family: fam ? { char: fam, ko: kanji[fam].ko[0], rep: kanji[fam].rep } : null,
       onSpeak: () => say(char),
     });
