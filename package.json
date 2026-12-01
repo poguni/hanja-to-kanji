@@ -8,6 +8,7 @@
     "serve": "python tools/serve.py 8000",
     "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
     "test:e2e": "playwright test",
+    "test:deploy": "playwright test -c playwright.deploy.config.js",
     "check": "node tools/check_strings.mjs && node tools/check_tokens.mjs"
   },
   "engines": {

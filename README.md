@@ -42,6 +42,21 @@ ES 모듈을 쓰므로 파일을 직접 열지 말고 로컬 서버로 엽니다
 npm run serve                   # http://localhost:8000
 ```
 
+## 배포 (GitHub Pages)
+
+빌드 과정 없이 저장소 그대로 배포합니다. `.nojekyll` 파일이 있어 GitHub가 파일을 가공하지 않습니다.
+
+1. GitHub 저장소 → **Settings** → **Pages**
+2. **Build and deployment**의 Source를 **Deploy from a branch**로 고릅니다.
+3. Branch를 **main**, 폴더를 **/ (root)**로 고르고 **Save**를 누릅니다.
+4. 1~2분 뒤 `https://<계정>.github.io/<저장소>/`에서 열립니다. 이후에는 main에 push할 때마다 다시 배포됩니다.
+
+배포 주소 점검(빠진 파일, 압축, 4G에서 첫 화면 3초, 학습 한 문제):
+
+```powershell
+$env:BASE_URL='https://poguni.github.io/hanja-to-kanji/'; npm run test:deploy
+```
+
 ## 테스트
 
 | 명령 | 대상 |
@@ -49,6 +64,7 @@ npm run serve                   # http://localhost:8000
 | `python -m pytest tests/py` | 데이터 파이프라인 (가상 환경 활성화 후) |
 | `npm run test:unit` | `js/core/` 순수 로직 (node --test) |
 | `npm run test:e2e` | 화면 E2E (Playwright, 너비 1440·390·360px) |
+| `npm run test:deploy` | 배포 주소 점검 (`BASE_URL` 필요, 위 '배포' 참고) |
 
 ## 폴더
 
