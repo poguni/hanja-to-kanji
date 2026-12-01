@@ -20,6 +20,9 @@
   border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit; cursor: pointer;
 }
 
+/* 일본어 음성이 없으면(또는 찾는 중이면) 발음 듣기 버튼을 숨긴다 (PRD F17) */
+html:not([data-tts="on"]) .tts-btn { display: none; }
+
 /* ---- 보기 전환 ---- */
 .view-toggle { display: inline-flex; padding: var(--space-1); background: var(--bg); border-radius: 10px; }
 .view-toggle-tab {

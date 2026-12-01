@@ -92,6 +92,10 @@
   "board.words": "이 역에서 출발하는 단어",
   "board.family": "같은 음부 가족",
   "tts.listen": "{text} 발음 듣기",
+  "tts.checking": "일본어 음성을 찾는 중이에요.",
+  "tts.voice": "일본어 음성: {name}",
+  "tts.missing": "이 기기에는 일본어 음성이 없어서 발음 듣기 버튼을 숨겼어요.",
+  "tts.howto": "기기에 일본어 음성을 설치한 뒤 앱을 다시 열어 주세요. iPhone·iPad: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 일본어. Android·PC: 기기 설정의 '텍스트 음성 변환(TTS)'에서 일본어 음성 데이터를 설치해요.",
   "rule.ref": "참고 규칙",
 
   "sheet.open": "정보 열기",
@@ -107,6 +111,7 @@
 
   "screen.soon": "이 화면은 다음 단계에서 열려요.",
   "settings.more": "다른 메뉴",
+  "settings.tts": "발음 듣기",
   "placement.title": "수준 진단",
 
   "dev.title": "부품 모음",

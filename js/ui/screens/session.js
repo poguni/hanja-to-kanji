@@ -15,6 +15,8 @@ import { primaryButton, secondaryButton } from '../components/button.js';
 import { quizChoices } from '../components/quiz-choices.js';
 import { ruleBadge } from '../components/rule-badge.js';
 import { infoBoard } from '../components/info-board.js';
+import { ttsButton } from '../components/tts-button.js';
+import { speechText } from '../../tts.js';
 import { loadCore, loadData } from '../data.js';
 import { todayPlan } from './today.js';
 
@@ -24,18 +26,19 @@ const RECOMMEND = 2; // 새 한자 하나에 넣는 추천 단어 수 (PRD F8: 1
 const badges = (rules) => h('span', { class: 'quiz-badges' }, rules.map((r) => ruleBadge(r)));
 const pageTitle = () => h('h1', { class: 'visually-hidden' }, t('today.title'));
 
-export function sessionScreen({ storage }) {
+export function sessionScreen({ storage, tts }) {
   const root = h('div', { class: 'screen session' }, pageTitle(), h('p', { class: 'muted', role: 'status' }, t('app.loading')));
   Promise.all([loadCore(), loadData('words'), loadData('families'), loadData('falsefriends')]).then(
-    ([core, { w: words }, { f: families }, { f: falseFriends }]) => run(root, { ...core, words, families, falseFriends }, storage),
+    ([core, { w: words }, { f: families }, { f: falseFriends }]) => run(root, { ...core, words, families, falseFriends }, storage, tts),
     () => root.replaceChildren(pageTitle(), h('p', { role: 'alert' }, t('app.loadError'))));
   return root;
 }
 
-function run(root, data, storage) {
+function run(root, data, storage, tts) {
   const { kanji, rules, words, families } = data;
   const qd = createQuizData(data);
   const rulesOf = (ids) => ids.map((id) => ({ id, ...rules[id] }));
+  const say = (text) => tts?.speak(speechText(text, { kanji, words }));
 
   let state = storage.read('session');
   if (!canResume(state)) {
@@ -43,8 +46,9 @@ function run(root, data, storage) {
     storage.write('session', state);
   }
 
-  // 키보드: 보기 1~4. Enter는 포커스를 받은 주 버튼이 처리한다.
+  // 키보드: 보기 1~4, 답한 뒤 Space는 발음 듣기. Enter는 포커스를 받은 주 버튼이 처리한다.
   let onDigit = null;
+  let onSpace = null;
   const onKey = (e) => {
     if (!root.isConnected) {
       document.removeEventListener('keydown', onKey);
@@ -54,12 +58,16 @@ function run(root, data, storage) {
     if (onDigit && /^[1-4]$/.test(e.key)) {
       e.preventDefault();
       onDigit(Number(e.key) - 1);
+    } else if (onSpace && e.key === ' ') {
+      e.preventDefault(); // 포커스된 '다음' 버튼이 눌리지 않게
+      onSpace();
     }
   };
   document.addEventListener('keydown', onKey);
 
   const paint = (...children) => {
     onDigit = null;
+    onSpace = null;
     root.replaceChildren(pageTitle(), ...children.filter(Boolean));
   };
   const focusMain = () => root.querySelector('.btn-primary')?.focus({ preventScroll: true });
@@ -111,7 +119,8 @@ function run(root, data, storage) {
           mixed(t('quiz.exception', { rule: r.name })), r.alt ? [' ', mixed(t('quiz.exceptionAlt', { alt: r.alt }))] : null))))),
       h('p', { class: 'explain-result' },
         ja(q.text, { class: 'explain-word' }), ' ', ja(reading ?? ''),
-        q.mode === 'meaning' ? [' · ', h('b', {}, q.choices[q.answer].text)] : null));
+        q.mode === 'meaning' ? [' · ', h('b', {}, q.choices[q.answer].text)] : null,
+        ttsButton({ text: q.text, onClick: () => say(q.text) })));
   }
 
   /** 새 한자의 정보판: 음독·훈독·뜻·음부 가족·추가한 단어 */
@@ -123,6 +132,7 @@ function run(root, data, storage) {
       rules: rulesOf(k.rules).map((rule) => ({ rule, example: [`${k.ko[0]} → `, ja(k.rep)] })),
       words: added.map((w) => ({ w, r: words[w].r, ko: wordMeaning(words[w]) })),
       family: fam ? { char: fam, ko: kanji[fam].ko[0], rep: kanji[fam].rep } : null,
+      onSpeak: () => say(char),
     });
   }
 
@@ -219,6 +229,8 @@ function run(root, data, storage) {
         added.length ? h('p', { class: 'session-lead' }, t('quiz.wordsAdded', { n: added.length })) : null,
         h('div', { class: 'session-actions' }, primaryButton({ label: t('quiz.next'), onClick: show })));
       focusMain();
+      onSpace = () => say(q.text);
+      if (storage.read('settings').tts?.autoPlay) say(q.text); // 정답 공개 후 자동 재생(설정)
     }
 
     draw();

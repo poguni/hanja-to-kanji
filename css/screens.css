@@ -81,7 +81,8 @@ body:has(.session) { padding-bottom: 0; }
   flex-basis: 100%; margin: 0; padding: 6px 10px; border: var(--border-strong) solid var(--warn-line);
   border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn-text); font-size: 13px;
 }
-.explain-result { margin: var(--space-3) 0 0; font-size: 16px; }
+.explain-result { margin: var(--space-3) 0 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.explain-result .tts-btn { margin-left: auto; }
 .explain-word { font-size: 20px; font-weight: 700; }
 
 .session-result dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--space-3) var(--space-5); }

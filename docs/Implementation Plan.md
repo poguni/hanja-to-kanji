@@ -105,7 +105,7 @@ Hanja to Kanji/
 │  │  ├─ i18n.js                 t('today.title') — 없는 키는 개발 모드에서 오류
 │  │  ├─ components/             button, quiz-choices, info-board, sheet, tabbar, search-box, warn-card, tts-button
 │  │  └─ screens/                today, session, explore, rules, map, falsefriends, log, settings, placement
-│  └─ tts.js                     Web Speech API 래퍼
+│  └─ tts.js                     Web Speech API 래퍼 (일본어 음성 고르기, 가나로 읽기)
 ├─ data/                         kanji.json, words.json, rules.json, families.json, falsefriends.json, sentences.json
 ├─ tools/
 │  ├─ fetch_sources.py           원본 내려받기(URL·버전 고정, 체크섬 기록)
@@ -466,10 +466,22 @@ Hanja to Kanji/
 | `tts.js` | ja-JP 음성 탐색(`voiceschanged` 대기), 가나 표기로 읽기, 속도 0.7~1.2, 정답 후 자동 재생 옵션, Space 키 |
 | 없음 처리 | 일본어 음성이 없으면 버튼 숨김 + 설정 화면 안내 |
 
+**구현하며 정한 것 (2026-12-01)**
+- `js/tts.js`
+  - `speechText`: 한자 한 글자는 대표 음독, 데이터에 있는 단어는 읽기, 가타카나는 히라가나로 바꿔 넘깁니다.
+  - `pickVoice`: 설정한 음성 → 기기 안의 음성 → 첫 일본어 음성 순으로 고릅니다. `ja_JP` 표기도 일본어로 봅니다.
+  - `createTts`: 음성 목록이 늦게 오는 브라우저를 위해 `voiceschanged`를 최대 2초 기다립니다.
+- **버튼 숨김**: 일본어 음성이 있을 때만 `<html data-tts="on">`을 붙이고, CSS가 그 밖의 경우 `.tts-btn`을 모두 숨깁니다. 앞으로 생길 버튼도 따로 처리할 필요가 없습니다.
+- **어디서 듣나**
+  - 해설의 읽기 옆 버튼, 새 한자 정보판 버튼, 답한 뒤 Space 키
+  - Space는 포커스된 '다음 역으로' 버튼이 눌리지 않게 막습니다.
+- **자동 재생**: 설정 `tts.autoPlay`(기본 끔)가 켜져 있으면 답을 공개하자마자 읽습니다. 속도·음성·자동 재생을 바꾸는 화면은 M1-6 설정에서 만듭니다.
+- **설정 화면 안내**: 찾은 음성 이름을 보여 주고, 없으면 설치 방법(iPhone·iPad, Android·PC)을 안내합니다.
+
 **검증 기준**
-- [ ] node 테스트: 한자 단독 음독은 가나 문자열로 넘어감
-- [ ] E2E: 음성 목록을 비운 상태에서 TTS 버튼이 사라짐
-- [ ] 수동: Chrome(PC), Chrome(Android), Safari(iOS)에서 재생 확인
+- [x] node 테스트: 한자 단독 음독은 가나 문자열로 넘어감 (港 → こう)
+- [x] E2E: 음성 목록을 비운 상태(또는 일본어 음성 없음)에서 TTS 버튼이 사라짐
+- [ ] 수동: Chrome(PC), Chrome(Android), Safari(iOS)에서 재생 확인 — 사용자 확인 대기
 
 **커밋**: `feat: 일본어 발음 듣기(TTS) 구현`
 

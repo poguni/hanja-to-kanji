@@ -16,6 +16,7 @@ import { warnCard } from '../components/warn-card.js';
 import { sheet } from '../components/sheet.js';
 import { searchBox } from '../components/search-box.js';
 import { screenHead } from './shell.js';
+import { speechText } from '../../tts.js';
 
 const load = (name) => fetch(`data/${name}.json`).then((r) => r.json());
 const card = (title, ...children) => h('section', { class: 'card' }, h('h2', { class: 'card-title' }, title), children);
@@ -27,7 +28,7 @@ function toggleDemo() {
   return box;
 }
 
-export function devScreen({ parts }) {
+export function devScreen({ parts, tts }) {
   const body = h('div', { class: 'screen-body' }, h('p', { class: 'muted' }, t('app.loading')));
   Promise.all([load('kanji'), load('rules'), load('words'), load('families')]).then(([{ k: kanji }, { r: rules }, { w: words }, { f: families }]) => {
     const rulesOf = (c) => kanji[c].rules.map((id) => ({ id, ...rules[id] }));
@@ -67,6 +68,7 @@ export function devScreen({ parts }) {
           rules: rulesOf('港').filter((r) => r.badge).map((rule) => ({ rule, example: reading('港') })),
           words: startWords,
           family: famChar ? { char: famChar, ko: kanji[famChar].ko[0], rep: kanji[famChar].rep } : null,
+          onSpeak: () => tts?.speak(speechText('港', { kanji })),
         }),
         warnCard({
           rule: rules.fin_b_u,
