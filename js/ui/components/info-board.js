@@ -4,10 +4,11 @@ import { h, ja, mixed } from '../dom.js';
 import { t } from '../i18n.js';
 import { ruleBadge } from './rule-badge.js';
 import { ttsButton } from './tts-button.js';
+import { buildHash } from '../router.js';
 
 /**
  * kanji: { char, ko, hun, rep, kun, jlpt }
- * rules: [{ rule(rules.json 항목), example: '항 → こう' }]
+ * rules: [{ rule(rules.json 항목, id가 있으면 규칙 카드로 링크), example: '항 → こう' }]
  * words: [{ w, r, ko }], family: { char, ko, rep } | null
  */
 export function infoBoard({ kanji, rules = [], words = [], family = null, onSpeak }) {
@@ -24,7 +25,9 @@ export function infoBoard({ kanji, rules = [], words = [], family = null, onSpea
           kanji.kun ? [`${t('board.kun')} `, ja(kanji.kun)] : null,
           kanji.jlpt ? h('span', { class: 'num' }, ` · N${kanji.jlpt}`) : null))),
     rules.length ? h('ul', { class: 'board-rules' }, rules.map(({ rule, example }) => h('li', {},
-      ruleBadge(rule), h('span', {}, mixed(rule.name)), h('span', { class: 'board-example' }, example)))) : null,
+      ruleBadge(rule),
+      rule.id ? h('a', { class: 'board-rule-link', href: buildHash('rules', [rule.id]) }, mixed(rule.name)) : h('span', {}, mixed(rule.name)),
+      h('span', { class: 'board-example' }, example)))) : null,
     words.length ? h('div', { class: 'board-words' },
       h('span', { class: 'board-label' }, t('board.words')),
       h('dl', {}, words.map((w) => [

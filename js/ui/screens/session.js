@@ -1,14 +1,16 @@
 // 학습 세션 (PRD F1·F3·F7): 복습 → 새 한자 → 마무리 요약.
 // 새 한자 흐름: 한자·한국 한자음·규칙 → 읽기 추측 → 정답·음독·훈독·뜻·음부 가족·추천 단어 추가.
 // 응답마다 카드·기록·일별 요약·세션 상태를 바로 저장해, 앱을 닫았다 열어도 같은 문제부터 이어 한다.
+// 규칙 집중 퀴즈(#/session?focus=규칙ID, PRD F6)는 연습이다: 응답 기록만 남기고 카드(SRS)·일별 요약·오늘 세션은 건드리지 않는다.
 
 import { h, ja, mixed } from '../dom.js';
 import { t } from '../i18n.js';
 import { buildHash } from '../router.js';
 import { icon } from '../icons.js';
 import { now } from '../../core/clock.js';
-import { logEntry, newCard, review } from '../../core/srs.js';
+import { logEntry, newCard, review, studyDay } from '../../core/srs.js';
 import { canResume, currentItem, recordAnswer, startSession } from '../../core/session.js';
+import { focusCards } from '../../core/rules.js';
 import { buildQuestion, createQuizData, explainReading, kanjiMeaning, parseCardId, seedOf, wordMeaning } from '../../core/questions.js';
 import { recommendWords } from '../../core/recommend.js';
 import { primaryButton, secondaryButton } from '../components/button.js';
@@ -20,31 +22,37 @@ import { speechText } from '../../tts.js';
 import { loadCore, loadData } from '../data.js';
 import { todayPlan } from './today.js';
 
-const KIND_LABEL = { review: 'quiz.kindReview', new: 'quiz.kindNew', word: 'quiz.kindWord' };
+const KIND_LABEL = { review: 'quiz.kindReview', new: 'quiz.kindNew', word: 'quiz.kindWord', focus: 'quiz.kindFocus' };
 const RECOMMEND = 2; // 새 한자 하나에 넣는 추천 단어 수 (PRD F8: 1~2개)
 
 const badges = (rules) => h('span', { class: 'quiz-badges' }, rules.map((r) => ruleBadge(r)));
 const pageTitle = () => h('h1', { class: 'visually-hidden' }, t('today.title'));
 
-export function sessionScreen({ storage, tts }) {
+export function sessionScreen({ route, storage, tts }) {
   const root = h('div', { class: 'screen session' }, pageTitle(), h('p', { class: 'muted', role: 'status' }, t('app.loading')));
   Promise.all([loadCore(), loadData('words'), loadData('families'), loadData('falsefriends')]).then(
-    ([core, { w: words }, { f: families }, { f: falseFriends }]) => run(root, { ...core, words, families, falseFriends }, storage, tts),
+    ([core, { w: words }, { f: families }, { f: falseFriends }]) => run(root, { ...core, words, families, falseFriends }, storage, tts, route?.query?.focus),
     () => root.replaceChildren(pageTitle(), h('p', { role: 'alert' }, t('app.loadError'))));
   return root;
 }
 
-function run(root, data, storage, tts) {
+function run(root, data, storage, tts, focusId) {
   const { kanji, rules, words, families } = data;
   const { meaningLang } = storage.read('settings');
   const qd = createQuizData({ ...data, meaningLang });
   const rulesOf = (ids) => ids.map((id) => ({ id, ...rules[id] }));
   const say = (text) => tts?.speak(speechText(text, { kanji, words }));
 
-  let state = storage.read('session');
-  if (!canResume(state)) {
+  const focus = focusId && rules[focusId] ? focusId : null;
+  const keep = (s) => { if (!focus) storage.write('session', s); }; // 집중 퀴즈는 저장하지 않는다
+  const exitHash = focus ? buildHash('rules', [focus]) : buildHash('today');
+
+  let state = focus
+    ? { day: studyDay(now()), pos: 0, focus, items: focusCards({ id: focus, kanji, cards: storage.read('cards') }).map((card) => ({ card, kind: 'focus', retry: false })) }
+    : storage.read('session');
+  if (!focus && !canResume(state)) {
     state = startSession(todayPlan(data, storage).plan);
-    storage.write('session', state);
+    keep(state);
   }
 
   // 키보드: 보기 1~4, 답한 뒤 Space는 발음 듣기. Enter는 포커스를 받은 주 버튼이 처리한다.
@@ -78,7 +86,7 @@ function run(root, data, storage, tts) {
     const n = Math.min(answered ? state.pos : state.pos + 1, state.items.length);
     const total = state.items.length;
     return h('div', { class: 'session-top' },
-      h('a', { class: 'icon-btn session-close', href: buildHash('today'), 'aria-label': t('quiz.close'), html: icon('close', 22) }),
+      h('a', { class: 'icon-btn session-close', href: exitHash, 'aria-label': t('quiz.close'), html: icon('close', 22) }),
       h('div', {
         class: 'session-bar', role: 'progressbar', 'aria-label': t('quiz.progress', { n, total }),
         'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(n), style: `--done:${state.pos / Math.max(total, 1)}`,
@@ -121,7 +129,10 @@ function run(root, data, storage, tts) {
       h('p', { class: 'explain-result' },
         ja(q.text, { class: 'explain-word' }), ' ', ja(reading ?? ''),
         q.mode === 'meaning' ? [' · ', h('b', {}, q.choices[q.answer].text)] : null,
-        ttsButton({ text: q.text, onClick: () => say(q.text) })));
+        ttsButton({ text: q.text, onClick: () => say(q.text) })),
+      // 이 문제에 쓰인 규칙의 카드로 (PRD F6 연결)
+      q.rules.length ? h('ul', { class: 'rule-links', 'aria-label': t('rules.linksLabel') }, rulesOf(q.rules).map((r) => h('li', {},
+        h('a', { class: 'rule-link', href: buildHash('rules', [r.id]) }, ruleBadge(r), h('span', {}, mixed(r.name)))))) : null);
   }
 
   /** 새 한자의 정보판: 음독·훈독·뜻·음부 가족·추가한 단어 */
@@ -173,7 +184,8 @@ function run(root, data, storage, tts) {
     const wrongType = ok || unknown ? null : q.choices[picked].wrongType;
     const { state: next, first } = recordAnswer(state, ok);
     let added = [];
-    if (first) {
+    if (first && focus) next.firsts = [...(next.firsts ?? []), { card: item.card, kind: item.kind, ok, ms, added }];
+    else if (first) {
       const cards = storage.read('cards');
       cards[item.card] = review(cards[item.card] ?? newCard(at), { ok, hint }, at);
       if (item.kind === 'new') {
@@ -193,9 +205,10 @@ function run(root, data, storage, tts) {
     }
     const entry = logEntry({ card: item.card, ok, ms, hint, rules: q.rules, wrongType, unknown }, at);
     if (item.retry) entry.retry = true;
+    if (focus) entry.focus = focus;
     storage.write('log', [...storage.read('log'), entry]);
     state = next;
-    storage.write('session', state);
+    keep(state);
     return added;
   }
 
@@ -203,7 +216,7 @@ function run(root, data, storage, tts) {
     const q = buildQuestion(item.card, qd, seedOf(`${state.day}|${item.card}`));
     if (!q) { // 낼 수 없는 카드(데이터 변경 등)는 건너뛴다
       state = { ...state, pos: state.pos + 1 };
-      storage.write('session', state);
+      keep(state);
       show();
       return;
     }
@@ -253,7 +266,7 @@ function run(root, data, storage, tts) {
           learned.length ? stat(t('result.newKanji'), ja(learned.join(' '))) : null,
           addedWords.length ? stat(t('result.words'), ja(addedWords.join(' '))) : null))
           : h('section', { class: 'card' }, h('p', {}, t('today.done'))),
-        h('div', { class: 'session-actions' }, primaryButton({ label: t('result.home'), onClick: () => { location.hash = buildHash('today'); } })))));
+        h('div', { class: 'session-actions' }, primaryButton({ label: t(focus ? 'result.backRule' : 'result.home'), onClick: () => { location.hash = exitHash; } })))));
     onDigit = null;
     focusMain();
   }

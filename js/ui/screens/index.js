@@ -9,6 +9,7 @@ import { sessionScreen } from './session.js';
 import { settingsScreen } from './settings.js';
 import { placementScreen } from './placement.js';
 import { mapScreen } from './map.js';
+import { rulesScreen } from './rules.js';
 
 function upcoming(titleKey) {
   return () => h('div', { class: 'screen' },
@@ -22,7 +23,7 @@ export const SCREENS = {
   session: sessionScreen,
   placement: placementScreen,
   explore: upcoming('nav.explore'),
-  rules: upcoming('nav.rules'),
+  rules: rulesScreen,
   map: mapScreen,
   false: upcoming('nav.false'),
   log: upcoming('nav.log'),
