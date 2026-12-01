@@ -4,26 +4,54 @@ import { h, ja } from '../dom.js';
 import { t } from '../i18n.js';
 import { buildHash } from '../router.js';
 import { now } from '../../core/clock.js';
-import { newKanjiCandidates, planToday } from '../../core/session.js';
+import { canResume, NEW_SEC, newKanjiCandidates, planToday, REVIEW_SEC } from '../../core/session.js';
+import { studyDay } from '../../core/srs.js';
 import { primaryButton } from '../components/button.js';
 import { ruleBadge } from '../components/rule-badge.js';
 import { warnCard } from '../components/warn-card.js';
 import { loadCore } from '../data.js';
 import { screenHead } from './shell.js';
 
-/** 저장된 카드·설정으로 오늘 할 일을 만든다 */
-function buildPlan({ kanji, rules }, storage) {
+/**
+ * 저장된 카드·설정으로 오늘 할 일을 만든다(학습 세션도 이 계획으로 시작).
+ * 오늘 세션에서 이미 배운 새 한자 수만큼 새 한자를 줄여, 세션을 마친 뒤 새 한자가 또 나오지 않게 한다.
+ */
+export function todayPlan({ kanji }, storage, at = now()) {
   const settings = storage.read('settings');
   const cards = storage.read('cards');
+  const saved = storage.read('session');
+  const learned = saved?.day === studyDay(at) ? saved.items.filter((i) => i.kind === 'new' && !i.retry).length : 0;
   const plan = planToday({
-    cards, now: now(), newPerDay: settings.newPerDay, reviewCap: settings.reviewCap,
+    cards, now: at, newPerDay: Math.max(0, settings.newPerDay - learned), reviewCap: settings.reviewCap,
     newCandidates: newKanjiCandidates({ kanji, cards, studyList: storage.read('studyList') }),
   });
-  const newKanji = plan.news.map((id) => {
-    const c = id.split(':')[1];
-    return { char: c, ko: kanji[c].ko[0], rules: kanji[c].rules.map((r) => ({ id: r, ...rules[r] })) };
-  });
-  return { plan, newKanji, reviewCap: settings.reviewCap };
+  return { plan, reviewCap: settings.reviewCap };
+}
+
+/** 화면에 보일 오늘의 진행. 이어 할 세션이 있으면 그 세션의 남은 문제로 센다 */
+function viewModel({ kanji, rules }, storage) {
+  const info = (c) => ({ char: c, ko: kanji[c].ko[0], rules: kanji[c].rules.map((r) => ({ id: r, ...rules[r] })) });
+  const saved = storage.read('session');
+  if (canResume(saved)) {
+    const firsts = saved.items.map((item, i) => ({ ...item, done: i < saved.pos })).filter((i) => !i.retry);
+    const reviews = firsts.filter((i) => i.kind === 'review');
+    const left = saved.items.slice(saved.pos);
+    const leftNew = left.filter((i) => i.kind === 'new' && !i.retry).length;
+    const leftReviews = left.length - leftNew;
+    return {
+      resume: true, catchUp: false, overdue: 0,
+      counts: { reviews: leftReviews, news: leftNew, min: Math.ceil((leftReviews * REVIEW_SEC + leftNew * NEW_SEC) / 60) },
+      progress: { total: reviews.length, done: reviews.filter((i) => i.done).length },
+      newKanji: firsts.filter((i) => i.kind === 'new').map((i) => ({ ...info(i.card.split(':')[1]), done: i.done })),
+    };
+  }
+  const { plan } = todayPlan({ kanji }, storage);
+  return {
+    resume: false, catchUp: plan.catchUp, overdue: plan.overdue,
+    counts: { reviews: plan.reviews.length, news: plan.news.length, min: plan.estimateMin },
+    progress: { total: plan.reviews.length, done: 0 },
+    newKanji: plan.news.map((id) => info(id.split(':')[1])),
+  };
 }
 
 // 스마트폰 머리의 숫자 3개 (DESIGN 9: 검은 머리 + 숫자 3개)
@@ -31,24 +59,26 @@ const stat = (n, label, accent = false) => h('div', { class: 'today-stat' },
   h('dt', {}, label), h('dd', { class: accent ? 'num accent' : 'num' }, String(n)));
 
 function draw(root, data, { parts, storage }) {
-  const { plan, newKanji, reviewCap } = buildPlan(data, storage);
-  const total = plan.reviews.length + plan.news.length;
+  const vm = viewModel(data, storage);
+  const { reviewCap } = storage.read('settings');
+  const { counts, newKanji } = vm;
+  const total = counts.reviews + counts.news;
 
   const head = screenHead({
     title: t('today.title'),
-    lead: t('today.summary', { reviews: plan.reviews.length, news: plan.news.length, min: plan.estimateMin }),
+    lead: t('today.summary', counts),
     actions: h('dl', { class: 'today-stats' },
-      stat(plan.reviews.length, t('review')), stat(plan.news.length, t('kanji.new'), true), stat(plan.estimateMin, t('today.minutes'))),
+      stat(counts.reviews, t('review')), stat(counts.news, t('kanji.new'), true), stat(counts.min, t('today.minutes'))),
   });
 
   const route = h('section', { class: 'card today-route' },
-    parts.TodayProgress({ reviews: { total: plan.reviews.length, done: 0 }, newKanji, etaMin: plan.estimateMin }),
+    parts.TodayProgress({ reviews: vm.progress, newKanji, etaMin: counts.min }),
     total > 0
-      ? primaryButton({ label: t('today.start'), onClick: () => { location.hash = buildHash('session'); } })
+      ? primaryButton({ label: t(vm.resume ? 'today.resume' : 'today.start'), onClick: () => { location.hash = buildHash('session'); } })
       : h('p', { class: 'today-done' }, t('today.done')));
 
   const side = [
-    plan.catchUp ? warnCard({ title: t('today.catchUp'), body: t('today.catchUpBody', { n: plan.overdue, cap: reviewCap }) }) : null,
+    vm.catchUp ? warnCard({ title: t('today.catchUp'), body: t('today.catchUpBody', { n: vm.overdue, cap: reviewCap }) }) : null,
     newKanji.length ? h('section', { class: 'card today-new' },
       h('h2', { class: 'card-title' }, t('kanji.new')),
       h('ul', { class: 'today-new-list' }, newKanji.map((k) => h('li', {},

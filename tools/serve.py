@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class Handler(SimpleHTTPRequestHandler):
+    # 연결을 재사용한다(keep-alive). 요청마다 새 연결을 열면 병렬 E2E에서 임시 포트가 바닥난다(ERR_ADDRESS_IN_USE).
+    protocol_version = "HTTP/1.1"
     extensions_map = {
         **SimpleHTTPRequestHandler.extensions_map,
         ".js": "text/javascript",
