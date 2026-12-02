@@ -258,3 +258,55 @@ body:has(.session) { padding-bottom: 0; }
   .rule-row-hit { flex-direction: column; align-items: stretch; gap: var(--space-1); }
   .rule-row-hit .rule-bar { flex: none; }
 }
+
+/* ---- 탐색: 검색 결과 · 역 정보(한자 상세) ---- */
+/* 데스크톱은 위쪽 안내판 띠의 검색칸을 쓰고, 스마트폰(띠 없음)은 화면 머리에 검색칸을 둔다 */
+.explore-search { display: none; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 var(--space-3);
+  border: 1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none; font-weight: 700;
+}
+.explore-examples { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.explore-sub { margin: var(--space-5) 0 var(--space-3); font-size: 15px; color: var(--text-muted); }
+.explore-results .card-title + .explore-sub { margin-top: 0; }
+.explore-kanji-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: var(--space-2); }
+.explore-kanji {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px;
+  border: var(--border-strong) solid var(--text); border-radius: var(--radius-md); color: inherit; text-decoration: none;
+}
+.explore-kanji-char { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.explore-kanji-ko { font-size: 12px; color: var(--text-muted); }
+.explore-word-list { list-style: none; margin: 0; padding: 0; }
+.explore-word {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: 52px; padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.explore-word:last-child { border-bottom: 0; }
+.explore-word-w { font-size: 20px; font-weight: 700; }
+.explore-word-r { font-size: 15px; }
+.explore-word-ko { font-size: 13px; }
+.explore-word-links, .explore-word .tts-btn { margin-left: auto; display: flex; gap: var(--space-1); }
+.explore-detail { display: flex; flex-direction: column; gap: var(--space-5); }
+.explore-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-4); font-size: 14px; }
+.explore-facts dt { color: var(--text-muted); }
+.explore-facts dd { margin: 0; }
+.explore-trad { font-size: 18px; font-weight: 700; }
+.card > .explore-message { margin-top: var(--space-3); font-weight: 700; }
+.explore-message:empty { display: none; }
+.explore-side > .sheet { display: none; }
+
+@media (max-width: 639px) {
+  .explore-search { display: block; flex-basis: 100%; }
+  /* 스마트폰: 역 정보는 탭 바 바로 위에 붙는 하단 시트. "정보 열기"로 펼친다 */
+  .explore-side[data-empty] { display: none; }
+  .explore-side {
+    position: fixed; left: 0; right: 0; bottom: var(--tabbar-h); z-index: 5; gap: 0;
+    background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-sheet);
+  }
+  .explore-side > .sheet { display: flex; box-shadow: none; }
+  .explore-side[data-open="false"] > .explore-detail { display: none; }
+  .explore-side[data-open="true"] > .explore-detail {
+    max-height: calc(100dvh - var(--tabbar-h) - 120px); overflow-y: auto; padding: 0 var(--space-4) var(--space-4);
+  }
+  .explore .screen-body { padding-bottom: 120px; }
+}

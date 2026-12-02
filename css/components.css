@@ -125,6 +125,7 @@ html:not([data-tts="on"]) .tts-btn { display: none; }
 .sheet-summary { flex: 1; min-width: 0; font-size: 15px; }
 .sheet-char { font-size: 30px; font-weight: 700; }
 .sheet-open { display: flex; align-items: center; min-height: 44px; font-weight: 700; }
+button.sheet-open { border: 0; background: none; color: inherit; text-decoration: underline; font: inherit; font-weight: 700; padding: 0 var(--space-2); cursor: pointer; }
 
 /* ---- 검색칸 ---- */
 .search { margin: 0; }

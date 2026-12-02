@@ -5,6 +5,7 @@ import { h, ja } from '../dom.js';
 import { t } from '../i18n.js';
 import { buildHash } from '../router.js';
 import { GROUPS, levelStats, masteryMap, sortCells } from '../../core/mastery.js';
+import { addToStudyList } from '../../core/storage.js';
 import { primaryButton, secondaryButton } from '../components/button.js';
 import { loadCore } from '../data.js';
 import { screenHead } from './shell.js';
@@ -85,11 +86,7 @@ function draw(root, { kanji }, { parts, storage }) {
   const cellOf = (c) => map[kanji[c].jlpt ?? null].find((x) => x.char === c);
 
   function addToList() {
-    const cards = storage.read('cards');
-    const list = storage.read('studyList');
-    const studied = (c) => Object.keys(cards).some((id) => id.startsWith(`k:${c}:`));
-    const fresh = [...selected].filter((c) => kanji[c].rep && !studied(c) && !list.includes(c));
-    storage.write('studyList', [...list, ...fresh]);
+    const fresh = addToStudyList(storage, [...selected].filter((c) => kanji[c].rep));
     message(fresh.length ? t('map.added', { n: fresh.length }) : t('map.addedNone'));
   }
   function clear() {

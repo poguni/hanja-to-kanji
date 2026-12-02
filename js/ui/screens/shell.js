@@ -26,7 +26,7 @@ export function renderShell(root, route, screen) {
     h('header', { class: 'topbar' },
       brand(),
       topNav(route.name),
-      searchBox({ onSubmit: (q) => { if (q) location.hash = buildHash('explore', [], { k: q }); } })),
+      searchBox({ onSubmit: (q) => { if (q) location.hash = buildHash('explore', [], { q }); } })),
     main,
     tabBar(route.name));
 }

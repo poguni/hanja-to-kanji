@@ -108,6 +108,15 @@ export function importData(store, obj, mode) {
   store.write('studyList', [...new Set([...store.read('studyList'), ...(obj.studyList ?? [])])]);
 }
 
+/** 학습 목록에 추가: 아직 카드가 없고 목록에도 없는 한자만 넣고, 넣은 한자를 돌려준다 */
+export function addToStudyList(store, chars) {
+  const cards = Object.keys(store.read('cards'));
+  const list = store.read('studyList');
+  const fresh = [...new Set(chars)].filter((c) => !list.includes(c) && !cards.some((id) => id.startsWith(`k:${c}:`)));
+  store.write('studyList', [...list, ...fresh]);
+  return fresh;
+}
+
 /** 학습 기록 초기화: 카드·기록·통계·세션 등을 지우고 설정만 남긴다 */
 export function resetRecords(store) {
   for (const name of RECORDS) store.remove(name);

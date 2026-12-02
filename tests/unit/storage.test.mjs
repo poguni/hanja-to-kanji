@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { backupDue, compactLog, DEFAULT_SETTINGS, exportData, importData, KEYS, openStore, previewImport, resetRecords, SCHEMA } from '../../js/core/storage.js';
+import { addToStudyList, backupDue, compactLog, DEFAULT_SETTINGS, exportData, importData, KEYS, openStore, previewImport, resetRecords, SCHEMA } from '../../js/core/storage.js';
 
 const T0 = new Date(2026, 10, 30, 8, 0, 0);
 
@@ -102,6 +102,15 @@ test('가져오면 진행 중인 세션은 지우고, 병합하면 학습 목록
   importData(store, incoming, 'merge');
   assert.equal(store.read('session'), null);
   assert.deepEqual(store.read('studyList'), ['港', '川']);
+});
+
+test('학습 목록에 추가: 카드가 있거나 이미 목록에 있는 한자는 넣지 않는다', () => {
+  const store = openStore(memoryBackend());
+  store.write('cards', { 'k:学:on': { stage: 1 } });
+  store.write('studyList', ['港']);
+  assert.deepEqual(addToStudyList(store, ['学', '港', '国', '国']), ['国']);
+  assert.deepEqual(store.read('studyList'), ['港', '国']);
+  assert.deepEqual(addToStudyList(store, ['国']), []);
 });
 
 test('초기화는 학습 기록만 지우고 설정은 남긴다', () => {
