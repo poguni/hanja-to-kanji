@@ -338,3 +338,20 @@ body:has(.session) { padding-bottom: 0; }
 .ev-pill-key[data-good] { box-shadow: 0 0 0 3px var(--accent); border-style: solid; }
 .ev-pill-key[data-ff] { border: 3px solid var(--warn-line); background: var(--warn-bg); }
 .ev-level2-key { display: inline-block; width: 30px; height: 6px; border-radius: 3px; background: var(--line-dim); }
+
+/* 같은 소리 가족: 힌트(새 한자·해설) · 가족 카드(역 정보) · 오늘의 추천 단어 */
+.family-hint {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3); border-left: 4px solid var(--text); background: var(--bg); border-radius: var(--radius-sm); font-size: 14px;
+}
+.family-hint-char { font-size: 18px; font-weight: 700; }
+.explore-family-rep { font-weight: 700; color: var(--text); }
+.explore-family-table { width: 100%; margin-top: var(--space-3); border-collapse: collapse; font-size: 14px; }
+.explore-family-table th { text-align: left; font-size: 12px; font-weight: 400; color: var(--text-muted); padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line); }
+.explore-family-table td { padding: 0 var(--space-2); height: 44px; border-bottom: 1px solid var(--line-soft); }
+.explore-family-table tr[data-same] td:nth-child(3) { font-weight: 700; }
+.explore-family-table tr[aria-current] { background: var(--bg); }
+.explore-family-char, .explore-family-link { font-size: 20px; font-weight: 700; }
+.explore-family-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: inherit; }
+.explore-family-char { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; }
+.chip-tag { font-size: 11px; font-weight: 400; color: var(--text-muted); margin-right: var(--space-1); }

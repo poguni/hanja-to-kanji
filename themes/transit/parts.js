@@ -235,7 +235,8 @@ function wordView({ layout, nodes, family, href, onToggle }) {
       }, ja(n.id, { class: 'ev-circle', 'aria-hidden': 'true' }),
       h('span', { class: 'ev-wlb', 'aria-hidden': 'true' }, `${info.ko} `, ja(info.rep ?? '')));
     }
-    const body = [ja(n.id, { class: 'ev-pill' }), ja(info.r, { class: 'ev-wlb' })];
+    const body = [ja(n.id, { class: 'ev-pill' }), ja(info.r, { class: 'ev-wlb' }),
+      info.good && n.kind === 'word' ? h('span', { class: 'ev-good-tag', 'aria-hidden': 'true' }, t('explore.goodTag')) : null];
     const attrs = {
       'data-id': n.id, 'data-s': info.state, 'data-level': n.level, 'data-good': info.good ? '' : null, 'data-ff': info.ff ? '' : null,
       style: place(n, 120, 20, 44),

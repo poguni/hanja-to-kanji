@@ -7,7 +7,8 @@ import { t } from '../i18n.js';
 import { buildHash } from '../router.js';
 import { search, tradIndex, plainKun } from '../../core/search.js';
 import { recentlyWrong, stateOf } from '../../core/mastery.js';
-import { recommendWords } from '../../core/recommend.js';
+import { recommendWords, todayWords } from '../../core/recommend.js';
+import { familyOf } from '../../core/family.js';
 import { wordMeaning } from '../../core/questions.js';
 import { toHiragana } from '../../core/kana.js';
 import { addToStudyList } from '../../core/storage.js';
@@ -64,7 +65,7 @@ function draw(root, data, { route, parts, storage, tts }) {
     k ? mapCard(k, path, data, { parts, storage, route }) : null,
     found ? results(q, found, data, go) : null,
     k ? wordList(k, data, storage, tts) : null,
-    !found && !k ? guide(go) : null);
+    !found && !k ? [guide(go), todayCard(data, storage, tts, go)] : null);
   const side = k
     ? detail(k, data, { storage, tts })
     : h('div', { class: 'col-side explore-side', 'data-empty': '' },
@@ -214,6 +215,49 @@ function mapCard(center, path, data, { parts, storage, route }) {
   return card;
 }
 
+/** 오늘의 추천 단어 10개(PRD F8): 아는 한자가 많고 모르는 한자는 하나뿐인 자주 쓰는 단어 */
+function todayCard({ kanji, words }, storage, tts, go) {
+  const cards = storage.read('cards');
+  const exclude = new Set(Object.keys(cards).filter((id) => id.startsWith('w:')).map((id) => id.split(':')[1]));
+  const list = todayWords({ words, kanji, known: knownKanji(cards), exclude });
+  const say = (text) => tts?.speak(speechText(text, { kanji, words }));
+  return h('section', { class: 'card explore-today' },
+    h('h2', { class: 'card-title' }, t('recommend.title')),
+    list.length
+      ? [h('p', { class: 'muted' }, t('recommend.lead')),
+        h('ol', { class: 'explore-word-list' }, list.map(({ w, unknown }) => h('li', { class: 'explore-word' },
+          ja(w, { class: 'explore-word-w' }), ja(words[w].r, { class: 'explore-word-r' }),
+          h('span', { class: 'explore-word-ko muted' }, wordMeaning(words[w], 'ko') ?? ''),
+          h('span', { class: 'explore-word-links' },
+            unknown.map((c) => h('a', { class: 'chip', href: go({ k: c, view: 'words' }), 'aria-label': `${t('recommend.newKanji')} ${c}` },
+              h('span', { class: 'chip-tag' }, t('recommend.newKanji')), ja(c))),
+            ttsButton({ text: w, onClick: () => say(w) })))))]
+      : h('p', { class: 'muted' }, t('recommend.none')));
+}
+
+/** 같은 소리 가족 카드(PRD F5): 한국 한자음·음독 표와 일치율. 가족이 없는 한자는 카드를 두지 않는다 */
+function familyCard(char, { kanji, families }, storage) {
+  const f = familyOf(char, { kanji, families });
+  if (!f) return null;
+  const state = stateFinder(storage.read('cards'));
+  const STATE = { unknown: t('state.unknown'), learning: t('state.learning'), familiar: t('state.familiar'), graduated: t('state.graduated') };
+  const members = [...f.members].sort((a, b) => (kanji[a].rep !== f.rep) - (kanji[b].rep !== f.rep) || (kanji[a].freq ?? Infinity) - (kanji[b].freq ?? Infinity));
+  return h('section', { class: 'card explore-family' },
+    h('h2', { class: 'card-title' }, t('family')),
+    h('p', { class: 'muted' }, t('family.match', { pct: Math.round(f.match * 100) }), ' ', ja(f.rep, { class: 'explore-family-rep' })),
+    h('table', { class: 'explore-family-table' },
+      h('thead', {}, h('tr', {},
+        h('th', { scope: 'col' }, t('family.colKanji')), h('th', { scope: 'col' }, t('family.colKo')),
+        h('th', { scope: 'col' }, t('family.colOn')), h('th', { scope: 'col' }, t('family.colState')))),
+      h('tbody', {}, members.map((c) => h('tr', { 'aria-current': c === char ? 'true' : null, 'data-same': kanji[c].rep === f.rep ? '' : null },
+        h('td', {}, c === char
+          ? ja(c, { class: 'explore-family-char' })
+          : h('a', { class: 'explore-family-link', href: buildHash('explore', [], { k: c }), lang: 'ja' }, c)),
+        h('td', {}, kanji[c].ko[0]),
+        h('td', {}, ja(kanji[c].rep ?? '')),
+        h('td', { class: 'muted' }, STATE[state(c)]))))));
+}
+
 /** 처음 들어왔을 때: 검색 예시 */
 function guide(go) {
   const examples = ['학', '學', 'くうこう', 'airport', '배울'];
@@ -319,7 +363,7 @@ function detail(char, data, { storage, tts }) {
       : h('p', { class: 'muted' }, inList ? t('explore.inList') : state === 'unknown' ? t('explore.cannotAdd') : t('explore.studying')),
     message);
 
-  const body = h('div', { class: 'explore-detail', id: 'explore-detail' }, board, h('section', { class: 'card' }, facts), study);
+  const body = h('div', { class: 'explore-detail', id: 'explore-detail' }, board, h('section', { class: 'card' }, facts), familyCard(char, data, storage), study);
   const side = h('aside', { class: 'col-side explore-side', 'data-open': 'false', 'aria-label': t('board.kanji') });
   const toggle = (e) => {
     const open = side.dataset.open !== 'true';

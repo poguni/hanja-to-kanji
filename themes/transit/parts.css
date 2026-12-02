@@ -166,3 +166,8 @@
 @media (max-width: 639px) {
   .ev-scroll.ev-scroll-words { display: block; } /* 단어 노선은 스마트폰에서도 그림을 가로로 넘겨 본다 */
 }
+.ev-w { overflow: visible; }
+.ev-good-tag {
+  position: absolute; top: -12px; right: 6px; padding: 1px 6px; border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; line-height: 1.4;
+}

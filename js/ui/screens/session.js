@@ -13,6 +13,7 @@ import { canResume, currentItem, recordAnswer, startSession } from '../../core/s
 import { focusCards } from '../../core/rules.js';
 import { buildQuestion, createQuizData, explainReading, kanjiMeaning, parseCardId, seedOf, wordMeaning } from '../../core/questions.js';
 import { recommendWords } from '../../core/recommend.js';
+import { knownSibling } from '../../core/family.js';
 import { primaryButton, secondaryButton } from '../components/button.js';
 import { quizChoices } from '../components/quiz-choices.js';
 import { ruleBadge } from '../components/rule-badge.js';
@@ -38,6 +39,14 @@ export function sessionScreen({ route, storage, tts }) {
 
 function run(root, data, storage, tts, focusId) {
   const { kanji, rules, words, families } = data;
+
+  /** 같은 소리 가족 힌트(PRD F5): 그 한자 가족 중 이미 아는 한자가 있으면 "아는 한자 工(こう)" */
+  function familyHints(chars) {
+    const known = new Set(Object.keys(storage.read('cards')).filter((id) => id.startsWith('k:')).map((id) => parseCardId(id).key));
+    return [...new Set(chars)].filter((c) => kanji[c]).map((c) => [c, knownSibling(c, { kanji, families, known })]).filter(([, s]) => s)
+      .map(([c, s]) => h('p', { class: 'family-hint', 'data-c': c },
+        ja(c, { class: 'family-hint-char' }), h('span', {}, mixed(t('family.hint', { char: s, rep: kanji[s].rep })))));
+  }
   const { meaningLang } = storage.read('settings');
   const qd = createQuizData({ ...data, meaningLang });
   const rulesOf = (ids) => ids.map((id) => ({ id, ...rules[id] }));
@@ -131,6 +140,7 @@ function run(root, data, storage, tts, focusId) {
         q.mode === 'meaning' ? [' · ', h('b', {}, q.choices[q.answer].text)] : null,
         ttsButton({ text: q.text, onClick: () => say(q.text) })),
       // 이 문제에 쓰인 규칙의 카드로 (PRD F6 연결)
+      familyHints(q.segs.map(([c]) => c)),
       q.rules.length ? h('ul', { class: 'rule-links', 'aria-label': t('rules.linksLabel') }, rulesOf(q.rules).map((r) => h('li', {},
         h('a', { class: 'rule-link', href: buildHash('rules', [r.id]) }, ruleBadge(r), h('span', {}, mixed(r.name)))))) : null);
   }
@@ -158,6 +168,7 @@ function run(root, data, storage, tts, focusId) {
         h('div', { class: 'quiz-board-body' }, h('div', { class: 'quiz-seg' },
           ja(char, { class: 'quiz-char' }), h('span', { class: 'quiz-ko' }, badges(rulesOf(k.rules)), k.ko[0])))),
       h('p', { class: 'session-lead' }, t('quiz.introLead')),
+      ...familyHints([char]),
       h('section', { class: 'card intro-rules' },
         h('h2', { class: 'card-title' }, t('quiz.introRules')),
         h('ul', { class: 'explain-list' }, rulesOf(k.rules).map((r) => h('li', {},
