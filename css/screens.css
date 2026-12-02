@@ -393,3 +393,16 @@ body:has(.session) { padding-bottom: 0; }
   background: var(--warn-bg); color: var(--warn-text); font-size: 12px; font-weight: 700;
 }
 .false-form .field-input { flex: 3 1 280px; }
+
+/* ---- 규칙 약점 (F11) ---- */
+.weak-delays { display: flex; flex-direction: column; gap: var(--space-3); }
+.weak-pct { min-width: 3.5em; text-align: right; }
+.weak-cause-list { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.weak-cause-list li { display: grid; grid-template-columns: minmax(0, 1fr) 72px auto; align-items: center; gap: var(--space-2); font-size: 14px; }
+.weak-sub { margin: var(--space-3) 0 var(--space-2); font-size: 14px; }
+.weak-char-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.weak-char {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-width: 44px; min-height: 44px; padding: 0 var(--space-2);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); color: inherit; font-size: 22px; font-weight: 700; text-decoration: none;
+}
+.weak-char-n { font-size: 13px; color: var(--text-muted); }

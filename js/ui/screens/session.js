@@ -11,6 +11,7 @@ import { now } from '../../core/clock.js';
 import { logEntry, newCard, review, studyDay } from '../../core/srs.js';
 import { canResume, currentItem, recordAnswer, startSession } from '../../core/session.js';
 import { focusCards } from '../../core/rules.js';
+import { weakWeights } from '../../core/weakness.js';
 import { buildQuestion, createQuizData, explainReading, kanjiMeaning, parseCardId, seedOf, wordMeaning } from '../../core/questions.js';
 import { recommendWords } from '../../core/recommend.js';
 import { knownSibling } from '../../core/family.js';
@@ -52,7 +53,7 @@ function run(root, data, storage, tts, focusId) {
         ja(c, { class: 'family-hint-char' }), h('span', {}, mixed(t('family.hint', { char: s, rep: kanji[s].rep })))));
   }
   const { meaningLang } = storage.read('settings');
-  const qd = createQuizData({ ...data, meaningLang });
+  const qd = createQuizData({ ...data, meaningLang, weak: weakWeights(storage.read('log')) });
   const rulesOf = (ids) => ids.map((id) => ({ id, ...rules[id] }));
   const say = (text) => tts?.speak(speechText(text, { kanji, words }));
 

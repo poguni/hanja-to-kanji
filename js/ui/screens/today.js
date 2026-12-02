@@ -13,6 +13,7 @@ import { warnCard } from '../components/warn-card.js';
 import { loadCore } from '../data.js';
 import { screenHead } from './shell.js';
 import { skipPlacement } from './placement.js';
+import { weakest } from './rules.js';
 
 /**
  * 저장된 카드·설정으로 오늘 할 일을 만든다(학습 세션도 이 계획으로 시작).
@@ -96,6 +97,7 @@ function draw(root, data, { parts, storage }) {
         ja(k.char, { class: 'today-new-char' }),
         h('span', { class: 'today-new-ko' }, k.ko),
         h('span', { class: 'today-new-badges' }, k.rules.map((r) => ruleBadge(r))))))) : null,
+    weakest(storage.read('log'), data.rules), // 정답률이 가장 낮은 규칙 (PRD F11)
     h('div', { class: 'today-notices' }, backupDue(storage) // 마지막 내보내기 후 7일 (PRD F18)
       ? warnCard({ title: t('backup.dueTitle'), body: t('backup.dueBody'), action: { label: t('backup.dueAction'), href: buildHash('settings') } })
       : null),
