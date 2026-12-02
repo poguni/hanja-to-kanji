@@ -166,7 +166,7 @@ function run(root, data, storage, tts, focusId) {
     const k = kanji[char];
     const fam = families[k.fam]?.members.find((c) => c !== char && kanji[c]?.rep);
     return infoBoard({
-      kanji: { char, ko: k.ko[0], hun: k.hun[0], rep: k.rep, kun: k.kun[0]?.replace(/[.-]/g, ''), jlpt: k.jlpt },
+      kanji: { char, ko: k.ko[0], hun: k.hun[0], rep: k.rep, kun: k.kun[0]?.replace(/[.-]/g, ''), jlpt: k.jlpt, trad: k.trad },
       rules: rulesOf(k.rules).map((rule) => ({ rule, example: [`${k.ko[0]} → `, ja(k.rep)] })),
       words: added.map((w) => ({ w, r: words[w].r, ko: wordMeaning(words[w], meaningLang) })),
       family: fam ? { char: fam, ko: kanji[fam].ko[0], rep: kanji[fam].rep } : null,

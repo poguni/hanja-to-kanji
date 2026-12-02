@@ -28,6 +28,18 @@ test('정자체가 있는 상용한자 모두: 정자체로 찾으면 신자체�
   for (const [c, k] of pairs) assert.equal(find(k.trad).exact, c, `${k.trad} → ${c}`);
 });
 
+test('자형 비교 양방향(F13): 신자체로 찾으면 그 한자가 나오고 정자체가 붙어 있으며, 대응은 1:1', () => {
+  const pairs = Object.entries(kanji).filter(([, k]) => k.trad);
+  assert.equal(Object.keys(trad).length, pairs.length); // 정자체 하나가 두 신자체를 가리키지 않음
+  for (const [c, k] of pairs) {
+    assert.equal(find(c).exact, c, c);
+    assert.equal(kanji[trad[k.trad]].trad, k.trad, `${c} ↔ ${k.trad}`);
+    assert.ok(!(k.trad in kanji), `${k.trad}는 상용한자 신자체가 아님`);
+  }
+  for (const [a, b] of [['学', '學'], ['気', '氣'], ['広', '廣'], ['国', '國'], ['売', '賣'], ['対', '對']]) assert.equal(kanji[a].trad, b); // PRD F13 예
+  assert.equal(find('國學').words[0], find('国学').words[0]);
+});
+
 test("영어 뜻 'airport' → 空港이 맨 앞", () => {
   assert.equal(find('airport').words[0], '空港');
   assert.equal(find('Airport').words[0], '空港');

@@ -4,10 +4,11 @@ import { h, ja, mixed } from '../dom.js';
 import { t } from '../i18n.js';
 import { ruleBadge } from './rule-badge.js';
 import { ttsButton } from './tts-button.js';
+import { tradBadge } from './trad-badge.js';
 import { buildHash } from '../router.js';
 
 /**
- * kanji: { char, ko, hun, rep, kun, jlpt }
+ * kanji: { char, ko, hun, rep, kun, jlpt, trad(한국 정자체, F13) }
  * rules: [{ rule(rules.json 항목, id가 있으면 규칙 카드로 링크), example: '항 → こう' }]
  * words: [{ w, r, ko }], family: { char, ko, rep } | null
  */
@@ -19,7 +20,7 @@ export function infoBoard({ kanji, rules = [], words = [], family = null, onSpea
     h('div', { class: 'board-main' },
       ja(kanji.char, { class: 'board-char' }),
       h('div', { class: 'board-read' },
-        h('span', { class: 'board-ko' }, `${kanji.hun ?? ''} `, h('b', {}, kanji.ko)),
+        h('span', { class: 'board-ko' }, `${kanji.hun ?? ''} `, h('b', {}, kanji.ko), tradBadge(kanji.trad)),
         ja(kanji.rep, { class: 'board-rep' }),
         h('span', { class: 'board-sub' },
           kanji.kun ? [`${t('board.kun')} `, ja(kanji.kun)] : null,

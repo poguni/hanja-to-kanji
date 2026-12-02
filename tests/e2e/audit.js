@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-/** 모든 화면 공통 검사: 가로 스크롤 없음, 누를 수 있는 요소 44px 이상, 가나·한자에 lang="ja" (DESIGN 12.2) */
+/** 모든 화면 공통 검사: 가로 스크롤 없음, 누를 수 있는 요소 44px 이상, 가나·한자에 lang="ja"(한국 정자체는 따로 단 lang="ko") (DESIGN 4.1·12.2) */
 export async function auditPage(page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
@@ -21,7 +21,9 @@ export async function auditPage(page) {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (JA.test(node.textContent) && node.parentElement.closest('[lang]')?.getAttribute('lang') !== 'ja') out.push(node.textContent.trim());
+      const el = node.parentElement.closest('[lang]');
+      const ok = el && (el.getAttribute('lang') === 'ja' || (el.getAttribute('lang') === 'ko' && el !== document.documentElement));
+      if (JA.test(node.textContent) && !ok) out.push(node.textContent.trim());
     }
     return out;
   });

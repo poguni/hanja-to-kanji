@@ -1,4 +1,5 @@
 // JLPT 정복 지도 (PRD F10): 급수 노선 진행 · 급수별 격자(상용한자 2,136칸) · 정렬 3종 · 칸 선택 → 학습 목록에 추가.
+// 자형 비교(F13): 한국 정자체가 다른 칸에 표시 · '자형이 다른 한자만' 필터.
 // 칸이 많아 격자는 HTML 문자열 한 번으로 그리고, 누르기는 격자 하나에서 받는다(이벤트 위임).
 
 import { h, ja } from '../dom.js';
@@ -7,6 +8,7 @@ import { buildHash } from '../router.js';
 import { GROUPS, levelStats, masteryMap, sortCells } from '../../core/mastery.js';
 import { addToStudyList } from '../../core/storage.js';
 import { primaryButton, secondaryButton } from '../components/button.js';
+import { tradBadge } from '../components/trad-badge.js';
 import { loadCore } from '../data.js';
 import { screenHead } from './shell.js';
 
@@ -31,11 +33,16 @@ function draw(root, { kanji }, { parts, storage }) {
   const stats = levelStats(map);
   const selected = new Set();
   let sort = 'freq';
+  let tradOnly = false;
 
   const groupName = (g) => (g === null ? t('map.extra') : `N${g}`);
   const mastered = (g) => map[g].filter((x) => x.state === 'familiar' || x.state === 'graduated').length;
-  const cellHtml = (x) => `<button type="button" class="mc" lang="ja" data-c="${x.char}" data-s="${x.state}"${x.wrong ? ' data-wrong' : ''}`
-    + ` aria-pressed="${selected.has(x.char)}" aria-label="${x.char} ${STATE[x.state]}${x.wrong ? ` · ${t('state.wrong')}` : ''}">${x.char}</button>`;
+  const cellHtml = (x) => {
+    const trad = kanji[x.char].trad;
+    return `<button type="button" class="mc" lang="ja" data-c="${x.char}" data-s="${x.state}"${x.wrong ? ' data-wrong' : ''}${trad ? ' data-trad' : ''}`
+      + ` aria-pressed="${selected.has(x.char)}" aria-label="${x.char} ${STATE[x.state]}${x.wrong ? ` · ${t('state.wrong')}` : ''}`
+      + `${trad ? ` · ${t('trad.aria', { trad })}` : ''}">${x.char}</button>`;
+  };
 
   // 처음 여는 급수: 아직 다 정복하지 않은 첫 급수
   const openGroup = GROUPS.find((g) => mastered(g) < map[g].length);
@@ -52,7 +59,10 @@ function draw(root, { kanji }, { parts, storage }) {
       grid);
   });
   const paintGrids = () => {
-    for (const g of GROUPS) grids.get(g).innerHTML = sortCells(map[g], kanji, sort).map(cellHtml).join('');
+    for (const g of GROUPS) {
+      const cells = tradOnly ? map[g].filter((x) => kanji[x.char].trad) : map[g];
+      grids.get(g).innerHTML = sortCells(cells, kanji, sort).map(cellHtml).join('');
+    }
   };
 
   // 선택 패널: 하나면 그 한자의 정보, 여럿이면 개수. 학습 목록에 추가 · 선택 해제
@@ -73,7 +83,7 @@ function draw(root, { kanji }, { parts, storage }) {
         ? h('div', { class: 'map-one' },
           ja(chars[0], { class: 'map-one-char' }),
           h('div', {},
-            h('p', { class: 'map-one-ko' }, `${one.hun[0] ?? ''} `, h('b', {}, one.ko[0] ?? '')),
+            h('p', { class: 'map-one-ko' }, `${one.hun[0] ?? ''} `, h('b', {}, one.ko[0] ?? ''), tradBadge(one.trad)),
             one.rep ? ja(one.rep, { class: 'map-one-rep' }) : null,
             h('p', { class: 'muted' }, STATE[cellOf(chars[0]).state])),
           h('a', { class: 'map-open', href: buildHash('explore', [], { k: chars[0] }) }, t('sheet.open')))
@@ -113,14 +123,19 @@ function draw(root, { kanji }, { parts, storage }) {
 
   const legend = h('ul', { class: 'map-legend' },
     Object.entries(STATE).map(([s, label]) => h('li', {}, h('span', { class: 'mc mc-sample', 'data-s': s, 'aria-hidden': 'true' }), label)),
-    h('li', {}, h('span', { class: 'mc mc-sample', 'data-s': 'learning', 'data-wrong': '', 'aria-hidden': 'true' }), t('state.wrong')));
+    h('li', {}, h('span', { class: 'mc mc-sample', 'data-s': 'learning', 'data-wrong': '', 'aria-hidden': 'true' }), t('state.wrong')),
+    h('li', {}, h('span', { class: 'mc mc-sample', 'data-s': 'unknown', 'data-trad': '', 'aria-hidden': 'true' }), t('map.tradLegend')));
+  const tradToggle = h('button', {
+    type: 'button', class: 'view-toggle-tab map-trad', 'aria-pressed': 'false',
+    onclick: () => { tradOnly = !tradOnly; tradToggle.setAttribute('aria-pressed', String(tradOnly)); paintGrids(); },
+  }, t('map.tradOnly'));
 
   const total = stats.reduce((n, l) => n + l.total, 0);
   const done = stats.reduce((n, l) => n + l.mastered, 0);
   const main = h('div', { class: 'col-main', onclick: onCell },
     h('section', { class: 'card map-top' },
       parts.LevelProgress({ levels: stats }),
-      h('div', { class: 'map-tools' }, legend, sortBox)),
+      h('div', { class: 'map-tools' }, legend, sortBox, h('div', { class: 'view-toggle' }, tradToggle))),
     levels);
   root.replaceChildren(
     screenHead({ title: t('nav.map'), lead: t('map.lead', { n: done, total, pct: pct(done, total) }) }),

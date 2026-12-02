@@ -18,6 +18,7 @@ import { hitRate, myAccuracy } from '../../core/rules.js';
 import { now } from '../../core/clock.js';
 import { studyDay } from '../../core/srs.js';
 import { infoBoard } from '../components/info-board.js';
+import { tradBadge } from '../components/trad-badge.js';
 import { primaryButton } from '../components/button.js';
 import { searchBox } from '../components/search-box.js';
 import { sheet } from '../components/sheet.js';
@@ -274,7 +275,7 @@ function guide(go) {
 function results(q, found, { kanji, words }, go) {
   const kanjiItems = found.kanji.map((c) => h('li', {},
     h('a', { class: 'explore-kanji', href: go({ q, k: c }), 'aria-label': `${c} ${kanji[c].ko.join('·')}` },
-      ja(c, { class: 'explore-kanji-char' }), h('span', { class: 'explore-kanji-ko' }, kanji[c].ko[0]))));
+      ja(c, { class: 'explore-kanji-char' }), h('span', { class: 'explore-kanji-ko' }, kanji[c].ko[0]), tradBadge(kanji[c].trad))));
   const wordItems = found.words.map((w) => h('li', { class: 'explore-word' },
     ja(w, { class: 'explore-word-w' }), ja(words[w].r, { class: 'explore-word-r' }),
     h('span', { class: 'explore-word-ko muted' }, wordMeaning(words[w], 'ko') ?? ''),
@@ -322,7 +323,7 @@ function detail(char, data, { storage, tts }) {
   const fam = families[k.fam]?.members.find((c) => c !== char && kanji[c]?.rep);
 
   const board = infoBoard({
-    kanji: { char, ko: k.ko[0], hun: k.hun[0], rep: k.rep, kun: k.kun[0] && plainKun(k.kun[0]), jlpt: k.jlpt },
+    kanji: { char, ko: k.ko[0], hun: k.hun[0], rep: k.rep, kun: k.kun[0] && plainKun(k.kun[0]), jlpt: k.jlpt, trad: k.trad },
     rules: k.rules.map((id) => ({ rule: { id, ...rules[id] }, example: k.ruleOk[id] ? t('explore.ruleOk') : t('explore.ruleEx') })),
     words: startWords(char, data, storage).list.slice(0, BOARD_WORDS).map((w) => ({ w, r: words[w].r, ko: wordMeaning(words[w], 'ko') })),
     family: fam ? { char: fam, ko: kanji[fam].ko[0], rep: kanji[fam].rep } : null,
@@ -336,7 +337,7 @@ function detail(char, data, { storage, tts }) {
     k.kun.length ? row(t('board.kun'), k.kun.map((x, i) => [i ? ', ' : '', ja(plainKun(x))])) : null,
     row(t('explore.meaningKo'), `${k.hun.join(', ')} ${k.ko.join('·')}`),
     k.en?.length ? row(t('explore.meaningEn'), k.en.join(', ')) : null,
-    k.trad ? row(t('explore.trad'), ja(k.trad, { class: 'explore-trad' })) : null,
+    k.trad ? row(t('explore.trad'), h('span', { class: 'explore-trad', lang: 'ko' }, k.trad)) : null, // 한국 자형으로 (F13)
     row(t('explore.level'), k.jlpt ? `N${k.jlpt}` : t('map.extra'), ` · ${t('explore.joyo')} · ${school}`),
     row(t('explore.strokes'), t('explore.strokesN', { n: k.strokes })),
     row(t('explore.freq'), k.freq ? t('explore.freqN', { n: k.freq }) : t('explore.freqNone')));
