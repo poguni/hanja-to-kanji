@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const getJson = async (page, name) => (await (await page.request.get(`/data/${name}.json`)).json());

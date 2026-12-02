@@ -1,7 +1,7 @@
 // 부팅: 저장소 → 테마 → 라우터. 데이터는 화면이 loadCore()로 기다리고, 나머지 파일은 첫 화면 뒤에 미리 받는다.
 
 import { openStore } from './core/storage.js';
-import { applyTheme } from './ui/theme.js';
+import { applyTheme, THEME_EVENT } from './ui/theme.js';
 import { t } from './ui/i18n.js';
 import { startRouter } from './ui/router.js';
 import { createStore } from './ui/store.js';
@@ -14,7 +14,7 @@ const dev = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 async function boot() {
   const storage = openStore(window.localStorage);
-  const theme = await applyTheme(storage.read('settings').theme, { strict: dev });
+  let theme = await applyTheme(storage.read('settings').theme, { strict: dev });
   document.title = t('app.name');
   const ui = createStore({ route: null });
   // 일본어 음성이 있을 때만 발음 듣기 버튼을 보인다(<html data-tts="on">)
@@ -24,10 +24,19 @@ async function boot() {
   });
   const app = document.getElementById('app');
 
+  const render = (route) => renderShell(app, route, SCREENS[route.name]({ route, parts: theme.parts, storage, ui, tts }));
   startRouter((route) => {
     ui.set({ route });
-    renderShell(app, route, SCREENS[route.name]({ route, parts: theme.parts, storage, ui, tts }));
+    render(route);
     window.scrollTo(0, 0);
+  });
+  // 테마 전환(PRD F19): 다시 받지 않고 지금 화면을 새 테마로 다시 그린다. 고른 한자·탐색 경로는 주소에, 퀴즈 진행은 저장소에 있어 그대로 이어진다
+  window.addEventListener(THEME_EVENT, async (e) => {
+    theme = await applyTheme(e.detail, { strict: dev });
+    document.title = t('app.name');
+    const y = window.scrollY;
+    render(ui.get().route);
+    window.scrollTo(0, y);
   });
   loadCore().then(() => setTimeout(preloadRest, 0), () => {});
 }

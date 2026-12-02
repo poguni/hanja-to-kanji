@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);

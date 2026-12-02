@@ -2,7 +2,8 @@
 
 import { setStrings } from './i18n.js';
 
-export const THEMES = ['transit'];
+export const THEMES = ['transit', 'constellation'];
+export const THEME_EVENT = 'h2k:theme'; // 설정에서 테마를 바꾸면 이 이벤트로 알린다(detail: 테마 이름)
 export const DEFAULT_THEME = 'transit';
 
 function setLink(id, href) {

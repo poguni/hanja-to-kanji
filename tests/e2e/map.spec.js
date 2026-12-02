@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
@@ -13,8 +13,8 @@ async function seed(page, state) {
   }, state);
 }
 
-test('스마트폰(390px)·CPU 4배 느리게: 2,136칸을 1초 안에 그린다', async ({ page }, info) => {
-  test.skip(info.project.name !== 'mobile', '390px에서 한 번만 잰다');
+test('스마트폰(390px)·CPU 4배 느리게: 2,136칸을 1초 안에 그린다', async ({ page, T }, info) => {
+  test.skip(info.project.use.viewport.width !== 390, '390px에서 한 번만 잰다');
   await page.goto('/#/today');
   await expect(page.locator('.today-route')).toBeVisible(); // 데이터는 미리 받아 둔다(그리기만 잰다)
   const cdp = await page.context().newCDPSession(page);
@@ -31,7 +31,7 @@ test('스마트폰(390px)·CPU 4배 느리게: 2,136칸을 1초 안에 그린다
   expect(ms).toBeLessThan(1000);
 });
 
-test('진단 결과가 지도 칸 상태에 그대로 반영된다', async ({ page }) => {
+test('진단 결과가 지도 칸 상태에 그대로 반영된다', async ({ page, T }) => {
   const { k: kanji } = await (await page.request.get('/data/kanji.json')).json();
   const n5 = Object.keys(kanji).filter((c) => kanji[c].jlpt === 5);
   await page.goto('/#/placement');
@@ -55,7 +55,7 @@ test('진단 결과가 지도 칸 상태에 그대로 반영된다', async ({ pa
   await expect(page.locator('.map-level[open] .map-summary-title')).toHaveText(/^N4/); // 다 못 정복한 첫 급수가 열려 있다
 });
 
-test('상태 5종(모름·학습 중·익숙함·졸업·최근 틀림)이 칸에 표시된다', async ({ page }) => {
+test('상태 5종(모름·학습 중·익숙함·졸업·최근 틀림)이 칸에 표시된다', async ({ page, T }) => {
   const card = (stage) => ({ stage, due: '2030-01-01T07:00:00+09:00', lapses: 0, added: '2026-11-01', last: null });
   const t = new Date(Date.now() - 3600e3).toISOString();
   await seed(page, {
@@ -74,7 +74,7 @@ test('상태 5종(모름·학습 중·익숙함·졸업·최근 틀림)이 칸�
   expect(await cell(page, '一').evaluate((e) => getComputedStyle(e).borderStyle)).toBe('solid');
 });
 
-test('여러 칸을 골라 학습 목록에 넣으면 오늘의 새 역으로 먼저 나온다', async ({ page }) => {
+test('여러 칸을 골라 학습 목록에 넣으면 오늘의 새 역으로 먼저 나온다', async ({ page, T }) => {
   await page.goto('/#/map');
   await page.locator('.map-summary', { hasText: 'N2 정복' }).click(); // 湾(N2)·浸(N1)이 있는 급수를 연다
   await page.locator('.map-summary', { hasText: 'N1 정복' }).click();
@@ -92,7 +92,7 @@ test('여러 칸을 골라 학습 목록에 넣으면 오늘의 새 역으로 �
   await expect(page.locator('.tp-new .tp-kanji').first()).toHaveText('湾');
 });
 
-test('정렬을 바꾸면 칸 순서가 바뀐다(가나다순: 가 → 하)', async ({ page }) => {
+test('정렬을 바꾸면 칸 순서가 바뀐다(가나다순: 가 → 하)', async ({ page, T }) => {
   await page.goto('/#/map');
   const first = () => page.locator('.map-grid[data-group="5"] .mc').first().getAttribute('data-c');
   expect(await first()).toBe('日'); // 빈도순 1위
@@ -102,7 +102,7 @@ test('정렬을 바꾸면 칸 순서가 바뀐다(가나다순: 가 → 하)', a
   expect(kanji[await first()].ko[0]).toMatch(/^[가-깋]/);
 });
 
-test('지도 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음 (칸을 고른 상태 포함)', async ({ page }) => {
+test('지도 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음 (칸을 고른 상태 포함)', async ({ page, T }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/#/map');

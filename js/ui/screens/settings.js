@@ -9,6 +9,7 @@ import { exportData, importData, previewImport, resetRecords } from '../../core/
 import { RATE_MAX, RATE_MIN } from '../../tts.js';
 import { primaryButton, secondaryButton } from '../components/button.js';
 import { loadCore } from '../data.js';
+import { THEME_EVENT } from '../theme.js';
 import { screenHead } from './shell.js';
 
 const NEW_PER_DAY = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -85,12 +86,18 @@ function ttsCard(storage, tts) {
   return card;
 }
 
-/** 테마 (PRD F19): 1차 버전은 노선도만 */
+/** 테마 (PRD F19): 바꾸면 바로 저장하고 지금 화면을 새 테마로 다시 그린다 */
+export function setTheme(storage, theme) {
+  storage.write('settings', { ...storage.read('settings'), theme, themeOffered: true });
+  window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: theme }));
+}
+
 function themeCard(storage) {
   return h('section', { class: 'card settings-theme' },
     h('h2', { class: 'card-title' }, t('settings.theme')),
     h('div', { class: 'fields' },
-      field(t('settings.themePick'), select(storage.read('settings').theme, [['transit', t('settings.themeTransit')], ['constellation', t('settings.themeConstellation'), true]], () => {}))));
+      field(t('settings.themePick'), select(storage.read('settings').theme, [['transit', t('settings.themeTransit')], ['constellation', t('settings.themeConstellation')]],
+        (v) => setTheme(storage, v)), t('settings.themeNote'))));
 }
 
 /** 내보내기 파일 이름: hanja-to-kanji-backup-YYYYMMDD.json */

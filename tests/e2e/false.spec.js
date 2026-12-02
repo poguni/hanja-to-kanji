@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const getJson = async (page, name) => (await (await page.request.get(`/data/${name}.json`)).json());
@@ -30,7 +30,7 @@ async function addItem(page, f) {
 // 큐레이션 목록에 없는 단어(覚悟: 각오 — 실제로는 뜻이 비슷하지만 입력 테스트용)
 const KAKUGO = { w: '覚悟', r: 'かくご', type: 'nuance', ja: '각오', koFalse: '깨달음', risk: 2, ex: '覚悟はできている。', exKo: '각오는 되어 있다.' };
 
-test('목록: 큐레이션 전부, 분류 탭, 위험도 높은 순, 항목마다 착각하기 쉬운 뜻과 예문', async ({ page }) => {
+test('목록: 큐레이션 전부, 분류 탭, 위험도 높은 순, 항목마다 착각하기 쉬운 뜻과 예문', async ({ page, T }) => {
   const { f: curated } = await getJson(page, 'falsefriends');
   await page.goto('/#/false');
   await expect(page.locator('.false-item')).toHaveCount(curated.length);
@@ -46,7 +46,7 @@ test('목록: 큐레이션 전부, 분류 탭, 위험도 높은 순, 항목마�
   await expect(page.getByRole('tab', { name: /^뜻이 완전히 다름/ })).toHaveAttribute('aria-selected', 'true');
 });
 
-test('추가한 항목이 새로 고침 뒤에도 있고, 내보내기 → 가져오기 뒤에도 있다', async ({ page, browser }) => {
+test('추가한 항목이 새로 고침 뒤에도 있고, 내보내기 → 가져오기 뒤에도 있다', async ({ page, browser, T }) => {
   await page.goto('/#/false');
   await addItem(page, KAKUGO);
   await expect(item(page, '覚悟')).toContainText('내가 추가');
@@ -70,7 +70,7 @@ test('추가한 항목이 새로 고침 뒤에도 있고, 내보내기 → 가�
   await context.close();
 });
 
-test('큐레이션 항목을 고치면 "내가 고침", 원래대로로 되돌리고, 내가 추가한 항목은 지운다', async ({ page }) => {
+test('큐레이션 항목을 고치면 "내가 고침", 원래대로로 되돌리고, 내가 추가한 항목은 지운다', async ({ page, T }) => {
   const { f: curated } = await getJson(page, 'falsefriends');
   const first = curated.find((f) => f.w === '勉強');
   await seed(page, { 'user.falsefriends': [{ ...KAKUGO, st: 'user' }] });
@@ -90,7 +90,7 @@ test('큐레이션 항목을 고치면 "내가 고침", 원래대로로 되돌�
   expect(await store(page, 'h2k.user.falsefriends')).toEqual([]);
 });
 
-test('필수 칸이 빠지면 저장하지 않고 알려 준다', async ({ page }) => {
+test('필수 칸이 빠지면 저장하지 않고 알려 준다', async ({ page, T }) => {
   await page.goto('/#/false');
   await page.getByRole('button', { name: '항목 추가' }).click();
   const form = page.locator('.false-form');
@@ -101,7 +101,7 @@ test('필수 칸이 빠지면 저장하지 않고 알려 준다', async ({ page 
   expect(await store(page, 'h2k.user.falsefriends')).toBeNull();
 });
 
-test('한꺼번에 학습에 넣기: 단어 데이터에 있는 항목이 뜻 카드로 들어가고, 없는 것은 알려 준다', async ({ page }) => {
+test('한꺼번에 학습에 넣기: 단어 데이터에 있는 항목이 뜻 카드로 들어가고, 없는 것은 알려 준다', async ({ page, T }) => {
   const { f: curated } = await getJson(page, 'falsefriends');
   const { w: words } = await getJson(page, 'words');
   const inWords = curated.filter((f) => f.w in words);
@@ -114,7 +114,7 @@ test('한꺼번에 학습에 넣기: 단어 데이터에 있는 항목이 뜻 �
   await expect(item(page, inWords[0].w)).toContainText('학습 중');
 });
 
-test('뜻 문제: 주의 어휘 단어에는 ⚠ 꼬리표, 오답 보기에 한국어 직역 뜻(내가 고친 뜻 포함) 1개', async ({ page }) => {
+test('뜻 문제: 주의 어휘 단어에는 ⚠ 꼬리표, 오답 보기에 한국어 직역 뜻(내가 고친 뜻 포함) 1개', async ({ page, T }) => {
   await seed(page, {
     cards: { 'w:勉強:meaning': OLD_DUE },
     settings: { newPerDay: 0 },
@@ -126,13 +126,13 @@ test('뜻 문제: 주의 어휘 단어에는 ⚠ 꼬리표, 오답 보기에 한
   await expect(page.locator('.choice', { hasText: '억지로 공부시킴' })).toHaveCount(1);
 });
 
-test('단어 노선: 내가 추가한 주의 어휘도 경고 표시', async ({ page }) => {
+test('단어 노선: 내가 추가한 주의 어휘도 경고 표시', async ({ page, T }) => {
   await seed(page, { 'user.falsefriends': [{ ...KAKUGO, w: '学生', r: 'がくせい', st: 'user' }] });
   await page.goto('/#/explore?k=%E7%94%9F&view=words');
   await expect(page.locator('.ev-w[data-id="学生"]')).toHaveAttribute('data-ff', '');
 });
 
-test('주의 어휘 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음(입력 칸 포함)', async ({ page }) => {
+test('주의 어휘 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음(입력 칸 포함)', async ({ page, T }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/#/false');

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 // 브라우저 음성 엔진을 가짜로 바꾼다: voices 목록을 정하고, 읽은 내용을 window.__spoken에 남긴다.
 async function fakeSpeech(page, voices, { settings = {} } = {}) {

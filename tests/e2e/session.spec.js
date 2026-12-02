@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 // 실제 시각을 쓴다(응답 시간 ms·performance.now를 재야 하므로). 기한은 아주 옛날로 둔다.
@@ -20,7 +20,7 @@ const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getIte
 const board = (page) => page.locator('.quiz-board');
 const openChoices = (page) => page.locator('.choice:not([disabled])');
 
-test('숫자키(보기)와 Enter(다음)만으로 세션 하나를 끝까지 푼다', async ({ page }) => {
+test('숫자키(보기)와 Enter(다음)만으로 세션 하나를 끝까지 푼다', async ({ page, T }) => {
   await setup(page, { cards: reviewCards('一二'), newPerDay: 1 });
   await expect(board(page)).toBeVisible();
   for (let i = 0; i < 40; i++) {
@@ -33,7 +33,7 @@ test('숫자키(보기)와 Enter(다음)만으로 세션 하나를 끝까지 푼
   expect(session.pos).toBe(session.items.length);
 });
 
-test('답한 뒤 해설이 100ms 이내에 보인다', async ({ page }) => {
+test('답한 뒤 해설이 100ms 이내에 보인다', async ({ page, T }) => {
   await setup(page, { cards: reviewCards('一') });
   await expect(openChoices(page)).toHaveCount(4);
   const [shown, ms] = await page.evaluate(() => {
@@ -45,7 +45,7 @@ test('답한 뒤 해설이 100ms 이내에 보인다', async ({ page }) => {
   expect(ms).toBeLessThan(100);
 });
 
-test('세션 중간에 새로 고침하면 같은 문제(같은 보기)부터 이어진다, 홈에는 이어서 타기', async ({ page }) => {
+test('세션 중간에 새로 고침하면 같은 문제(같은 보기)부터 이어진다, 홈에는 이어서 타기', async ({ page, T }) => {
   await setup(page, { cards: reviewCards('一二三') });
   await expect(openChoices(page)).toHaveCount(4);
   await page.keyboard.press('1');
@@ -57,11 +57,11 @@ test('세션 중간에 새로 고침하면 같은 문제(같은 보기)부터 �
   await expect(page.locator('.choice-text')).toHaveText(choices);
 
   await page.goto('/#/today');
-  await expect(page.getByRole('button', { name: '이어서 타기' })).toBeVisible();
+  await expect(page.getByRole('button', { name: T('today.resume') })).toBeVisible();
   await expect(page.locator('.tp-review')).toContainText('3');
 });
 
-test('틀린 카드는 세션 끝에 한 번 더 나오고, 저장된 단계는 첫 답 기준', async ({ page }) => {
+test('틀린 카드는 세션 끝에 한 번 더 나오고, 저장된 단계는 첫 답 기준', async ({ page, T }) => {
   await setup(page, { cards: reviewCards('一二') });
   await expect(openChoices(page)).toHaveCount(4);
   const first = await board(page).getAttribute('data-card');
@@ -85,7 +85,7 @@ test('틀린 카드는 세션 끝에 한 번 더 나오고, 저장된 단계는 
   expect(log.map((e) => [e.ok, e.unk, e.retry ?? false])).toEqual([[false, true, false], [true, false, true]]);
 });
 
-test('응답 기록에 card·ok·ms·hint·rules·wrongType이 모두 저장된다', async ({ page }) => {
+test('응답 기록에 card·ok·ms·hint·rules·wrongType이 모두 저장된다', async ({ page, T }) => {
   await setup(page, { cards: reviewCards('学') });
   await expect(openChoices(page)).toHaveCount(4);
   await page.getByRole('button', { name: '힌트 · 한국 한자음' }).click();
@@ -97,7 +97,7 @@ test('응답 기록에 card·ok·ms·hint·rules·wrongType이 모두 저장된�
   expect(entry.ok ? entry.wrongType : typeof entry.wrongType).toBe(entry.ok ? null : 'string');
 });
 
-test('새 한자: 소개(한국 한자음·노선) → 읽기 추측 → 정보판과 추천 단어 추가', async ({ page }) => {
+test('새 한자: 소개(한국 한자음·노선) → 읽기 추측 → 정보판과 추천 단어 추가', async ({ page, T }) => {
   await setup(page, { newPerDay: 1 });
   await expect(page.locator('.intro-rules')).toBeVisible();
   const card = await board(page).getAttribute('data-card');
@@ -106,12 +106,12 @@ test('새 한자: 소개(한국 한자음·노선) → 읽기 추측 → 정보�
   await page.keyboard.press('1');
   await expect(page.locator('.quiz-explain')).toBeVisible();
   await expect(page.locator('.board')).toBeVisible();
-  await expect(page.getByText(/단어 카드 \d개를 노선에 추가했어요/)).toBeVisible();
+  await expect(page.getByText(new RegExp(T('quiz.wordsAdded', { n: '\\d' })))).toBeVisible();
   const cards = await store(page, 'h2k.cards');
   expect(cards[card].stage).toBe(1);
 });
 
-test('세션의 모든 단계(소개·문제·해설·결과)에서 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page }) => {
+test('세션의 모든 단계(소개·문제·해설·결과)에서 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page, T }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });

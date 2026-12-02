@@ -1,11 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
 const getJson = async (page, name) => (await (await page.request.get(`/data/${name}.json`)).json());
 
-test('모든 규칙 카드에 적중률·예외 목록이 표시되고, 숫자가 rules.json 값과 같다', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', '28개 카드를 한 너비에서 확인');
+test('모든 규칙 카드에 적중률·예외 목록이 표시되고, 숫자가 rules.json 값과 같다', async ({ page, T }, info) => {
+  test.skip(info.project.use.viewport.width !== 1440, '28개 카드를 한 너비에서 확인');
   test.setTimeout(90_000);
   const { r: rules } = await getJson(page, 'rules');
   await page.goto('/#/rules');
@@ -22,16 +22,16 @@ test('모든 규칙 카드에 적중률·예외 목록이 표시되고, 숫자�
   }
 });
 
-test('집중 퀴즈: 10문항 모두 그 규칙대로 읽히는 한자이고, 카드·오늘 세션은 바뀌지 않는다', async ({ page }) => {
+test('집중 퀴즈: 10문항 모두 그 규칙대로 읽히는 한자이고, 카드·오늘 세션은 바뀌지 않는다', async ({ page, T }) => {
   const { k: kanji } = await getJson(page, 'kanji');
   await page.goto('/#/rules/fin_k');
-  await page.getByRole('button', { name: '이 규칙 집중 운행 (10문항)' }).click();
+  await page.getByRole('button', { name: T('rules.focus') }).click();
   const seen = [];
   for (let i = 0; i < 40 && !(await page.locator('.session-result').isVisible()); i++) {
     if (await page.locator('.choice:not([disabled])').count()) {
       const id = await page.locator('.quiz-board').getAttribute('data-card');
       if (!seen.includes(id)) seen.push(id);
-      await expect(page.locator('.quiz-kind')).toHaveText(/집중 운행|다시 한 번/);
+      await expect(page.locator('.quiz-kind')).toHaveText(new RegExp(`${T('quiz.kindFocus')}|${T('quiz.kindRetry')}`));
       await page.keyboard.press('1');
     } else {
       await page.keyboard.press('Enter');
@@ -54,7 +54,7 @@ test('집중 퀴즈: 10문항 모두 그 규칙대로 읽히는 한자이고, �
   await expect(page.locator('.rule-mine')).toContainText('이 규칙이 쓰인 10문항 중');
 });
 
-test('퀴즈 해설과 새 한자 정보판의 규칙에서 규칙 카드로 간다', async ({ page }) => {
+test('퀴즈 해설과 새 한자 정보판의 규칙에서 규칙 카드로 간다', async ({ page, T }) => {
   await page.addInitScript(() => {
     if (sessionStorage.getItem('seeded')) return;
     localStorage.setItem('h2k.settings', JSON.stringify({ newPerDay: 1 }));
@@ -72,14 +72,14 @@ test('퀴즈 해설과 새 한자 정보판의 규칙에서 규칙 카드로 간
   await expect(page.locator('.rule-hit')).toBeVisible();
 });
 
-test('결합 규칙 카드는 단어 단위로 세고, 단어 읽기로 집중 운행한다(M4-2)', async ({ page }) => {
+test('결합 규칙 카드는 단어 단위로 세고, 단어 읽기로 집중 운행한다(M4-2)', async ({ page, T }) => {
   await page.goto('/#/rules/cmb_sokuon_k');
   await expect(page.locator('.rule-hit-text')).toContainText('단어');
-  await expect(page.getByRole('button', { name: /집중 운행/ })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: T('rules.focus') })).toHaveCount(1);
   await expect(page.getByText('규칙대로 바뀐 단어와 바뀌지 않은 단어를 섞어')).toBeVisible();
 });
 
-test('규칙 목록·카드: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page }) => {
+test('규칙 목록·카드: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page, T }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/#/rules');

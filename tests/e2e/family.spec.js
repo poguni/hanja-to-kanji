@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const getJson = async (page, name) => (await (await page.request.get(`/data/${name}.json`)).json());
@@ -14,7 +14,7 @@ async function seed(page, state) {
   }, state);
 }
 
-test('새 한자를 배우면 그 한자가 든 추천 단어 1~2개가 단어 카드로 SRS에 들어간다', async ({ page }) => {
+test('새 한자를 배우면 그 한자가 든 추천 단어 1~2개가 단어 카드로 SRS에 들어간다', async ({ page, T }) => {
   await seed(page, { settings: { newPerDay: 1 }, cards: known('工'), studylist: ['江'] });
   await page.goto('/#/session');
   await expect(page.locator('.quiz-board')).toHaveAttribute('data-card', 'k:江:on');
@@ -34,7 +34,7 @@ test('새 한자를 배우면 그 한자가 든 추천 단어 1~2개가 단어 �
   expect(session.items.filter((i) => i.kind === 'word').map((i) => i.card).sort()).toEqual(added.sort());
 });
 
-test('아는 한자(工)와 같은 소리 가족이면 새 한자 소개와 해설에 힌트가 나온다', async ({ page }) => {
+test('아는 한자(工)와 같은 소리 가족이면 새 한자 소개와 해설에 힌트가 나온다', async ({ page, T }) => {
   await seed(page, { settings: { newPerDay: 1 }, cards: known('工'), studylist: ['江'] });
   await page.goto('/#/session');
   await expect(page.locator('.family-hint')).toContainText('같은 소리 가족: 아는 한자 工(こう)');
@@ -44,20 +44,20 @@ test('아는 한자(工)와 같은 소리 가족이면 새 한자 소개와 해�
   await auditPage(page);
 });
 
-test('아는 가족 한자가 없으면 힌트를 보이지 않는다', async ({ page }) => {
+test('아는 가족 한자가 없으면 힌트를 보이지 않는다', async ({ page, T }) => {
   await seed(page, { settings: { newPerDay: 1 }, studylist: ['江'] });
   await page.goto('/#/session');
   await expect(page.locator('.intro-rules')).toBeVisible();
   await expect(page.locator('.family-hint')).toHaveCount(0);
 });
 
-test('역 정보의 같은 소리 가족 카드: 구성원의 한국 한자음·음독 표와 일치율', async ({ page }, info) => {
+test('역 정보의 같은 소리 가족 카드: 구성원의 한국 한자음·음독 표와 일치율', async ({ page, T }, info) => {
   const { f: families } = await getJson(page, 'families');
   const { k: kanji } = await getJson(page, 'kanji');
   const fam = families[kanji['江'].fam];
   await seed(page, { cards: known('工') });
   await page.goto('/#/explore?k=%E6%B1%9F');
-  if (info.project.name !== 'desktop') await page.locator('.explore-side .sheet-open').click();
+  if (info.project.use.viewport.width < 1024) await page.locator('.explore-side .sheet-open').click();
   const card = page.locator('.explore-family');
   await expect(card).toContainText(`일치율 ${Math.round(fam.match * 100)}%`);
   await expect(card.locator('tbody tr')).toHaveCount(fam.members.length);
@@ -67,7 +67,7 @@ test('역 정보의 같은 소리 가족 카드: 구성원의 한국 한자음·
   await expect(page).toHaveURL(/k=%E5%B7%A5/);
 });
 
-test('오늘의 추천 단어 10개: 새 한자는 1개 이하, 아는 한자가 없으면 안내', async ({ page }) => {
+test('오늘의 추천 단어 10개: 새 한자는 1개 이하, 아는 한자가 없으면 안내', async ({ page, T }) => {
   const { k: kanji } = await getJson(page, 'kanji');
   const n5 = Object.keys(kanji).filter((c) => kanji[c].jlpt === 5);
   await seed(page, { cards: known(n5.join('')) });
@@ -84,12 +84,12 @@ test('오늘의 추천 단어 10개: 새 한자는 1개 이하, 아는 한자가
   await expect(page.locator('.ev-start')).toBeVisible();
 });
 
-test('아는 한자가 없으면 추천 대신 안내가 나온다', async ({ page }) => {
+test('아는 한자가 없으면 추천 대신 안내가 나온다', async ({ page, T }) => {
   await page.goto('/#/explore');
   await expect(page.locator('.explore-today')).toContainText('아직 아는 한자가 없어요');
 });
 
-test('단어 노선의 배우기 좋은 단어에는 노란 고리와 "추천" 꼬리표', async ({ page }) => {
+test('단어 노선의 배우기 좋은 단어에는 노란 고리와 "추천" 꼬리표', async ({ page, T }) => {
   await page.goto('/#/explore?k=%E7%94%9F&view=words');
   await expect(page.locator('.ev-start')).toBeVisible();
   const good = page.locator('.ev-w[data-good]');
@@ -98,7 +98,7 @@ test('단어 노선의 배우기 좋은 단어에는 노란 고리와 "추천" �
   await expect(page.locator('.ev-w:not([data-good]) .ev-good-tag')).toHaveCount(0);
 });
 
-test('추천·가족 카드 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page }, info) => {
+test('추천·가족 카드 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page, T }, info) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await seed(page, { cards: known('一二三人大学生先工') });
@@ -106,7 +106,7 @@ test('추천·가족 카드 화면: 가로 스크롤 없음, 44px, lang="ja", �
   await expect(page.locator('.explore-today li').first()).toBeVisible();
   await auditPage(page);
   await page.goto('/#/explore?k=%E6%B1%9F');
-  if (info.project.name !== 'desktop') await page.locator('.explore-side .sheet-open').click();
+  if (info.project.use.viewport.width < 1024) await page.locator('.explore-side .sheet-open').click();
   await expect(page.locator('.explore-family')).toBeVisible();
   await auditPage(page);
   expect(errors).toEqual([]);

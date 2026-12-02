@@ -1,8 +1,8 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
-const isMobile = (info) => info.project.name !== 'desktop';
+const isMobile = (info) => info.project.use.viewport.width < 1024;
 
 /** 데스크톱은 위쪽 띠의 검색칸, 스마트폰은 화면 머리의 검색칸 */
 async function searchFor(page, info, q) {
@@ -17,7 +17,7 @@ async function openDetail(page, info) {
   await expect(page.locator('.explore-detail .board')).toBeVisible();
 }
 
-test("한국 한자음 '학'으로 찾고 学을 누르면 역 정보가 나온다", async ({ page }, info) => {
+test("한국 한자음 '학'으로 찾고 学을 누르면 역 정보가 나온다", async ({ page, T }, info) => {
   await page.goto('/#/explore');
   await searchFor(page, info, '학');
   await expect(page.locator('.explore-results .card-title')).toHaveText("'학' 검색 결과");
@@ -29,14 +29,14 @@ test("한국 한자음 '학'으로 찾고 学을 누르면 역 정보가 나온�
   await expect(page.locator('.explore-facts')).toContainText('한국 정자체');
 });
 
-test('정자체 學으로 찾으면 学의 역 정보가 바로 열린다', async ({ page }, info) => {
+test('정자체 學으로 찾으면 学의 역 정보가 바로 열린다', async ({ page, T }, info) => {
   await page.goto('/#/explore?q=%E5%AD%B8');
   await openDetail(page, info);
   await expect(page.locator('.explore-detail .board-char')).toHaveText('学');
   await expect(page.locator('.explore-trad')).toHaveText('學');
 });
 
-test("영어 뜻 'airport'로 찾으면 空港이 맨 앞, 단어의 한자로 역 정보를 연다", async ({ page }, info) => {
+test("영어 뜻 'airport'로 찾으면 空港이 맨 앞, 단어의 한자로 역 정보를 연다", async ({ page, T }, info) => {
   await page.goto('/#/explore');
   await searchFor(page, info, 'airport');
   const first = page.locator('.explore-results .explore-word').first();
@@ -46,7 +46,7 @@ test("영어 뜻 'airport'로 찾으면 空港이 맨 앞, 단어의 한자로 �
   await expect(page.locator('.explore-detail .board-char')).toHaveText('港');
 });
 
-test('역 정보: 규칙 배지(✓ 규칙형/⚠ 예외)는 규칙 카드로 가고, 학습 목록에 넣을 수 있다', async ({ page }, info) => {
+test('역 정보: 규칙 배지(✓ 규칙형/⚠ 예외)는 규칙 카드로 가고, 학습 목록에 넣을 수 있다', async ({ page, T }, info) => {
   await page.goto('/#/explore?k=%E5%9B%BD'); // 国: 받침 ㄱ ✓, 모음 ㅜ ⚠
   await openDetail(page, info);
   const rules = page.locator('.explore-detail .board-rules li');
@@ -65,7 +65,7 @@ test('역 정보: 규칙 배지(✓ 규칙형/⚠ 예외)는 규칙 카드로 �
   await expect(page).toHaveURL(/#\/rules\/fin_k$/);
 });
 
-test('정복 지도의 "정보 열기"로 그 한자의 역 정보가 열린다', async ({ page }, info) => {
+test('정복 지도의 "정보 열기"로 그 한자의 역 정보가 열린다', async ({ page, T }, info) => {
   await page.goto('/#/map');
   await page.locator('.map-grid .mc[data-c="学"]').click(); // 처음에 펼쳐진 N5 묶음
   await page.locator('.map-open').click();
@@ -73,7 +73,7 @@ test('정복 지도의 "정보 열기"로 그 한자의 역 정보가 열린다'
   await expect(page.locator('.explore-detail .board-char')).toHaveText('学');
 });
 
-test('스마트폰: 시트가 탭 바 바로 위에 붙고, "정보 열기"로 펼치고 "접기"로 접는다', async ({ page }, info) => {
+test('스마트폰: 시트가 탭 바 바로 위에 붙고, "정보 열기"로 펼치고 "접기"로 접는다', async ({ page, T }, info) => {
   test.skip(!isMobile(info), '스마트폰 너비에서만');
   await page.goto('/#/explore?k=%E6%B8%AF');
   const side = page.locator('.explore-side');
@@ -90,7 +90,7 @@ test('스마트폰: 시트가 탭 바 바로 위에 붙고, "정보 열기"로 �
   await expect(page.locator('.explore-detail')).toBeHidden();
 });
 
-test('데스크톱: 역 정보는 오른쪽 1/3 패널(시트 없음)', async ({ page }, info) => {
+test('데스크톱: 역 정보는 오른쪽 1/3 패널(시트 없음)', async ({ page, T }, info) => {
   test.skip(isMobile(info), '데스크톱 너비에서만');
   await page.goto('/#/explore?k=%E6%B8%AF');
   await expect(page.locator('.explore-detail .board')).toBeVisible();
@@ -102,12 +102,12 @@ test('데스크톱: 역 정보는 오른쪽 1/3 패널(시트 없음)', async ({
   expect(side.width / (main.width + side.width)).toBeLessThan(0.4);
 });
 
-test('없는 말을 찾으면 안내가 나온다', async ({ page }) => {
+test('없는 말을 찾으면 안내가 나온다', async ({ page, T }) => {
   await page.goto('/#/explore?q=zzzz');
   await expect(page.getByText('찾는 한자나 단어가 없어요')).toBeVisible();
 });
 
-test('탐색 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page }, info) => {
+test('탐색 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page, T }, info) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/#/explore');

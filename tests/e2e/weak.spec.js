@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const T = '2026-12-01T08:00:00+09:00';
@@ -24,24 +24,24 @@ async function seed(page, log) {
   }, log);
 }
 
-test('정답률이 가장 낮은 규칙이 오늘 화면과 규칙 목록의 지연 안내에 뜬다', async ({ page }) => {
+test('정답률이 가장 낮은 규칙이 오늘 화면과 규칙 목록의 지연 안내에 뜬다', async ({ page, T }) => {
   await seed(page, LOG);
   await page.goto('/#/today');
-  const card = page.locator('.warn-card', { hasText: '지연 안내' });
+  const card = page.locator('.warn-card:has(a[href*="focus="])');
   await expect(card).toHaveCount(1);
-  await expect(card.locator('.warn-title')).toHaveText('3호선 지연 안내');
+  await expect(card.locator('.warn-title')).toHaveText(T('weak.title', { line: 3 }));
   await expect(card.locator('.warn-text')).toHaveText('받침 ㅂ → う 정답률 33% · 자주 틀리는 유형: 장음 혼동');
 
   await page.goto('/#/rules');
-  await expect(page.locator('.warn-card .warn-title')).toHaveText('3호선 지연 안내');
+  await expect(page.locator('.warn-card .warn-title')).toHaveText(T('weak.title', { line: 3 }));
   await page.getByRole('link', { name: '규칙 약점 보기' }).click();
   await expect(page).toHaveURL(/#\/rules\/weak$/);
 });
 
-test('규칙 약점: 집중 운행 추천(낮은 순, 참고 규칙 제외), 규칙별 정답률·시도 수, 오답 원인, 약점 한자', async ({ page }) => {
+test('규칙 약점: 집중 운행 추천(낮은 순, 참고 규칙 제외), 규칙별 정답률·시도 수, 오답 원인, 약점 한자', async ({ page, T }) => {
   await seed(page, LOG);
   await page.goto('/#/rules/weak');
-  await expect(page.locator('.weak-recommend .warn-title')).toHaveText(['3호선 지연 안내', '1호선 지연 안내']);
+  await expect(page.locator('.weak-recommend .warn-title')).toHaveText([T('weak.title', { line: 3 }), T('weak.title', { line: 1 })]);
 
   await expect(page.locator('.weak-row')).toHaveCount(4);
   const rowOf = (id) => page.locator(`.weak-row[data-rule="${id}"]`);
@@ -59,19 +59,19 @@ test('규칙 약점: 집중 운행 추천(낮은 순, 참고 규칙 제외), 규
 
   await page.locator('.weak-recommend .warn-action').first().click();
   await expect(page).toHaveURL(/#\/session\?focus=fin_b_u/);
-  await expect(page.locator('.quiz-kind')).toHaveText('집중 운행');
+  await expect(page.locator('.quiz-kind')).toHaveText(T('quiz.kindFocus'));
 });
 
-test('기록이 없으면 지연 안내가 없고, 약점 화면은 안내만 보인다', async ({ page }) => {
+test('기록이 없으면 지연 안내가 없고, 약점 화면은 안내만 보인다', async ({ page, T }) => {
   await seed(page, []);
   await page.goto('/#/today');
   await expect(page.locator('.today-route')).toBeVisible();
-  await expect(page.locator('.warn-card', { hasText: '지연 안내' })).toHaveCount(0);
+  await expect(page.locator('.warn-card:has(a[href*="focus="])')).toHaveCount(0);
   await page.goto('/#/rules/weak');
   await expect(page.getByText('아직 푼 문제가 없어요.')).toBeVisible();
 });
 
-test('규칙 약점 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page }) => {
+test('규칙 약점 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page, T }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await seed(page, LOG);

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { auditPage } from './audit.js';
 
 const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), key);
@@ -14,7 +14,7 @@ async function correctIndex(page, kanji) {
   return texts.indexOf(want);
 }
 
-test('첫 실행: 오늘 화면의 안내 → 진단(모두 모르겠음) → 결과 → 오늘 화면', async ({ page }) => {
+test('첫 실행: 오늘 화면의 안내 → 진단(모두 모르겠음) → 결과 → 오늘 화면', async ({ page, T }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/#/today');
@@ -28,18 +28,18 @@ test('첫 실행: 오늘 화면의 안내 → 진단(모두 모르겠음) → �
   await auditPage(page);
   for (let i = 0; i < 15; i++) await page.getByRole('button', { name: '모르겠음' }).click();
 
-  await expect(page.getByText('15문항을 풀었어요. 이미 아는 한자 0개를 개통했어요.')).toBeVisible();
+  await expect(page.getByText(T('placement.resultLead', { q: 15, n: 0 }))).toBeVisible();
   await expect(page.locator('.placement-row').first()).toContainText('정답률 0%');
   await auditPage(page);
   expect(await store(page, 'h2k.placement')).toMatchObject({ levels: { N5: 0 } });
 
-  await page.getByRole('button', { name: '오늘의 노선으로' }).click();
+  await page.getByRole('button', { name: T('placement.home') }).click();
   await expect(page.locator('.today-route')).toBeVisible();
   await expect(page.locator('.today-welcome')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test('N5를 모두 맞히면(키보드) N5 전체가 익숙함 단계로 개통되고 N4로 넘어간다', async ({ page }) => {
+test('N5를 모두 맞히면(키보드) N5 전체가 익숙함 단계로 개통되고 N4로 넘어간다', async ({ page, T }) => {
   const { k: kanji } = await (await page.request.get('/data/kanji.json')).json();
   const n5 = Object.keys(kanji).filter((c) => kanji[c].jlpt === 5 && kanji[c].rep);
   await page.goto('/#/placement');
@@ -52,7 +52,7 @@ test('N5를 모두 맞히면(키보드) N5 전체가 익숙함 단계로 개통�
   await expect(page.locator('.session-count')).toHaveText('N4 · 1/15');
   for (let i = 0; i < 15; i++) await page.getByRole('button', { name: '모르겠음' }).click();
 
-  await expect(page.getByText(`30문항을 풀었어요. 이미 아는 한자 ${n5.length}개를 개통했어요.`)).toBeVisible();
+  await expect(page.getByText(T('placement.resultLead', { q: 30, n: n5.length }))).toBeVisible();
   await expect(page.locator('.placement-row').first()).toContainText(`${n5.length}/${n5.length}자`);
   const cards = await store(page, 'h2k.cards');
   expect(Object.keys(cards).length).toBe(n5.length);
@@ -60,12 +60,12 @@ test('N5를 모두 맞히면(키보드) N5 전체가 익숙함 단계로 개통�
   expect(await store(page, 'h2k.placement')).toMatchObject({ levels: { N5: 1, N4: 0 } });
 
   // 오늘의 새 역은 N5가 아니라 N4부터
-  await page.getByRole('button', { name: '오늘의 노선으로' }).click();
+  await page.getByRole('button', { name: T('placement.home') }).click();
   const first = await page.locator('.tp-new .tp-kanji').first().textContent();
   expect(kanji[first].jlpt).toBe(4);
 });
 
-test('건너뛰기: 오늘 화면의 안내가 사라지고 다시 나오지 않는다, 설정에서 다시 할 수 있다', async ({ page }) => {
+test('건너뛰기: 오늘 화면의 안내가 사라지고 다시 나오지 않는다, 설정에서 다시 할 수 있다', async ({ page, T }) => {
   await page.goto('/#/today');
   await page.locator('.today-welcome').getByRole('button', { name: '건너뛰기' }).click();
   await expect(page.locator('.today-welcome')).toHaveCount(0);

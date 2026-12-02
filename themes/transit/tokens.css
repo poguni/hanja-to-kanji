@@ -30,7 +30,7 @@
   --line-4: #6741D9;
   --line-5: #C92A2A;
   --line-ini: #0B7285;
-  --line-ref: #8A9099;
+  --line-ref: #646B75; /* 참고 배지 흰 글자 대비 5.38(WCAG AA, M4-5 axe 검사에서 #8A9099 3.21 → 수정) */
   --line-dim: #B8BEC8;
   --on-line: #FFFFFF;
 

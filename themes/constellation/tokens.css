@@ -1,0 +1,90 @@
+/* 한자 별자리 테마 토큰 (DESIGN.md 3장, 시안 C). 색 값은 이 파일에만 둔다. 이름은 노선도 테마와 같고 값만 다르다. */
+
+:root[data-theme="constellation"] {
+  color-scheme: dark;
+
+  /* 3.1 공통 의미 토큰 */
+  --bg: #0B1026;
+  --surface: #131A3A;
+  --surface-alt: #0E1430;
+  --surface-strong: #131A3A;
+  --surface-strong-2: #1B2350;
+  --text: #E9ECF8;
+  --text-muted: #A3ACCF;
+  --text-soft: #C4CAE4;
+  --text-on-strong: #E9ECF8;
+  --text-on-strong-muted: #A3ACCF;
+  --line: #1E2754;
+  --line-soft: #2E3A75;
+  --line-on-strong: #2E3A75;
+  --accent: #FFD27A;
+  --accent-ink: #0B1026;
+  --learning: #7FD8FF;
+  --unknown-line: #5B6696;
+  --warn-bg: #2A1730;
+  --warn-line: #FF9B8A;
+  --warn-text: #FFB4A6;
+  --focus: #7FD8FF;
+
+  /* 노선 색 이름은 공통 부품이 쓰므로 남겨 두되, 별자리는 색 대신 글자(배지·이름표)로 규칙을 구별한다 */
+  --line-1: #E9ECF8;
+  --line-2: #E9ECF8;
+  --line-3: #E9ECF8;
+  --line-4: #E9ECF8;
+  --line-5: #E9ECF8;
+  --line-ini: #E9ECF8;
+  --line-ref: #A3ACCF;
+  --line-dim: #2E3A75;
+  --on-line: #0B1026;
+
+  /* 3.3 별과 빛 */
+  --star-glow-on: 0 0 0 6px rgba(255, 210, 122, .18), 0 0 28px 6px rgba(255, 210, 122, .45);
+  --star-glow-learning: 0 0 18px 2px rgba(127, 216, 255, .35);
+  --star-glow-today: 0 0 0 10px rgba(127, 216, 255, .12), 0 0 44px 12px rgba(127, 216, 255, .45);
+  --button-glow: 0 0 30px rgba(255, 210, 122, .35);
+  --star-family: #FF9B8A;
+  --orbit-strong: rgba(127, 216, 255, .75);
+  --orbit-mid: rgba(127, 216, 255, .5);
+  --orbit-dim: rgba(255, 155, 138, .55);
+  --link-known: rgba(255, 210, 122, .55);
+  --sky-dots:
+    radial-gradient(circle at 12% 18%, #FFFFFF 0 1px, transparent 1.5px),
+    radial-gradient(circle at 37% 72%, #FFFFFF 0 1px, transparent 1.5px),
+    radial-gradient(circle at 64% 12%, #C9D2FF 0 1px, transparent 1.5px),
+    radial-gradient(circle at 82% 58%, #FFFFFF 0 1px, transparent 1.5px),
+    radial-gradient(circle at 27% 44%, #C9D2FF 0 .8px, transparent 1.2px),
+    radial-gradient(circle at 53% 34%, #FFFFFF 0 .8px, transparent 1.2px),
+    radial-gradient(circle at 91% 86%, #C9D2FF 0 1px, transparent 1.5px),
+    radial-gradient(circle at 7% 91%, #FFFFFF 0 .8px, transparent 1.2px);
+  --sky-size: 220px 180px;
+
+  /* 3.4 간격·모서리·그림자 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --page-pad: 40px;
+  --radius-sm: 999px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --border-strong: 1px;
+  --shadow-sheet: 0 -1px 0 #2E3A75;
+  --topbar-h: 76px;
+  --tabbar-h: 76px;
+  --rail-w: 240px;
+
+  /* 4.1 글꼴 */
+  --font-ko: 'Noto Sans KR', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-ja: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+  --font-num: 'Space Grotesk', 'Noto Sans KR', sans-serif;
+}
+
+@media (max-width: 639px) {
+  :root[data-theme="constellation"] {
+    --page-pad: 20px;
+  }
+}

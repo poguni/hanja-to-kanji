@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 import { readFile } from 'node:fs/promises';
 import { auditPage } from './audit.js';
 
@@ -39,7 +39,7 @@ async function newPage(browser) {
   return context.newPage();
 }
 
-test('내보낸 파일을 새 브라우저에서 가져오면(덮어쓰기) 카드 단계·기한·일별 통계가 같다', async ({ page, browser }) => {
+test('내보낸 파일을 새 브라우저에서 가져오면(덮어쓰기) 카드 단계·기한·일별 통계가 같다', async ({ page, browser, T }) => {
   await openSettings(page, { cards: CARDS, daily: DAILY, studylist: ['川'] });
   const download = await exportFile(page);
   expect(download.suggestedFilename()).toBe('hanja-to-kanji-backup-20261201.json');
@@ -60,7 +60,7 @@ test('내보낸 파일을 새 브라우저에서 가져오면(덮어쓰기) 카�
   await other.context().close();
 });
 
-test('병합하면 같은 카드는 더 최근에 학습한 기록이 남고, 다른 카드는 합쳐진다', async ({ page, browser }) => {
+test('병합하면 같은 카드는 더 최근에 학습한 기록이 남고, 다른 카드는 합쳐진다', async ({ page, browser, T }) => {
   await openSettings(page, { cards: CARDS, daily: DAILY });
   const file = await (await exportFile(page)).path();
 
@@ -77,7 +77,7 @@ test('병합하면 같은 카드는 더 최근에 학습한 기록이 남고, �
   await other.context().close();
 });
 
-test('이 앱의 백업 파일이 아니면 가져오지 않고 안내한다', async ({ page }) => {
+test('이 앱의 백업 파일이 아니면 가져오지 않고 안내한다', async ({ page, T }) => {
   await openSettings(page, { cards: CARDS });
   await page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
   await expect(page.getByText('이 앱의 백업 파일이 아니에요')).toBeVisible();
@@ -85,7 +85,7 @@ test('이 앱의 백업 파일이 아니면 가져오지 않고 안내한다', a
   expect(await store(page, 'h2k.cards')).toEqual(CARDS);
 });
 
-test('마지막 내보내기 8일 뒤 홈에 백업 알림, 6일 뒤에는 없음', async ({ page }) => {
+test('마지막 내보내기 8일 뒤 홈에 백업 알림, 6일 뒤에는 없음', async ({ page, T }) => {
   await seed(page, { cards: CARDS, daily: DAILY, backup: { lastExport: '2026-11-23T08:00:00+09:00' } }); // 8일 전
   await page.goto('/#/today');
   await expect(page.getByText('기록을 백업할 때예요')).toBeVisible();
@@ -98,19 +98,19 @@ test('마지막 내보내기 8일 뒤 홈에 백업 알림, 6일 뒤에는 없�
   await expect(page.getByText('기록을 백업할 때예요')).toHaveCount(0);
 });
 
-test('설정은 바로 저장되고 오늘 계획에 반영된다', async ({ page }) => {
+test('설정은 바로 저장되고 오늘 계획에 반영된다', async ({ page, T }) => {
   await openSettings(page);
-  await page.getByLabel('하루 새 역(한자) 수').selectOption('2');
+  await page.getByLabel(T('settings.newPerDay')).selectOption('2');
   await page.getByLabel('뜻 표기').selectOption('both');
-  await page.getByLabel('새 역 고르는 순서').selectOption('level');
+  await page.getByLabel(T('settings.order')).selectOption('level');
   expect(await store(page, 'h2k.settings')).toMatchObject({ newPerDay: 2, meaningLang: 'both', order: 'level' });
   await page.reload();
-  await expect(page.getByLabel('하루 새 역(한자) 수')).toHaveValue('2');
+  await expect(page.getByLabel(T('settings.newPerDay'))).toHaveValue('2');
   await page.goto('/#/today');
   await expect(page.locator('.tp-new .tp-kanji')).toHaveCount(2);
 });
 
-test('초기화는 두 번 확인한 뒤에만 기록을 지우고, 설정은 남긴다', async ({ page }) => {
+test('초기화는 두 번 확인한 뒤에만 기록을 지우고, 설정은 남긴다', async ({ page, T }) => {
   await openSettings(page, { cards: CARDS, daily: DAILY, settings: { newPerDay: 6 } });
   await page.getByRole('button', { name: '초기화하기' }).click();
   await page.getByRole('button', { name: '계속' }).click();
@@ -127,7 +127,7 @@ test('초기화는 두 번 확인한 뒤에만 기록을 지우고, 설정은 �
   expect(await store(page, 'h2k.settings')).toMatchObject({ newPerDay: 6 });
 });
 
-test('발음 설정: 음성·속도·자동 재생을 바꾸면 저장되고, 들어 보기는 고른 음성으로 읽는다', async ({ page }) => {
+test('발음 설정: 음성·속도·자동 재생을 바꾸면 저장되고, 들어 보기는 고른 음성으로 읽는다', async ({ page, T }) => {
   await page.addInitScript(() => {
     window.__spoken = [];
     const voices = [{ name: 'Kyoko', lang: 'ja-JP', voiceURI: 'Kyoko', localService: true }, { name: 'Google 日本語', lang: 'ja-JP', voiceURI: 'google-ja', localService: false }];
@@ -149,7 +149,7 @@ test('발음 설정: 음성·속도·자동 재생을 바꾸면 저장되고, �
   await auditPage(page);
 });
 
-test('설정 화면: 가로 스크롤 없음, 44px, lang="ja", 데이터 출처·비공식 급수 안내, 스크립트 오류 없음', async ({ page }) => {
+test('설정 화면: 가로 스크롤 없음, 44px, lang="ja", 데이터 출처·비공식 급수 안내, 스크립트 오류 없음', async ({ page, T }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });

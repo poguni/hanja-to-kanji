@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>한자음으로 읽는 일본어</title>
   <link id="theme-tokens" rel="stylesheet" href="themes/transit/tokens.css">
+  <!-- 별자리 테마를 고른 사람은 모듈을 받기 전에 어두운 바탕으로(밝은 화면이 번쩍이지 않게) -->
+  <script>try { if (JSON.parse(localStorage.getItem('h2k.settings') || '{}').theme === 'constellation') { document.documentElement.dataset.theme = 'constellation'; document.getElementById('theme-tokens').href = 'themes/constellation/tokens.css'; } } catch (e) {}</script>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/screens.css">

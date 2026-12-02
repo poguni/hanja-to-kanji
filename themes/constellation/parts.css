@@ -1,0 +1,177 @@
+/* 한자 별자리 전용 모양 (DESIGN 3.3·6.1·8장, 시안 C). 이 파일은 별자리 테마일 때만 불러온다. 색은 토큰만 쓴다. */
+
+/* ---- 화면 뼈대: 1024px 이상은 왼쪽 세로 레일(240px) ---- */
+@media (min-width: 1024px) {
+  #app { display: grid; grid-template-columns: var(--rail-w) minmax(0, 1fr); align-items: start; }
+  .topbar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--space-6);
+    padding: 28px 18px; border-right: 1px solid var(--line);
+  }
+  .topbar .search { order: 1; min-width: 0; }
+  .topnav { order: 2; flex: none; flex-direction: column; gap: var(--space-1); }
+  .topnav a { padding: 12px 14px; border-radius: var(--radius-md); }
+}
+.brand-mark { border: 0; background: var(--accent); color: transparent; box-shadow: inset -10px -4px 0 0 var(--surface-strong), var(--button-glow); }
+
+/* ---- 공통 컴포넌트를 둥글고 부드럽게 ---- */
+.screen-head { background: transparent; }
+.card { border: 1px solid var(--line); }
+.btn-primary { border-radius: 999px; box-shadow: var(--button-glow); }
+.btn-secondary { background: transparent; border: 1px solid var(--line-soft); }
+.icon-btn { border-radius: 50%; }
+.view-toggle { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; }
+.view-toggle-tab { border-radius: 999px; color: var(--text-soft); }
+.view-toggle-tab:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--accent); color: var(--accent-ink); }
+.badge { background: transparent; border: 1.5px solid var(--learning); color: var(--text); }
+.badge[data-line="ref"] { border-color: var(--unknown-line); border-style: dashed; color: var(--text-muted); }
+.board { border: 1px solid var(--line-soft); }
+.board-char { text-shadow: 0 0 24px var(--learning); }
+.choice { border: 1px solid var(--line-soft); }
+.choice-num { border-width: 1px; }
+.choice[data-state="correct"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); box-shadow: var(--button-glow); }
+.choice[data-state="correct"] .choice-num { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); }
+.choice[data-state="correct"] .choice-tag { background: var(--accent-ink); color: var(--accent); }
+.rule-bar, .map-bar { background-image: linear-gradient(var(--accent), var(--accent)); }
+.cs-sky { background-color: var(--surface-alt); background-image: var(--sky-dots); background-size: var(--sky-size); }
+
+/* 정복 지도 칸: 점선 별 = 모름 · 하늘색 테두리 = 학습 중 · 금색 테두리 = 익숙함 · 금색 채움 = 졸업 */
+.mc { background: var(--bg); border: 1.5px dashed var(--unknown-line); color: var(--text-muted); }
+.mc[data-s="learning"] { color: var(--learning); border: 2px solid var(--learning); }
+.mc[data-s="familiar"] { color: var(--accent); background: var(--bg); border: 2px solid var(--accent); }
+.mc[data-s="graduated"] { color: var(--accent-ink); background: var(--accent); border: 2px solid var(--accent); box-shadow: var(--star-glow-on); }
+.mc[aria-pressed="true"] { outline-color: var(--learning); box-shadow: 0 0 0 5px var(--bg); }
+
+/* ---- TodayProgress: 진행 고리 + 새 별 ---- */
+.cs-today { position: relative; display: flex; justify-content: center; padding: 56px 0 8px; }
+.cs-ring {
+  width: 230px; height: 230px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: conic-gradient(var(--accent) calc(var(--done) * 360deg), var(--line) 0);
+}
+.cs-ring-in {
+  width: 196px; height: 196px; border-radius: 50%; background: var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1);
+}
+.cs-ring-num { font-size: 56px; font-weight: 700; line-height: 1; }
+.cs-ring-label { font-size: 13px; color: var(--text-muted); }
+.cs-stops { list-style: none; margin: 0; padding: 0; position: absolute; left: 50%; top: calc(56px + 115px); width: 0; height: 0; }
+.cs-stops .tp-stop { position: absolute; display: none; }
+.cs-stops .tp-new {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%));
+}
+.cs-star {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  font-size: 20px; font-weight: 900; background: var(--bg); color: var(--text-muted); border: 1.5px dashed var(--unknown-line);
+}
+.cs-star[data-s="learning"], .tp-stop[data-state="current"] .cs-star { color: var(--learning); border: 2px solid var(--learning); box-shadow: var(--star-glow-learning); }
+.tp-new .tp-ko { font-size: 12px; color: var(--text-muted); }
+@media (max-width: 639px) {
+  .cs-today { padding-top: 40px; }
+  .cs-ring { width: 200px; height: 200px; }
+  .cs-ring-in { width: 170px; height: 170px; }
+  .cs-ring-num { font-size: 48px; }
+  .cs-stops { top: calc(40px + 100px); }
+}
+
+/* ---- LevelProgress: 급수별 고리 5개 ---- */
+.cs-levels .lp-line { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+.cs-levels .lp-stop { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.cs-lring {
+  width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: conic-gradient(var(--accent) calc(var(--done) * 360deg), var(--line) 0);
+}
+.cs-lring[data-far] { background: conic-gradient(var(--learning) calc(var(--done) * 360deg), var(--line) 0); }
+.cs-lring > span {
+  width: 48px; height: 48px; border-radius: 50%; background: var(--surface);
+  display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+}
+.cs-levels .lp-name { font-size: 13px; font-weight: 700; }
+.cs-levels .lp-stop[data-state="ahead"] .lp-name { font-weight: 400; color: var(--text-muted); }
+
+/* ---- ExploreView: 규칙 궤도 ---- */
+.ev-scroll { overflow-x: auto; }
+.ev-canvas { position: relative; margin: 0 auto; border-radius: var(--radius-lg); }
+.cs-orbit { position: absolute; border-radius: 50%; border: 2px solid var(--orbit-mid); }
+.cs-orbit[data-level="strong"] { border-color: var(--orbit-strong); }
+.cs-orbit[data-level="dim"] { border: 1.5px dashed var(--orbit-dim); }
+.cs-orbit-tag { position: absolute; transform: translate(-50%, -50%); padding: 2px; border-radius: 999px; background: var(--surface-alt); }
+.ev-st.cs-star { position: absolute; text-decoration: none; }
+.ev-st .ev-char { font-size: 20px; font-weight: 900; line-height: 1; color: inherit; }
+.ev-st:is([data-s="familiar"], [data-s="graduated"]),
+.cs-center:is([data-s="familiar"], [data-s="graduated"]) { background: var(--accent); color: var(--accent-ink); border: 0; box-shadow: var(--star-glow-on); }
+.ev-st[data-s="learning"] { color: var(--learning); border: 2px solid var(--learning); box-shadow: var(--star-glow-learning); }
+.ev-st[data-dual] { outline: 2px solid var(--accent); outline-offset: 5px; }
+.ev-st[data-today], .cs-center[data-today] { box-shadow: var(--star-glow-today); }
+.cs-star-lb {
+  position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  display: flex; align-items: center; gap: 3px; font-size: 11px; color: var(--text-muted); pointer-events: none;
+}
+.ev-badges { display: inline-flex; gap: 2px; }
+.ev-badges .badge { min-width: 16px; height: 16px; padding: 0 3px; font-size: 9px; border-width: 1px; }
+.cs-center {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 92px; height: 92px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg); color: var(--learning); border: 2px solid var(--learning); box-shadow: var(--star-glow-learning);
+}
+.cs-center .ev-char { font-size: 40px; font-weight: 900; color: inherit; }
+.cs-center-lb {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  display: flex; align-items: center; gap: var(--space-1); font-size: 12px; color: var(--text-muted);
+}
+.ev-tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; }
+.ev-legend { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: 14px; }
+.ev-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.ev-legend li[data-level="dim"] .ev-rule-link { color: var(--warn-text); }
+.ev-rule-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; }
+.ev-rule-stat { font-size: 13px; }
+@media (max-width: 639px) {
+  .cs-star-lb, .cs-center-lb .ev-tag { display: none; }
+  .cs-center { width: 64px; height: 64px; }
+  .cs-center .ev-char { font-size: 30px; }
+}
+
+/* 범례(공통 화면): 별 모양으로 */
+.ev-key .ev-dot, .ev-key .ev-x { display: inline-block; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: var(--bg); border: 1.5px dashed var(--unknown-line); }
+.ev-key .ev-dot:is([data-s="familiar"]) { background: var(--accent); border: 0; box-shadow: 0 0 8px var(--accent); }
+.ev-key .ev-dot[data-s="learning"] { border: 2px solid var(--learning); }
+.ev-key .ev-x { border: 2px solid var(--learning); outline: 2px solid var(--accent); outline-offset: 2px; }
+.ev-pill-key { display: inline-block; width: 30px; height: 18px; box-sizing: border-box; border-radius: 999px; background: var(--bg); border: 2px solid var(--learning); }
+.ev-pill-key[data-s="familiar"] { background: var(--accent); border-color: var(--accent); }
+.ev-pill-key[data-s="unknown"] { border: 1.5px dashed var(--unknown-line); }
+.ev-pill-key[data-good] { border: 2px dashed var(--learning); }
+.ev-pill-key[data-ff] { border: 2px solid var(--warn-line); background: var(--warn-bg); }
+.ev-level2-key { display: inline-block; width: 30px; height: 4px; border-radius: 2px; background: var(--line-soft); }
+
+/* ---- ExploreView: 별자리(vis-network) + 별 목록 ---- */
+.cs-sky-wrap { position: relative; }
+.cs-net { height: 520px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.cs-start {
+  position: absolute; left: var(--space-3); top: var(--space-3); padding: var(--space-1) var(--space-3);
+  display: flex; align-items: center; gap: var(--space-2); border-radius: 999px; background: var(--surface);
+}
+.ev-start-char { font-size: 22px; font-weight: 900; }
+.ev-start-tag { font-size: 12px; color: var(--accent); }
+.cs-star-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.cs-star-list .ev-w, .cs-star-list .ev-k {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-4); position: relative;
+  border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; text-decoration: none; cursor: pointer;
+  border: 1.5px dashed var(--unknown-line);
+}
+.cs-star-list :is(.ev-w, .ev-k)[data-s="learning"] { border: 2px solid var(--learning); }
+.cs-star-list :is(.ev-w, .ev-k):is([data-s="familiar"], [data-s="graduated"]) { border: 2px solid var(--accent); }
+.cs-star-list .ev-w[data-good] { border-style: dashed; border-color: var(--learning); }
+.cs-star-list .ev-w[data-ff] { border: 2px solid var(--warn-line); background: var(--warn-bg); }
+.cs-star-list .ev-w2 { cursor: default; opacity: .75; }
+.cs-star-list .ev-w[aria-expanded="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs-chip-char { font-size: 17px; font-weight: 700; }
+.cs-chip-sub { font-size: 12px; color: var(--text-muted); }
+.ev-good-tag { padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; }
+@media (max-width: 639px) {
+  .cs-net { height: 360px; }
+}
+@media (max-width: 639px) {
+  .cs-levels .lp-line { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); }
+  .cs-lring { width: 52px; height: 52px; }
+  .cs-lring > span { width: 40px; height: 40px; font-size: 11px; }
+}

@@ -14,6 +14,7 @@ import { loadCore } from '../data.js';
 import { screenHead } from './shell.js';
 import { skipPlacement } from './placement.js';
 import { weakest } from './rules.js';
+import { setTheme } from './settings.js';
 
 /**
  * 저장된 카드·설정으로 오늘 할 일을 만든다(학습 세션도 이 계획으로 시작).
@@ -89,7 +90,19 @@ function draw(root, data, { parts, storage }) {
       ? primaryButton({ label: t(vm.resume ? 'today.resume' : 'today.start'), onClick: () => { location.hash = buildHash('session'); } })
       : h('p', { class: 'today-done' }, t('today.done')));
 
+  // 시스템이 어두운 화면이면 별자리 테마를 한 번만 권한다 (PRD F19)
+  const settings = storage.read('settings');
+  const dark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+  const dismiss = () => { storage.write('settings', { ...storage.read('settings'), themeOffered: true }); draw(root, data, { parts, storage }); };
+  const offer = dark && settings.theme === 'transit' && !settings.themeOffered ? h('section', { class: 'card theme-offer' },
+    h('h2', { class: 'card-title' }, t('theme.offerTitle')),
+    h('p', {}, t('theme.offerBody')),
+    h('div', { class: 'settings-actions' },
+      primaryButton({ label: t('theme.offerYes'), arrow: false, onClick: () => setTheme(storage, 'constellation') }),
+      secondaryButton({ label: t('theme.offerNo'), onClick: dismiss }))) : null;
+
   const side = [
+    offer,
     vm.catchUp ? warnCard({ title: t('today.catchUp'), body: t('today.catchUpBody', { n: vm.overdue, cap: reviewCap }) }) : null,
     newKanji.length ? h('section', { class: 'card today-new' },
       h('h2', { class: 'card-title' }, t('kanji.new')),

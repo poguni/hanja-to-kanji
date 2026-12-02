@@ -21,6 +21,12 @@ CC BY-SA 데이터를 가공한 결과물이므로 **`data/` 폴더의 가공 �
 | 한국어 단어 뜻 | 자체 작성(영어 뜻을 바탕으로 초안 작성 후 검수) | — | 단어 카드 | CC BY-SA 4.0 (가공 데이터와 같음) |
 | 뜻이 다른 한자어 | 자체 큐레이션 | — | 주의 어휘, 착각 문장 퀴즈 | CC BY-SA 4.0 (가공 데이터와 같음) |
 
+## 함께 배포하는 프로그램
+
+| 프로그램 | 출처 | 버전 | 용도 | 라이선스 |
+|---|---|---|---|---|
+| vis-network | [visjs/vis-network](https://github.com/visjs/vis-network), Almende B.V. · visjs contributors | 10.1.5 (`vendor/vis-network/vis-network.min.js`, npm 패키지의 `standalone/umd`를 그대로 복사) | 별자리 테마의 '단어로 보기' 그림(그 보기를 처음 열 때만 받음) | Apache-2.0 또는 MIT 중 선택 — 라이선스 원문은 `vendor/vis-network/` |
+
 ## 참고 사항
 
 - **JLPT 급수**: JLPT 공식 한자·단어 목록은 2010년 개정 이후 공개되지 않았습니다. 앱의 급수 표시는 비공식 추정입니다.

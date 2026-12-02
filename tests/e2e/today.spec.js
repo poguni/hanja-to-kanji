@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.js';
 
 // 시각 고정: 2026-12-01 08:00 (서울). 저장 상태는 페이지 스크립트보다 먼저 넣는다.
 const NOW = new Date('2026-12-01T08:00:00+09:00');
@@ -32,7 +32,7 @@ async function expectSummary(page, [reviews, news, min]) {
   }
 }
 
-test('기한 지난 카드 18개·새 4개: "복습 18개 · 새 한자 4개 · 예상 7분"', async ({ page }) => {
+test('기한 지난 카드 18개·새 4개: "복습 18개 · 새 한자 4개 · 예상 7분"', async ({ page, T }) => {
   await openToday(page, { cards: overdueCards(18) });
   await expectSummary(page, [18, 4, 7]); // 18×8 + 4×60 = 384초 → 7분 올림
   // 복습 카드가 있는 円·七·九·十과 음부가 같은 한자(員·切·究·針)가 급수보다 먼저 (PRD F1 ②)
@@ -41,9 +41,9 @@ test('기한 지난 카드 18개·새 4개: "복습 18개 · 새 한자 4개 · 
   await expect(page.locator('.tp-stop[aria-current="step"]')).toHaveClass(/tp-review/);
 });
 
-test('승차하기 버튼이 첫 화면 안(스크롤 없이)에 보이고, 누르면 학습 세션으로', async ({ page }) => {
+test('승차하기 버튼이 첫 화면 안(스크롤 없이)에 보이고, 누르면 학습 세션으로', async ({ page, T }) => {
   await openToday(page, { cards: overdueCards(18) });
-  const button = page.getByRole('button', { name: '승차하기' });
+  const button = page.getByRole('button', { name: T('today.start') });
   await expect(button).toBeVisible();
   const box = await button.boundingBox();
   const tabbar = isMobile(page) ? 76 : 0;
@@ -52,7 +52,7 @@ test('승차하기 버튼이 첫 화면 안(스크롤 없이)에 보이고, 누�
   await expect(page).toHaveURL(/#\/session$/);
 });
 
-test('카드가 없으면 새 한자 4개를 N5 빈도순으로 고른다', async ({ page }) => {
+test('카드가 없으면 새 한자 4개를 N5 빈도순으로 고른다', async ({ page, T }) => {
   await openToday(page);
   await expectSummary(page, [0, 4, 4]);
   await expect(page.locator('.tp-new .tp-kanji')).toHaveText(['日', '一', '国', '人']); // N5 빈도 1·2·3·5위
@@ -60,21 +60,21 @@ test('카드가 없으면 새 한자 4개를 N5 빈도순으로 고른다', asyn
   await expect(page.locator('.tp-stop[aria-current="step"]')).toHaveClass(/tp-new/);
 });
 
-test('밀린 복습이 상한의 2배를 넘으면 따라잡기 모드 안내, 새 한자 0개', async ({ page }) => {
+test('밀린 복습이 상한의 2배를 넘으면 따라잡기 모드 안내, 새 한자 0개', async ({ page, T }) => {
   await openToday(page, { cards: overdueCards(61) });
   await expectSummary(page, [30, 0, 4]); // 30×8 = 240초 → 4분
   await expect(page.locator('.warn-card')).toContainText('복습 따라잡기 모드');
   await expect(page.locator('.warn-card')).toContainText('61');
 });
 
-test('할 일이 없으면 승차하기 대신 마침 안내', async ({ page }) => {
+test('할 일이 없으면 승차하기 대신 마침 안내', async ({ page, T }) => {
   await openToday(page, { settings: { newPerDay: 0 } });
   await expectSummary(page, [0, 0, 0]);
-  await expect(page.getByRole('button', { name: '승차하기' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: T('today.start') })).toHaveCount(0);
   await expect(page.locator('.today-done')).toBeVisible();
 });
 
-test('첫 화면은 kanji·rules만 기다리고, 단어 데이터는 그 뒤에 받는다', async ({ page }) => {
+test('첫 화면은 kanji·rules만 기다리고, 단어 데이터는 그 뒤에 받는다', async ({ page, T }) => {
   const order = [];
   page.on('request', (r) => { const m = r.url().match(/data\/(\w+)\.json/); if (m) order.push(m[1]); });
   await openToday(page);
