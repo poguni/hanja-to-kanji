@@ -111,9 +111,10 @@ def main() -> int:
     print(f"   한국어 뜻 {with_ko}/{len(word_table)}개 (검수 완료 {sum(1 for w in word_table.values() if w['koSt'] == 'ok')}개)")
     print(f"   주의 어휘 {len(ff_list)}개 (단어 목록에 있음 {sum(f['inWords'] for f in ff_list)}개)")
 
+    indices = sentences.load_indices(RAW / "tatoeba-jpn_indices.tar.bz2")
     sentence_table = sentences.pick_sentences(
         word_table,
-        sentences.load_indices(RAW / "tatoeba-jpn_indices.tar.bz2"),
+        indices,
         sentences.load_sentences(RAW / "tatoeba-jpn_sentences.tsv.bz2"),
         sentences.load_sentences(RAW / "tatoeba-kor_sentences.tsv.bz2"),
         sentences.load_links(RAW / "tatoeba-jpn-kor_links.tsv.bz2"),
@@ -122,6 +123,8 @@ def main() -> int:
     n_sent = sum(len(v) for v in sentence_table.values())
     n_ko = sum(1 for v in sentence_table.values() for s in v if s["ko"])
     print(f"   예문 {n_sent}문장 (단어 {len(sentence_table)}개), 한국어 번역 있음 {n_ko}문장")
+    ruby = sentences.add_ruby(sentence_table, indices, word_table, sentences.load_furigana_all(RAW / "JmdictFurigana.json"))
+    print(f"   예문 후리가나: 한자 {ruby['kanji']}자 중 {ruby['covered']}자에 읽기 ({ruby['covered'] / ruby['kanji']:.1%})")
 
     print("⑧ 출력")
     write_json(DATA / "kanji.json", {"v": DATA_VERSION, "k": kanji_table})

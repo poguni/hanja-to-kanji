@@ -22,6 +22,7 @@ import { quizChoices } from '../components/quiz-choices.js';
 import { ruleBadge } from '../components/rule-badge.js';
 import { infoBoard } from '../components/info-board.js';
 import { transferPath } from '../components/transfer-path.js';
+import { exampleSentences } from '../components/example-sentences.js';
 import { ttsButton } from '../components/tts-button.js';
 import { speechText } from '../../tts.js';
 import { loadCore, loadData } from '../data.js';
@@ -139,6 +140,14 @@ function run(root, data, storage, tts, focusId) {
     const reading = q.mode === 'reading' ? answerText : (words[parseCardId(q.card).key]?.r ?? kanji[q.text]?.rep);
     const change = (c, v) => (c === 'sokuon' ? t('quiz.sokuon', v) : c === 'handaku' ? t('quiz.handaku', v) : t('quiz.rendaku', v));
     const transfer = parseCardId(q.card).type === 'w' ? transferPath({ word: q.text, kanji, words, rules }) : null;
+    const examples = parseCardId(q.card).type === 'w' ? h('div', { class: 'explain-examples' }) : null;
+    if (examples) {
+      loadData('sentences').then(({ s }) => { // 예문(F14): 단어 문제에서만 받는다(한 번 받으면 다시 받지 않음)
+        if (!s[q.text]?.length) return;
+        examples.replaceChildren(h('h3', { class: 'explain-transfer-title' }, t('example.title')),
+          exampleSentences({ items: s[q.text], word: q.text, storage, tts }));
+      }, () => {});
+    }
     return h('section', { class: 'quiz-explain', 'aria-live': 'polite' },
       h('h2', { class: 'quiz-explain-title' }, t('quiz.explain')),
       h('ul', { class: 'explain-list' }, parts.map((p) => h('li', {},
@@ -151,6 +160,7 @@ function run(root, data, storage, tts, focusId) {
         p.rules.filter((r) => !r.ok).map((r) => h('p', { class: 'explain-warn' },
           mixed(t('quiz.exception', { rule: r.name })), r.alt ? [' ', mixed(t('quiz.exceptionAlt', { alt: r.alt }))] : null))))),
       transfer ? h('div', { class: 'explain-transfer' }, h('h3', { class: 'explain-transfer-title' }, t('sokuon.title')), transfer) : null,
+      examples,
       h('p', { class: 'explain-result' },
         ja(q.text, { class: 'explain-word' }), ' ', ja(reading ?? ''),
         q.mode === 'meaning' ? [' · ', h('b', {}, q.choices[q.answer].text)] : null,

@@ -56,7 +56,7 @@ test('내보내기 JSON은 PRD 9.2 구조', () => {
   assert.equal(out.schema, SCHEMA);
   assert.equal(out.dataVersion, '2026.11');
   assert.equal(Date.parse(out.exportedAt), T0.getTime());
-  assert.deepEqual(Object.keys(out), ['app', 'schema', 'exportedAt', 'dataVersion', 'settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends', 'studyList']);
+  assert.deepEqual(Object.keys(out), ['app', 'schema', 'exportedAt', 'dataVersion', 'settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends', 'studyList', 'peeks']);
 });
 
 test('내보내기 → 새 저장소에 가져오기(덮어쓰기) 왕복 후 같음', () => {

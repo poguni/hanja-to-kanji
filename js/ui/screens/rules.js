@@ -11,6 +11,7 @@ import { primaryButton } from '../components/button.js';
 import { ruleBadge } from '../components/rule-badge.js';
 import { ttsButton } from '../components/tts-button.js';
 import { warnCard } from '../components/warn-card.js';
+import { peekedKanji } from '../../core/furigana.js';
 import { transferPath } from '../components/transfer-path.js';
 import { speechText } from '../../tts.js';
 import { loadCore, loadData } from '../data.js';
@@ -210,6 +211,7 @@ function drawWeak(root, { rules }, { storage }) {
     h('p', { class: 'muted' }, t('weak.causeNote')));
 
   const { recent, repeated } = weakKanji(log);
+  const peeked = peekedKanji(storage.read('peeks')); // 예문에서 후리가나를 엿본 한자(F14)
   const charLink = (c, extra = null) => h('li', {}, h('a', { class: 'weak-char', href: buildHash('explore', [], { k: c }) }, ja(c), extra));
   const chars = h('section', { class: 'card weak-kanji' },
     h('h2', { class: 'card-title' }, t('weak.kanjiTitle')),
@@ -218,7 +220,11 @@ function drawWeak(root, { rules }, { storage }) {
     h('h3', { class: 'weak-sub' }, t('weak.repeated')),
     repeated.length
       ? h('ul', { class: 'weak-char-list weak-repeated' }, repeated.map(({ char, n }) => charLink(char, h('span', { class: 'weak-char-n num' }, `×${n}`))))
-      : h('p', { class: 'muted' }, t('weak.kanjiNone')));
+      : h('p', { class: 'muted' }, t('weak.kanjiNone')),
+    h('h3', { class: 'weak-sub' }, t('weak.peeked')),
+    peeked.length
+      ? h('ul', { class: 'weak-char-list weak-peeked' }, peeked.map(({ char, n }) => charLink(char, h('span', { class: 'weak-char-n num' }, `×${n}`))))
+      : h('p', { class: 'muted' }, t('weak.peekedNone')));
 
   root.replaceChildren(head, h('div', { class: 'screen-body' },
     h('div', { class: 'col-main' }, recommend, table),

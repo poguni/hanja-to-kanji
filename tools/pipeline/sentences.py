@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import bz2
 import io
+import json
 import re
 import tarfile
 from pathlib import Path
@@ -95,3 +96,100 @@ def pick_sentences(words: dict, indices, jpn: dict[int, str], kor: dict[int, str
                 break
         out[word] = [{"id": sid, "ja": jpn[sid], "ko": kor.get(links.get(sid))} for sid in chosen]
     return dict(sorted(out.items(), key=lambda kv: words[kv[0]]["freq"]))
+
+
+# ---- 예문 후리가나 (PRD F14, 구현 계획 M4-4) ----
+SURFACE = re.compile(r"\{([^}]*)\}")
+KATA = re.compile(r"[ァ-ヺ]")
+
+
+def load_furigana_all(path: Path) -> dict[str, list[tuple[str, list[tuple[str, str]]]]]:
+    """JmdictFurigana 전체: 표기 → [(읽기, [(글자, 읽기)])] (JMdict 순서)"""
+    out: dict[str, list] = {}
+    for item in json.loads(path.read_text(encoding="utf-8-sig")):
+        out.setdefault(item["text"], []).append((item["reading"], [(f["ruby"], f.get("rt") or f["ruby"]) for f in item["furigana"]]))
+    return out
+
+
+def _parts_for(head: str, reading: str | None, words: dict, furigana: dict):
+    """표제어의 조각 읽기. 읽기 우선순위: B-line의 (읽기) → 단어 목록의 읽기 → JmdictFurigana 첫 히라가나 읽기"""
+    options = furigana.get(head, [])
+    want = reading or (words[head]["r"] if head in words else None)
+    if want:
+        for r, parts in options:
+            if r == want:
+                return parts
+        return None
+    hira = [parts for r, parts in options if not KATA.search(r)]
+    return hira[0] if hira else None
+
+
+def ruby_tokens(text: str, bline: str, words: dict, furigana: dict) -> list:
+    """문장 → ['は', ['安', 'あん'], ['全', 'ぜん'], 'に', ...]. 한자가 든 조각에만 읽기를 붙인다.
+    표제어 조각을 문장 속 실제 형태({활용형})의 앞에서부터 맞춰 보고, 맞지 않는 나머지(활용 어미)는 읽기 없이 둔다."""
+    pieces: list = []
+    cursor = 0
+    for token in bline.split():
+        m = TOKEN.match(token)
+        if not m:
+            continue
+        head, reading = m.group(1), m.group(2)
+        s = SURFACE.search(token)
+        surface = s.group(1) if s else head
+        if not KANJI.search(surface):
+            continue
+        at = text.find(surface, cursor)
+        parts = _parts_for(head, reading, words, furigana)
+        if at < 0 or not parts:
+            continue
+        if at > cursor:
+            pieces.append(text[cursor:at])
+        pos = 0
+        for ruby, rt in parts:
+            if not surface.startswith(ruby, pos):
+                break
+            pieces.append([ruby, rt] if KANJI.search(ruby) else ruby)
+            pos += len(ruby)
+        if pos < len(surface):
+            pieces.append(surface[pos:])
+        cursor = at + len(surface)
+    if cursor < len(text):
+        pieces.append(text[cursor:])
+    # 이웃한 읽기 없는 글자는 하나로
+    out: list = []
+    for p in pieces:
+        if isinstance(p, str) and out and isinstance(out[-1], str):
+            out[-1] += p
+        else:
+            out.append(p)
+    return out
+
+
+def encode_ruby(pieces: list) -> str:
+    """['は', ['安', 'あん']] → 'は[安|あん]' (예문에 [ ] | 가 없음을 확인하고 쓴다)"""
+    return "".join(p if isinstance(p, str) else f"[{p[0]}|{p[1]}]" for p in pieces)
+
+
+RUBY = re.compile(r"\[([^|\]]+)\|[^\]]+\]")
+
+
+def plain_text(ru: str) -> str:
+    """'[安|あん][全|ぜん]な' → '安全な'"""
+    return RUBY.sub(r"\1", ru)
+
+
+def add_ruby(table: dict, indices, words: dict, furigana: dict) -> dict:
+    """예문의 'ja'를 'ru'(후리가나: '[君|きみ]は[自|じ][分|ぶん]の…')로 바꾼다(글자만 남기면 원문, plain_text).
+    반환: 한자 글자 중 읽기가 붙은 비율 보고"""
+    blines = {sid: bline for sid, bline in indices}
+    total = covered = 0
+    for items in table.values():
+        for item in items:
+            assert not any(c in item["ja"] for c in "[]|"), item
+            ru = ruby_tokens(item["ja"], blines.get(item["id"], ""), words, furigana)
+            assert "".join(p if isinstance(p, str) else p[0] for p in ru) == item["ja"], item
+            text = item.pop("ja")
+            item["ru"] = encode_ruby(ru)
+            total += len(KANJI.findall(text))
+            covered += sum(len(KANJI.findall(p[0])) for p in ru if not isinstance(p, str))
+    return {"kanji": total, "covered": covered}

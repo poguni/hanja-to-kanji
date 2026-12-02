@@ -19,6 +19,7 @@ import { now } from '../../core/clock.js';
 import { studyDay } from '../../core/srs.js';
 import { infoBoard } from '../components/info-board.js';
 import { tradBadge } from '../components/trad-badge.js';
+import { exampleSentences } from '../components/example-sentences.js';
 import { primaryButton } from '../components/button.js';
 import { searchBox } from '../components/search-box.js';
 import { sheet } from '../components/sheet.js';
@@ -311,8 +312,28 @@ function wordList(char, data, storage, tts) {
         ja(w, { class: 'explore-word-w' }), ja(words[w].r, { class: 'explore-word-r' }),
         h('span', { class: 'explore-word-ko muted' }, wordMeaning(words[w], 'ko') ?? ''),
         good.includes(w) ? h('span', { class: 'rule-tag' }, t('explore.goodWord')) : null,
-        ttsButton({ text: w, onClick: () => say(w) }))))
+        ttsButton({ text: w, onClick: () => say(w) }),
+        examplesToggle(w, storage, tts))))
       : h('p', { class: 'muted' }, t('explore.noWords')));
+}
+
+/** 예문 펼치기(F14): 처음 펼칠 때 예문 파일을 받는다 */
+function examplesToggle(w, storage, tts) {
+  const box = h('div', { class: 'explore-examples-box', hidden: true });
+  const button = h('button', {
+    type: 'button', class: 'btn-link explore-ex-toggle', 'aria-expanded': 'false',
+    onclick: () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      box.hidden = !open;
+      if (!open || box.childNodes.length) return;
+      box.replaceChildren(h('p', { class: 'muted', role: 'status' }, t('app.loading')));
+      loadData('sentences').then(
+        ({ s }) => box.replaceChildren(s[w]?.length ? exampleSentences({ items: s[w], word: w, storage, tts }) : h('p', { class: 'muted' }, t('example.none'))),
+        () => box.replaceChildren(h('p', { role: 'alert' }, t('app.loadError'))));
+    },
+  }, t('example.show'));
+  return [button, box];
 }
 
 /** 역 정보(한자 상세): 정보판 + 자세한 정보 + 학습 상태. 스마트폰에서는 하단 시트 */

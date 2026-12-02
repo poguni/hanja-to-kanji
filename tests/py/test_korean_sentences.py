@@ -120,8 +120,47 @@ def test_sentences_contain_word_in_kanji_and_at_most_two(data):
     for word, items in s.items():
         assert 1 <= len(items) <= 2
         for it in items:
-            assert word in it["ja"]
-            assert all(c in k for c in KANJI_RE.findall(it["ja"]))
+            text = sentences.plain_text(it["ru"])
+            assert word in text
+            assert all(c in k for c in KANJI_RE.findall(text))
+
+
+# ---- 예문 후리가나 (F14, M4-4) ----
+
+FURIGANA = {
+    "君": [("きみ", [("君", "きみ")]), ("くん", [("君", "くん")])],
+    "自分": [("じぶん", [("自", "じ"), ("分", "ぶん")])],
+    "安全": [("あんぜん", [("安", "あん"), ("全", "ぜん")]), ("あんせん", [("安", "あん"), ("全", "せん")])],
+    "気を配る": [("きをくばる", [("気", "き"), ("を", "を"), ("配", "くば"), ("る", "る")])],
+    "今日": [("きょう", [("今日", "きょう")]), ("こんにち", [("今", "こん"), ("日", "にち")])],
+}
+
+
+def test_ruby_tokens_follow_bline_reading_and_surface_form():
+    text = "君は自分の安全にもっと気を配るべきだ。"
+    bline = "君(きみ)[01] は 自分[01] の 安全[01]{安全に}~ もっと 気を配る 可き{べき} だ"
+    ru = sentences.ruby_tokens(text, bline, {}, FURIGANA)
+    assert sentences.encode_ruby(ru) == "[君|きみ]は[自|じ][分|ぶん]の[安|あん][全|ぜん]にもっと[気|き]を[配|くば]るべきだ。"
+    assert sentences.plain_text(sentences.encode_ruby(ru)) == text
+
+
+def test_ruby_reading_from_word_list_then_first_hiragana():
+    # 단어 목록에 있으면 그 읽기, 없으면 JmdictFurigana의 첫 읽기(숙자훈 今日 きょう는 두 글자에 한 읽기)
+    assert sentences.ruby_tokens("今日は", "今日 は", {"今日": {"r": "こんにち"}}, FURIGANA) == [["今", "こん"], ["日", "にち"], "は"]
+    assert sentences.ruby_tokens("今日は", "今日 は", {}, FURIGANA) == [["今日", "きょう"], "は"]
+    assert sentences.ruby_tokens("羽田へ", "羽田 へ", {}, FURIGANA) == ["羽田へ"]  # 읽기를 모르면 그대로
+
+
+def test_sentence_ruby_covers_almost_all_kanji(data):
+    *_, s, _ = data
+    kanji = covered = 0
+    for items in s.values():
+        for it in items:
+            assert "ja" not in it  # 원문은 ru에서 만든다
+            text = sentences.plain_text(it["ru"])
+            kanji += len(KANJI_RE.findall(text))
+            covered += sum(len(KANJI_RE.findall(m)) for m in sentences.RUBY.findall(it["ru"]))
+    assert covered / kanji >= 0.98
 
 
 def test_total_gzip_size_within_budget():

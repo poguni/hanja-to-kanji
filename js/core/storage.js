@@ -16,15 +16,16 @@ export const KEYS = {
   placement: 'h2k.placement',
   studyList: 'h2k.studylist', // 탐색에서 '학습 목록에 추가'한 한자(새 한자 선택 1순위)
   backup: 'h2k.backup', // { lastExport }: 7일 백업 알림
+  peeks: 'h2k.peeks', // [{ t, c, w? }]: 예문에서 후리가나를 엿본 한자(약점 후보, F14)
 };
 export const DEFAULT_SETTINGS = {
   theme: 'transit', newPerDay: 4, reviewCap: 30, order: 'family', meaningLang: 'ko', furigana: 'auto', tts: { voice: 'ja-JP', rate: 1.0, autoPlay: false },
 };
-const EMPTY = { cards: {}, log: [], daily: {}, session: null, userFalseFriends: [], placement: null, studyList: [], backup: {} };
+const EMPTY = { cards: {}, log: [], daily: {}, session: null, userFalseFriends: [], placement: null, studyList: [], backup: {}, peeks: [] };
 const LOG_KEEP_MS = 365 * 24 * 3600e3;
 const BACKUP_EVERY_MS = 7 * 24 * 3600e3;
 // 학습 기록(초기화 대상). 설정은 남긴다
-const RECORDS = ['cards', 'log', 'daily', 'session', 'userFalseFriends', 'placement', 'studyList', 'backup'];
+const RECORDS = ['cards', 'log', 'daily', 'session', 'userFalseFriends', 'placement', 'studyList', 'backup', 'peeks'];
 
 export function openStore(backend) {
   if (backend.getItem(KEYS.version) === null) backend.setItem(KEYS.version, String(SCHEMA));
@@ -57,6 +58,7 @@ export function exportData(store, { now = clockNow(), dataVersion }) {
     daily: store.read('daily'),
     userFalseFriends: store.read('userFalseFriends'),
     studyList: store.read('studyList'),
+    peeks: store.read('peeks'),
   };
 }
 
@@ -80,7 +82,7 @@ const lastTime = (card) => (card?.last ? Date.parse(card.last) : -Infinity);
 export function importData(store, obj, mode) {
   store.remove('session'); // 진행 중인 세션은 가져온 카드와 맞지 않을 수 있다
   if (mode === 'replace') {
-    for (const name of ['settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends', 'studyList']) store.write(name, obj[name] ?? EMPTY[name]);
+    for (const name of ['settings', 'placement', 'cards', 'log', 'daily', 'userFalseFriends', 'studyList', 'peeks']) store.write(name, obj[name] ?? EMPTY[name]);
     return;
   }
   const cards = { ...store.read('cards') };
@@ -106,6 +108,10 @@ export function importData(store, obj, mode) {
   for (const f of obj.userFalseFriends ?? []) if (!ff.has(f.w)) ff.set(f.w, f);
   store.write('userFalseFriends', [...ff.values()]);
   store.write('studyList', [...new Set([...store.read('studyList'), ...(obj.studyList ?? [])])]);
+
+  const peeks = new Map(store.read('peeks').map((p) => [`${p.t}|${p.c}`, p]));
+  for (const p of obj.peeks ?? []) if (!peeks.has(`${p.t}|${p.c}`)) peeks.set(`${p.t}|${p.c}`, p);
+  store.write('peeks', [...peeks.values()].sort((a, b) => Date.parse(a.t) - Date.parse(b.t)));
 }
 
 /** 학습 목록에 추가: 아직 카드가 없고 목록에도 없는 한자만 넣고, 넣은 한자를 돌려준다 */

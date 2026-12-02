@@ -21,7 +21,7 @@ export async function loadCore() {
   return { kanji: k.k, rules: r.r, version: k.v };
 }
 
-/** 학습 세션·탐색에 쓸 데이터를 미리 받아 둔다(예문은 P1이라 제외) */
+/** 학습 세션·탐색에 쓸 데이터를 미리 받아 둔다(예문은 커서 단어 예문을 처음 볼 때 받는다, F14) */
 export function preloadRest() {
   for (const name of ['words', 'families', 'falsefriends']) loadData(name).catch(() => {});
 }
