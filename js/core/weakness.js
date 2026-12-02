@@ -1,8 +1,6 @@
 // 규칙별 약점 (PRD F11): 응답 기록(log)만으로 규칙별 정답률·시도 수·추세, 집중 연습 추천,
 // 오답 원인(wrongType) 집계, 한자 단위 약점을 계산한다. DOM 없음.
 
-import { isWordRule } from './rules.js';
-
 export const MIN_TRIES = 5; // 이보다 적게 푼 규칙은 추천하지 않는다
 export const WEAK_PCT = 80; // 이 정답률 미만이면 '지연'
 export const WEAK_COUNT = 3;
@@ -44,11 +42,11 @@ export function ruleStats(log) {
 
 /**
  * 집중 연습 추천(지연 안내): MIN_TRIES번 이상 풀었고 정답률이 WEAK_PCT 미만인 규칙, 낮은 순으로 3개.
- * 집중 퀴즈를 만들 수 없는 참고 규칙·결합 규칙은 뺀다. 반환 [{ id, ...stat }]
+ * 참고 규칙(모음·ㅂ 받침 촉음화·연탁)은 규칙성이 약해 뺀다. 반환 [{ id, ...stat }]
  */
 export function weakRules(stats, rules, n = WEAK_COUNT) {
   return Object.entries(stats)
-    .filter(([id, s]) => rules[id] && !rules[id].ref && !isWordRule(rules[id]) && s.total >= MIN_TRIES && s.pct < WEAK_PCT)
+    .filter(([id, s]) => rules[id] && !rules[id].ref && s.total >= MIN_TRIES && s.pct < WEAK_PCT)
     .sort(([a, x], [b, y]) => x.pct - y.pct || y.total - x.total || (a < b ? -1 : 1))
     .slice(0, n)
     .map(([id, s]) => ({ id, ...s }));

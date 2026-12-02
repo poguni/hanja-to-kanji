@@ -406,3 +406,19 @@ body:has(.session) { padding-bottom: 0; }
   border: 1px solid var(--line); border-radius: var(--radius-sm); color: inherit; font-size: 22px; font-weight: 700; text-decoration: none;
 }
 .weak-char-n { font-size: 13px; color: var(--text-muted); }
+
+/* ---- 환승 경로 (촉음화·연탁, F12) ---- */
+.transfer { flex: 1; min-width: 0; padding: var(--space-2) 0; }
+.transfer-route { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.transfer-stop { display: inline-flex; align-items: baseline; gap: var(--space-1); font-size: 15px; }
+.transfer-char { font-size: 22px; font-weight: 700; }
+.transfer-ko { color: var(--text-muted); font-size: 13px; }
+.transfer-plus, .transfer-arrow { color: var(--text-muted); font-weight: 700; }
+.transfer-result { font-size: 18px; font-weight: 700; }
+.transfer-notes { list-style: none; margin: var(--space-1) 0 0; padding: 0; font-size: 13px; }
+.rule-ex-list .transfer-notes li { display: block; min-height: 0; border: 0; }
+.transfer-exception { color: var(--warn-text); font-weight: 700; }
+.rule-transfer-list li { align-items: flex-start; }
+.rule-transfer-list .tts-btn { margin-top: var(--space-2); }
+.explain-transfer { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); background: var(--bg); border-radius: var(--radius-sm); }
+.explain-transfer-title { margin: 0; font-size: 13px; color: var(--text-muted); }

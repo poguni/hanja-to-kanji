@@ -40,7 +40,7 @@ test('추세: 최근 10문항이 그 전보다 10%p 이상 낮으면 down, 높�
   assert.equal(ruleStats([...older, ...older]).fin_k.trend, 'flat');
 });
 
-test('집중 운행 추천: 5문항 이상·80% 미만, 낮은 순으로 3개, 참고·결합 규칙은 뺀다', () => {
+test('집중 운행 추천: 5문항 이상·80% 미만, 낮은 순으로 3개, 참고 규칙은 뺀다', () => {
   const stats = {
     fin_k: { ok: 9, total: 10, pct: 90 }, // 80% 이상 → 빠짐
     fin_l: { ok: 2, total: 10, pct: 20 },
@@ -49,9 +49,10 @@ test('집중 운행 추천: 5문항 이상·80% 미만, 낮은 순으로 3개, �
     ini_h_k: { ok: 6, total: 10, pct: 60 },
     ini_s_s: { ok: 7, total: 10, pct: 70 },
     vow_ae_ai: { ok: 0, total: 10, pct: 0 }, // 참고 → 빠짐
-    cmb_sokuon_k: { ok: 0, total: 10, pct: 0 }, // 결합 → 빠짐
+    cmb_rendaku: { ok: 0, total: 10, pct: 0 }, // 참고(결합) → 빠짐
+    cmb_sokuon_k: { ok: 3, total: 10, pct: 30 }, // 결합 규칙도 집중 운행 가능(F12)
   };
-  assert.deepEqual(weakRules(stats, rules).map((w) => w.id), ['fin_l', 'fin_b_u', 'ini_h_k']);
+  assert.deepEqual(weakRules(stats, rules).map((w) => w.id), ['fin_l', 'cmb_sokuon_k', 'fin_b_u']);
   assert.deepEqual(weakRules(stats, rules, 1).map((w) => w.id), ['fin_l']);
   assert.ok(MIN_TRIES === 5 && WEAK_PCT === 80);
 });

@@ -31,9 +31,10 @@ test('같은 씨앗이면 같은 보기 (새로 고침해도 같은 문제)', ()
 test('단어 읽기·뜻, 한자 뜻 문제', () => {
   const r = buildQuestion('w:学校:read', qd);
   assert.equal(r.choices[r.answer].kana, 'がっこう');
-  assert.deepEqual(r.rules, ['fin_k', 'ini_h_k', 'fin_none', 'ini_gk_k']); // 学 + 校 규칙(중복 없이)
+  assert.deepEqual(r.rules, ['fin_k', 'ini_h_k', 'fin_none', 'ini_gk_k', 'cmb_sokuon_k']); // 学 + 校 규칙(중복 없이) + 읽기 문제의 결합 규칙
   const m = buildQuestion('w:学校:meaning', qd);
   assert.equal(m.mode, 'meaning');
+  assert.deepEqual(m.rules, ['fin_k', 'ini_h_k', 'fin_none', 'ini_gk_k']); // 뜻 문제에는 결합 규칙을 붙이지 않는다
   assert.equal(m.choices[m.answer].text, '학교');
   assert.equal(new Set(m.choices.map((c) => c.text)).size, 4);
   const km = buildQuestion('k:学:meaning', qd);

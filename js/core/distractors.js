@@ -31,6 +31,7 @@ const ROW_CHARS = {
 };
 const SMALL_Y = { a: 'ゃ', u: 'ゅ', o: 'ょ' };
 const SOKUON_BEFORE = new Set(['か', 'さ', 'た', 'ぱ']);
+const HANDAKU = { は: 'ぱ', ひ: 'ぴ', ふ: 'ぷ', へ: 'ぺ', ほ: 'ぽ' };
 
 /** 한국 한자음(대표음) → 그 음을 가진 한자와 대표 음독 */
 export function buildKoIndex(kanjiTable) {
@@ -82,6 +83,10 @@ export function readingVariants(answer, segs, { kanji = {}, koIndex = new Map() 
     // 2. 촉음 추가·삭제: がっ ↔ がく
     if (m === 'っ') for (const r of ['く', 'き', 'つ', 'ち']) put('sokuon', replaced(i, r));
     if (last && 'くきつち'.includes(m) && next && SOKUON_BEFORE.has(info[i + 1].row)) put('sokuon', replaced(i, 'っ'));
+    // は행 앞의 촉음화는 반탁음화와 함께: はつひょう → はっぴょう
+    if (last && 'くきつち'.includes(m) && next && info[i + 1].row === 'は') {
+      put('sokuon', ms.map((x, j) => (j === i ? 'っ' : j === i + 1 ? HANDAKU[x[0]] + x.slice(1) : x)));
+    }
 
     // 3. 청음 ↔ 탁음·반탁음
     for (const v of VOICING[m[0]] ?? []) put('voicing', replaced(i, v + m.slice(1)));
@@ -100,6 +105,12 @@ export function readingVariants(answer, segs, { kanji = {}, koIndex = new Map() 
       put('yoon', replaced(i, I_COLUMN_OF[row] + SMALL_Y[vowel]));
     }
   });
+
+  // 2'. 결합 변화를 하지 않은 읽기(F12): がっこう → がくこう, はっぴょう → はつひょう, さんぼん → さんほん
+  if (segOk && segs.some(([, kana, base]) => base && toHiragana(kana) !== toHiragana(base))) {
+    const plain = segs.map(([, kana, base]) => toHiragana(base ?? kana)).join('');
+    out[segKana.some((k) => k.endsWith('っ')) ? 'sokuon' : 'voicing'].add(plain);
+  }
 
   // 6. 같은 한국 한자음을 가진 다른 한자의 음독으로 교체
   if (segOk) {

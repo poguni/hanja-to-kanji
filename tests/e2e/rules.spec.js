@@ -18,7 +18,7 @@ test('모든 규칙 카드에 적중률·예외 목록이 표시되고, 숫자�
     await expect(page.locator('.rule-exceptions .card-title'), id).toHaveText(`예외 모음 ${rule.exceptions.length}개`);
     await expect(page.locator('.rule-exc-list li'), id).toHaveCount(Math.min(rule.exceptions.length, 60));
     if (!rule.exceptions.length) await expect(page.getByText('예외가 없어요')).toBeVisible();
-    await expect(page.locator('.rule-ex-list li'), id).toHaveCount(rule.examples.length);
+    await expect(page.locator('.rule-ex-list > li'), id).toHaveCount(rule.examples.length);
   }
 });
 
@@ -72,11 +72,11 @@ test('퀴즈 해설과 새 한자 정보판의 규칙에서 규칙 카드로 간
   await expect(page.locator('.rule-hit')).toBeVisible();
 });
 
-test('결합 규칙 카드는 단어 단위로 세고, 집중 퀴즈 대신 안내를 보여 준다', async ({ page }) => {
+test('결합 규칙 카드는 단어 단위로 세고, 단어 읽기로 집중 운행한다(M4-2)', async ({ page }) => {
   await page.goto('/#/rules/cmb_sokuon_k');
   await expect(page.locator('.rule-hit-text')).toContainText('단어');
-  await expect(page.getByRole('button', { name: /집중 운행/ })).toHaveCount(0);
-  await expect(page.getByText('2차 버전의 촉음화·연탁 카드에서 열려요')).toBeVisible();
+  await expect(page.getByRole('button', { name: /집중 운행/ })).toHaveCount(1);
+  await expect(page.getByText('규칙대로 바뀐 단어와 바뀌지 않은 단어를 섞어')).toBeVisible();
 });
 
 test('규칙 목록·카드: 가로 스크롤 없음, 44px, lang="ja", 스크립트 오류 없음', async ({ page }) => {

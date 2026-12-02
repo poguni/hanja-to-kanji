@@ -1,6 +1,7 @@
 // 카드 ID → 4지선다 문제와 규칙 풀이 (PRD F3·F7). DOM 없음.
 // 카드 ID: k:한자:on | k:한자:meaning | w:단어:read | w:단어:meaning (PRD 9.2)
 
+import { combinationCases, soundChange } from './combine.js';
 import { buildKoIndex, meaningChoices, readingChoices } from './distractors.js';
 import { toHiragana } from './kana.js';
 import { seededRandom } from './random.js';
@@ -80,7 +81,9 @@ export function buildQuestion(card, qd, seed = seedOf(card)) {
   if (kind === 'read') {
     if (!canReadQuiz(w)) return null;
     const fillers = qd.wordsOfLevel(w.jlpt).filter((x) => x !== w && canReadQuiz(x)).map((x) => x.r);
-    return { ...base, mode: 'reading', ...readingChoices({ answer: w.r, segs: w.seg, alts: w.alt, kanji, koIndex: qd.koIndex, fillers, weak: qd.weak, rand }) };
+    // 읽기 문제는 결합 규칙(촉음화·연탁, F12)도 기록한다 — 규칙 약점·내 정답률에서 센다
+    const rules = [...base.rules, ...Object.keys(combinationCases(key, w, kanji))];
+    return { ...base, rules, mode: 'reading', ...readingChoices({ answer: w.r, segs: w.seg, alts: w.alt, kanji, koIndex: qd.koIndex, fillers, weak: qd.weak, rand }) };
   }
   const pool = qd.wordsOfLevel(w.jlpt).filter((x) => x !== w && x.pos[0] === w.pos[0]).map((x) => wordMeaning(x, qd.meaningLang));
   // 한국어 직역 오답은 한국어 뜻만 보일 때 넣는다(영어·병기에서는 그 보기만 모양이 달라 티가 나므로)
@@ -88,22 +91,16 @@ export function buildQuestion(card, qd, seed = seedOf(card)) {
   return { ...base, mode: 'meaning', ...meaningChoices({ answer: wordMeaning(w, qd.meaningLang), pool, falseMeaning, rand }) };
 }
 
-const VOICED = 'がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ';
-
 /**
  * 규칙 풀이: 조각마다 { char, ko, kana, base, kun, change, rules: [{ id, ...rule, ok, alt }] }
- * change: 'sokuon'(학 がく → がっ) | 'rendaku'(연탁) | null. kun: 훈독 조각(규칙 없음).
+ * change: 'sokuon'(학 がく → がっ) | 'handaku'(ひょう → ぴょう) | 'rendaku'(연탁) | null. kun: 훈독 조각(규칙 없음).
  * 예외(ok: false)에는 rules.json의 규칙형 읽기 alt가 있으면 붙인다.
  */
 export function explainReading(segs, { kanji, rules }) {
   return segs.map(([char, kana, base]) => {
     const k = kanji[char];
     if (!k || base === null) return { char, ko: k?.ko[0] ?? null, kana, base, kun: Boolean(k), change: null, rules: [] };
-    let change = null;
-    if (kana !== base) {
-      if (kana.endsWith('っ')) change = 'sokuon';
-      else if (VOICED.includes(kana[0]) && !VOICED.includes(base[0])) change = 'rendaku';
-    }
+    const change = soundChange(kana, base);
     const list = k.rules.map((id) => {
       const rule = rules[id];
       const ok = k.ruleOk?.[id] !== false;

@@ -11,6 +11,7 @@ import { primaryButton } from '../components/button.js';
 import { ruleBadge } from '../components/rule-badge.js';
 import { ttsButton } from '../components/tts-button.js';
 import { warnCard } from '../components/warn-card.js';
+import { transferPath } from '../components/transfer-path.js';
 import { speechText } from '../../tts.js';
 import { loadCore, loadData } from '../data.js';
 import { screenHead } from './shell.js';
@@ -91,9 +92,20 @@ function drawCard(root, { kanji, rules, words }, id, { storage, tts }) {
       read ? ja(read, { class: 'rule-ex-read' }) : null,
       ttsButton({ text: x, onClick: () => say(x) }));
   };
+  // 결합 규칙(F12): 예시를 환승 경로(学 がく + 校 こう → がっこう)로
+  const transferExample = (x) => h('li', {}, transferPath({ word: x, kanji, words, rules }), ttsButton({ text: x, onClick: () => say(x) }));
   const examples = h('section', { class: 'card rule-examples' },
-    h('h2', { class: 'card-title' }, t('rules.examples')),
-    h('ul', { class: 'rule-ex-list' }, rule.examples.map(example)));
+    h('h2', { class: 'card-title' }, word ? t('sokuon.title') : t('rules.examples')),
+    word ? h('ul', { class: 'rule-ex-list rule-transfer-list' }, rule.examples.map(transferExample))
+      : h('ul', { class: 'rule-ex-list' }, rule.examples.map(example)));
+  const CONDITION = {
+    cmb_sokuon_k: t('cmb.condSokuonK'), cmb_sokuon_l: t('cmb.condSokuonL'), cmb_sokuon_b: t('cmb.condSokuonB'),
+    cmb_handaku: t('cmb.condHandaku'), cmb_rendaku: t('cmb.condRendaku'),
+  };
+  const condition = word && CONDITION[id] ? h('section', { class: 'card rule-condition' },
+    h('h2', { class: 'card-title' }, t('cmb.conditionTitle')),
+    h('p', {}, mixed(CONDITION[id])),
+    h('p', { class: 'muted' }, t('cmb.predict'))) : null;
 
   const exceptionItem = (e) => (word
     ? h('li', {}, ja(e.w, { class: 'rule-exc-char' }), ' ', ja(e.r))
@@ -110,15 +122,14 @@ function drawCard(root, { kanji, rules, words }, id, { storage, tts }) {
   const practice = h('section', { class: 'card rule-mine' },
     h('h2', { class: 'card-title' }, t('rules.mineTitle')),
     h('p', {}, mine.total ? t('rules.mine', { total: mine.total, ok: mine.ok, pct: pctOf(mine.ok, mine.total) }) : t('rules.mineNone')),
-    word
-      ? h('p', { class: 'muted' }, t('rules.focusLater'))
-      : h('div', { class: 'settings-actions' },
-        primaryButton({ label: t('rules.focus'), onClick: () => { location.hash = buildHash('session', [], { focus: id }); } })));
+    word ? h('p', { class: 'muted' }, t('cmb.focusNote')) : null,
+    h('div', { class: 'settings-actions' },
+      primaryButton({ label: t('rules.focus'), onClick: () => { location.hash = buildHash('session', [], { focus: id }); } })));
 
   root.replaceChildren(
     screenHead({ title: [ruleBadge(rule, { size: 'badge-lg' }), ' ', ...mixed(rule.name)], lead: t('rules.cardLead') }),
     h('div', { class: 'screen-body' },
-      h('div', { class: 'col-main' }, hit, examples, exceptions),
+      h('div', { class: 'col-main' }, hit, condition, examples, exceptions),
       h('div', { class: 'col-side' }, practice,
         h('ul', { class: 'link-list card' }, h('li', {}, h('a', { href: buildHash('rules') }, t('rules.back')))))));
 }
@@ -135,7 +146,7 @@ export function delayCard({ id, pct, topWrong }, rules) {
   const often = topWrong ? ` · ${t('weak.often', { type: wrongName()[topWrong] ?? topWrong })}` : '';
   return warnCard({
     rule,
-    title: t('weak.title', { line: rule.line ?? rule.badge }),
+    title: rule.line ?? rule.badge ? t('weak.title', { line: rule.line ?? rule.badge }) : t('weak.titleCmb'),
     body: `${t('weak.body', { rule: rule.name, pct })}${often}`,
     action: { label: t('weak.action'), href: buildHash('session', [], { focus: id }) },
   });

@@ -10,9 +10,10 @@ import { icon } from '../icons.js';
 import { now } from '../../core/clock.js';
 import { logEntry, newCard, review, studyDay } from '../../core/srs.js';
 import { canResume, currentItem, recordAnswer, startSession } from '../../core/session.js';
-import { focusCards } from '../../core/rules.js';
+import { focusCards, isWordRule } from '../../core/rules.js';
+import { combineFocusCards, combineIndex } from '../../core/combine.js';
 import { weakWeights } from '../../core/weakness.js';
-import { buildQuestion, createQuizData, explainReading, kanjiMeaning, parseCardId, seedOf, wordMeaning } from '../../core/questions.js';
+import { buildQuestion, canReadQuiz, createQuizData, explainReading, kanjiMeaning, parseCardId, seedOf, wordMeaning } from '../../core/questions.js';
 import { recommendWords } from '../../core/recommend.js';
 import { knownSibling } from '../../core/family.js';
 import { mergeFalseFriends } from '../../core/falsefriends.js';
@@ -20,6 +21,7 @@ import { primaryButton, secondaryButton } from '../components/button.js';
 import { quizChoices } from '../components/quiz-choices.js';
 import { ruleBadge } from '../components/rule-badge.js';
 import { infoBoard } from '../components/info-board.js';
+import { transferPath } from '../components/transfer-path.js';
 import { ttsButton } from '../components/tts-button.js';
 import { speechText } from '../../tts.js';
 import { loadCore, loadData } from '../data.js';
@@ -61,8 +63,12 @@ function run(root, data, storage, tts, focusId) {
   const keep = (s) => { if (!focus) storage.write('session', s); }; // 집중 퀴즈는 저장하지 않는다
   const exitHash = focus ? buildHash('rules', [focus]) : buildHash('today');
 
+  // 집중 운행 문항: 한자 규칙은 그 규칙의 한자, 결합 규칙(F12)은 조건에 맞는 2자 한자어 읽기
+  const focusItems = () => (isWordRule(rules[focus])
+    ? combineFocusCards({ id: focus, index: combineIndex(words, kanji), cards: storage.read('cards'), canQuiz: (w) => canReadQuiz(words[w]) })
+    : focusCards({ id: focus, kanji, cards: storage.read('cards') }));
   let state = focus
-    ? { day: studyDay(now()), pos: 0, focus, items: focusCards({ id: focus, kanji, cards: storage.read('cards') }).map((card) => ({ card, kind: 'focus', retry: false })) }
+    ? { day: studyDay(now()), pos: 0, focus, items: focusItems().map((card) => ({ card, kind: 'focus', retry: false })) }
     : storage.read('session');
   if (!focus && !canResume(state)) {
     state = startSession(todayPlan(data, storage).plan);
@@ -131,6 +137,8 @@ function run(root, data, storage, tts, focusId) {
     const answerText = q.mode === 'reading' ? q.choices[q.answer].kana : null;
     const parts = explainReading(q.segs, { kanji, rules });
     const reading = q.mode === 'reading' ? answerText : (words[parseCardId(q.card).key]?.r ?? kanji[q.text]?.rep);
+    const change = (c, v) => (c === 'sokuon' ? t('quiz.sokuon', v) : c === 'handaku' ? t('quiz.handaku', v) : t('quiz.rendaku', v));
+    const transfer = parseCardId(q.card).type === 'w' ? transferPath({ word: q.text, kanji, words, rules }) : null;
     return h('section', { class: 'quiz-explain', 'aria-live': 'polite' },
       h('h2', { class: 'quiz-explain-title' }, t('quiz.explain')),
       h('ul', { class: 'explain-list' }, parts.map((p) => h('li', {},
@@ -138,10 +146,11 @@ function run(root, data, storage, tts, focusId) {
         ja(p.char, { class: 'explain-char' }),
         p.ko ? h('span', {}, `${p.ko} → `) : null,
         h('b', {}, ja(p.base ?? p.kana)),
-        p.change ? h('span', { class: 'explain-tag' }, mixed(t(`quiz.${p.change}`, { from: p.base, to: p.kana }))) : null,
+        p.change ? h('span', { class: 'explain-tag' }, mixed(change(p.change, { from: p.base, to: p.kana }))) : null,
         p.kun ? h('span', { class: 'explain-tag' }, t('quiz.kun')) : null,
         p.rules.filter((r) => !r.ok).map((r) => h('p', { class: 'explain-warn' },
           mixed(t('quiz.exception', { rule: r.name })), r.alt ? [' ', mixed(t('quiz.exceptionAlt', { alt: r.alt }))] : null))))),
+      transfer ? h('div', { class: 'explain-transfer' }, h('h3', { class: 'explain-transfer-title' }, t('sokuon.title')), transfer) : null,
       h('p', { class: 'explain-result' },
         ja(q.text, { class: 'explain-word' }), ' ', ja(reading ?? ''),
         q.mode === 'meaning' ? [' · ', h('b', {}, q.choices[q.answer].text)] : null,
