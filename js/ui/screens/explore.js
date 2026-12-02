@@ -9,6 +9,7 @@ import { search, tradIndex, plainKun } from '../../core/search.js';
 import { recentlyWrong, stateOf } from '../../core/mastery.js';
 import { recommendWords, todayWords } from '../../core/recommend.js';
 import { familyOf } from '../../core/family.js';
+import { mergeFalseFriends } from '../../core/falsefriends.js';
 import { wordMeaning } from '../../core/questions.js';
 import { toHiragana } from '../../core/kana.js';
 import { addToStudyList } from '../../core/storage.js';
@@ -35,8 +36,10 @@ export function exploreScreen(ctx) {
   const root = h('div', { class: 'screen explore' },
     screenHead({ title: t('nav.explore') }),
     h('div', { class: 'screen-body' }, h('p', { class: 'muted', role: 'status' }, t('app.loading'))));
-  Promise.all([loadCore(), loadData('words'), loadData('families')]).then(
-    ([core, { w: words }, { f: families }]) => draw(root, { ...core, words, families }, ctx),
+  Promise.all([loadCore(), loadData('words'), loadData('families'), loadData('falsefriends')]).then(
+    ([core, { w: words }, { f: families }, { f: curated }]) => draw(root, {
+      ...core, words, families, falseSet: new Set(mergeFalseFriends(curated, ctx.storage.read('userFalseFriends')).map((f) => f.w)),
+    }, ctx),
     () => root.lastChild.replaceChildren(h('p', { role: 'alert' }, t('app.loadError'))));
   return root;
 }
@@ -161,7 +164,7 @@ function mapCard(center, path, data, { parts, storage, route }) {
     expanded = layout.expanded;
     // 그림의 노드 정보: 한자는 { ko, rep, state }, 단어는 { r, ko, state, good, ff }
     const kanjiInfo = (c) => ({ ko: kanji[c].ko[0], rep: kanji[c].rep, state: state(c) });
-    const wordInfo = (w) => ({ r: words[w].r, ko: wordMeaning(words[w], 'ko') ?? '', state: wordState(w), good: good.includes(w), ff: Boolean(words[w].ff) });
+    const wordInfo = (w) => ({ r: words[w].r, ko: wordMeaning(words[w], 'ko') ?? '', state: wordState(w), good: good.includes(w), ff: data.falseSet.has(w) });
     const nodes = { [center]: kanjiInfo(center) };
     for (const b of layout.branches) for (const n of b.nodes) nodes[n.id] = n.kind === 'kanji' ? kanjiInfo(n.id) : wordInfo(n.id);
 

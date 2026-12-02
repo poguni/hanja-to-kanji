@@ -14,6 +14,7 @@ import { focusCards } from '../../core/rules.js';
 import { buildQuestion, createQuizData, explainReading, kanjiMeaning, parseCardId, seedOf, wordMeaning } from '../../core/questions.js';
 import { recommendWords } from '../../core/recommend.js';
 import { knownSibling } from '../../core/family.js';
+import { mergeFalseFriends } from '../../core/falsefriends.js';
 import { primaryButton, secondaryButton } from '../components/button.js';
 import { quizChoices } from '../components/quiz-choices.js';
 import { ruleBadge } from '../components/rule-badge.js';
@@ -32,13 +33,16 @@ const pageTitle = () => h('h1', { class: 'visually-hidden' }, t('today.title'));
 export function sessionScreen({ route, storage, tts }) {
   const root = h('div', { class: 'screen session' }, pageTitle(), h('p', { class: 'muted', role: 'status' }, t('app.loading')));
   Promise.all([loadCore(), loadData('words'), loadData('families'), loadData('falsefriends')]).then(
-    ([core, { w: words }, { f: families }, { f: falseFriends }]) => run(root, { ...core, words, families, falseFriends }, storage, tts, route?.query?.focus),
+    ([core, { w: words }, { f: families }, { f: curated }]) => run(root, {
+      ...core, words, families, falseFriends: mergeFalseFriends(curated, storage.read('userFalseFriends')),
+    }, storage, tts, route?.query?.focus),
     () => root.replaceChildren(pageTitle(), h('p', { role: 'alert' }, t('app.loadError'))));
   return root;
 }
 
 function run(root, data, storage, tts, focusId) {
   const { kanji, rules, words, families } = data;
+  const falseSet = new Set(data.falseFriends.map((f) => f.w)); // ⚠ 주의 어휘 단어
 
   /** 같은 소리 가족 힌트(PRD F5): 그 한자 가족 중 이미 아는 한자가 있으면 "아는 한자 工(こう)" */
   function familyHints(chars) {
@@ -110,7 +114,9 @@ function run(root, data, storage, tts, focusId) {
     return h('section', { class: 'quiz-board', 'data-card': item.card },
       h('div', { class: 'quiz-board-head' },
         h('span', {}, t(q.mode === 'reading' ? 'quiz.askReading' : 'quiz.askMeaning')),
-        h('span', { class: 'quiz-kind' }, t(kindKey))),
+        h('span', { class: 'quiz-kind' }, t(kindKey)),
+        parseCardId(item.card).type === 'w' && falseSet.has(parseCardId(item.card).key)
+          ? h('span', { class: 'quiz-false' }, t('false.badge')) : null),
       h('div', { class: 'quiz-board-body' }, segs.map(([char]) => {
         const k = kanji[char];
         return h('div', { class: 'quiz-seg' },

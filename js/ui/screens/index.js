@@ -11,6 +11,7 @@ import { placementScreen } from './placement.js';
 import { mapScreen } from './map.js';
 import { rulesScreen } from './rules.js';
 import { exploreScreen } from './explore.js';
+import { falseScreen } from './false.js';
 
 function upcoming(titleKey) {
   return () => h('div', { class: 'screen' },
@@ -26,7 +27,7 @@ export const SCREENS = {
   explore: exploreScreen,
   rules: rulesScreen,
   map: mapScreen,
-  false: upcoming('nav.false'),
+  false: falseScreen,
   log: upcoming('nav.log'),
   settings: settingsScreen,
   dev: devScreen,
