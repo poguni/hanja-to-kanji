@@ -62,3 +62,68 @@
 .lp-stop[data-state="current"] .lp-dot { border-color: var(--text); }
 .lp-name { font-size: 13px; font-weight: 700; white-space: nowrap; }
 .lp-stop[data-state="ahead"] .lp-name { font-weight: 400; color: var(--text-muted); }
+
+/* ---- ExploreView: 규칙 노선도 (DESIGN 8.2: 노선 8px, 역 20px·테두리 5px, 환승역 34px·모서리 10px, 오늘의 대상 46px·노란 테두리 6px) ---- */
+.ev-scroll { overflow-x: auto; }
+.ev-canvas { position: relative; margin: 0 auto; }
+.ev-lines { position: absolute; inset: 0; }
+.ev-line { stroke: var(--line-color, var(--text)); stroke-width: 8; stroke-linecap: round; }
+.ev-line[data-line="ref"] { stroke-dasharray: 2 14; }
+.ev-st { position: absolute; color: inherit; text-decoration: none; border-radius: var(--radius-sm); }
+.ev-st:hover .ev-char { text-decoration: underline; }
+.ev-dot {
+  display: block; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box;
+  background: var(--surface); border: 5px solid var(--line-color, var(--text));
+}
+.ev-st > .ev-dot { position: absolute; margin: 2px; }
+[data-s="familiar"] .ev-dot, [data-s="graduated"] .ev-dot, .ev-dot[data-s="familiar"] { background: var(--line-color, var(--text)); }
+[data-s="unknown"] .ev-dot, .ev-dot[data-s="unknown"] { border-style: dotted; }
+[data-today] .ev-dot { box-shadow: 0 0 0 3px var(--accent); }
+.ev-x {
+  display: block; width: 34px; height: 34px; border-radius: 10px; box-sizing: border-box;
+  background: var(--surface); border: 4px solid var(--text);
+}
+.ev-center > .ev-x { position: absolute; }
+[data-today] > .ev-x, .ev-x[data-today] { background: var(--text); border: 6px solid var(--accent); }
+.ev-lb { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; font-size: 12px; line-height: 1.25; color: var(--text-muted); }
+.ev-st[data-side] .ev-lb { white-space: nowrap; }
+.ev-char { font-size: 19px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.ev-lb-center .ev-char { font-size: 22px; }
+.ev-badges { display: inline-flex; gap: 3px; }
+.ev-badges .badge { min-width: 18px; height: 18px; padding: 0 4px; font-size: 10px; }
+.ev-tag {
+  display: inline-block; padding: 1px 6px; border-radius: var(--radius-sm);
+  background: var(--text); color: var(--accent); font-size: 11px; font-weight: 700;
+}
+.ev-legend { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); font-size: 14px; }
+.ev-legend li { display: flex; align-items: center; gap: var(--space-2); }
+.ev-rule-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 700; }
+.ev-rule-stat { font-size: 13px; }
+.ev-tabs, .ev-v { display: none; }
+
+@media (max-width: 639px) {
+  /* 스마트폰: 노선 탭 + 세로 노선 하나 */
+  .ev-scroll { display: none; }
+  .ev-tabs { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-1); }
+  .ev-tab {
+    flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 8px;
+    border: 2px solid var(--line-color, var(--text)); border-radius: 999px; background: var(--surface);
+    color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .ev-tab[aria-selected="true"] { background: var(--line-color, var(--text)); color: var(--on-line); }
+  .ev-tab[aria-selected="true"] .badge { background: var(--surface); color: var(--line-color, var(--text)); }
+  .ev-v { display: block; list-style: none; margin: var(--space-4) 0 0; padding: 0; position: relative; }
+  .ev-v::before {
+    content: ''; position: absolute; left: 13px; top: 28px; bottom: 28px; width: 8px; border-radius: 4px;
+    background: var(--line-color, var(--text));
+  }
+  .ev-v[data-line="ref"]::before { background: repeating-linear-gradient(var(--line-color) 0 4px, transparent 4px 14px); }
+  .ev-v-row {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) 10px; min-height: 56px;
+    color: inherit; text-decoration: none;
+  }
+  .ev-v-row .ev-dot { width: 24px; height: 24px; margin: 0 5px; }
+  .ev-v-row .ev-char { font-size: 26px; }
+  .ev-v-row .ev-read { font-size: 14px; }
+  .ev-v-state { margin-left: auto; font-size: 12px; }
+}

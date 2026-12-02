@@ -1,5 +1,5 @@
-// 탐색 (PRD F4 일부): 검색 결과 + 한자 상세(역 정보). 그림(규칙 노선도·단어 노선)은 M3-2·M3-3에서 주 영역에 붙인다.
-// #/explore?q=학 → 검색 결과, #/explore?k=港 → 역 정보. 둘 다 있으면 결과와 역 정보를 함께 보여 준다.
+// 탐색 (PRD F4): 규칙 노선도(M3-2) + 검색 결과 + 한자 상세(역 정보). 단어 노선은 M3-3에서 보기 전환으로 붙인다.
+// #/explore?q=학 → 검색 결과, #/explore?k=港&path=生,学 → 규칙 노선도·역 정보(path는 지나온 역, 브레드크럼).
 // 배치: 데스크톱은 오른쪽 1/3 패널, 스마트폰은 탭 바 위 하단 시트(요약 + "정보 열기"로 펼침).
 
 import { h, ja, mixed } from '../dom.js';
@@ -11,6 +11,10 @@ import { recommendWords } from '../../core/recommend.js';
 import { wordMeaning } from '../../core/questions.js';
 import { toHiragana } from '../../core/kana.js';
 import { addToStudyList } from '../../core/storage.js';
+import { layoutRules } from '../../core/layout-transit.js';
+import { hitRate, myAccuracy } from '../../core/rules.js';
+import { now } from '../../core/clock.js';
+import { studyDay } from '../../core/srs.js';
 import { infoBoard } from '../components/info-board.js';
 import { primaryButton } from '../components/button.js';
 import { searchBox } from '../components/search-box.js';
@@ -22,6 +26,7 @@ import { screenHead } from './shell.js';
 
 const WORDS_SHOWN = 20; // 이 한자가 들어간 단어(PRD F4: 1단계 이웃 최대 20개)
 const BOARD_WORDS = 3;
+const PATH_MAX = 8; // 브레드크럼에 남기는 지나온 역 수
 
 export function exploreScreen(ctx) {
   const root = h('div', { class: 'screen explore' },
@@ -33,7 +38,7 @@ export function exploreScreen(ctx) {
   return root;
 }
 
-function draw(root, data, { route, storage, tts }) {
+function draw(root, data, { route, parts, storage, tts }) {
   const { kanji, words } = data;
   const trad = tradIndex(kanji);
   let q = route.query.q ?? '';
@@ -52,7 +57,9 @@ function draw(root, data, { route, storage, tts }) {
     actions: h('div', { class: 'explore-search' }, searchBox({ value: q, onSubmit: (v) => { if (v) location.hash = go({ q: v }); } })),
   });
 
+  const path = (route.query.path ?? '').split(',').filter((c) => c in kanji && c !== k).slice(-PATH_MAX);
   const main = h('div', { class: 'col-main' },
+    k ? ruleMap(k, path, data, { parts, storage, go }) : null,
     found ? results(q, found, data, go) : null,
     k ? wordList(k, data, storage, tts) : null,
     !found && !k ? guide(go) : null);
@@ -61,6 +68,54 @@ function draw(root, data, { route, storage, tts }) {
     : h('div', { class: 'col-side explore-side', 'data-empty': '' },
       h('section', { class: 'card' }, h('h2', { class: 'card-title' }, t('board.kanji')), h('p', { class: 'muted' }, t('explore.pick'))));
   root.replaceChildren(head, h('div', { class: 'screen-body' }, main, side));
+}
+
+/** 한자별 학습 상태(그 한자 카드 중 가장 높은 단계) */
+function stateFinder(cards) {
+  const stage = {};
+  for (const [id, c] of Object.entries(cards)) {
+    if (!id.startsWith('k:')) continue;
+    const char = id.split(':')[1];
+    stage[char] = Math.max(stage[char] ?? -1, c.stage);
+  }
+  return (char) => stateOf(stage[char]);
+}
+
+/** 오늘 세션에서 배우는 새 한자 */
+function todayNew(storage) {
+  const s = storage.read('session');
+  if (!s || s.day !== studyDay(now())) return new Set();
+  return new Set(s.items.filter((i) => i.kind === 'new').map((i) => i.card.split(':')[1]));
+}
+
+/** 규칙 노선도: 브레드크럼 + 그림(테마 부품 ExploreView). 역을 누르면 그 역을 가운데로 다시 그린다 */
+function ruleMap(center, path, { kanji, rules }, { parts, storage, go }) {
+  const layout = layoutRules({ center, kanji, rules });
+  const state = stateFinder(storage.read('cards'));
+  const today = todayNew(storage);
+  const log = storage.read('log');
+  const chars = [center, ...layout.lines.flatMap((l) => l.stations.map((s) => s.char))];
+  const nodes = Object.fromEntries(chars.map((c) => [c, { ko: kanji[c].ko[0], rep: kanji[c].rep, state: state(c), today: today.has(c) }]));
+  const lineInfo = Object.fromEntries(layout.lines.map((l) => {
+    const mine = myAccuracy(log, l.rule);
+    return [l.rule, { hit: hitRate(rules[l.rule]), mine: mine.total ? Math.floor((mine.ok / mine.total) * 100) : null }];
+  }));
+  const trail = [...path, center];
+  const crumbs = h('nav', { class: 'explore-crumbs', 'aria-label': t('explore.crumbs') },
+    h('ol', {}, trail.map((c, i) => h('li', {}, i === trail.length - 1
+      ? h('span', { class: 'crumb', 'aria-current': 'page', lang: 'ja' }, c)
+      : h('a', { class: 'crumb', href: go({ k: c, path: trail.slice(0, i).join(',') }), lang: 'ja' }, c)))));
+  return h('section', { class: 'card explore-map' },
+    h('div', { class: 'explore-map-head' },
+      h('h2', { class: 'card-title' }, t('view.rules')),
+      path.length ? crumbs : null),
+    h('p', { class: 'muted explore-map-lead' }, mixed(t('explore.mapLead', { char: center, n: layout.lines.length }))),
+    parts.ExploreView({ layout, rules, nodes, lineInfo, href: (c) => go({ k: c, path: trail.slice(-PATH_MAX).join(',') }) }),
+    h('ul', { class: 'ev-key muted' },
+      h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'familiar', 'aria-hidden': 'true' }), t('explore.keyFamiliar')),
+      h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'learning', 'aria-hidden': 'true' }), t('explore.keyLearning')),
+      h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'unknown', 'aria-hidden': 'true' }), t('explore.keyUnknown')),
+      h('li', {}, h('i', { class: 'ev-x', 'aria-hidden': 'true' }), t('node.interchange'))));
 }
 
 /** 처음 들어왔을 때: 검색 예시 */

@@ -310,3 +310,16 @@ body:has(.session) { padding-bottom: 0; }
   }
   .explore .screen-body { padding-bottom: 120px; }
 }
+
+/* 규칙 노선도 카드: 제목 · 지나온 역(브레드크럼) · 그림 · 역 모양 범례 */
+.explore-map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.explore-map-head .card-title { margin: 0; }
+.card > .explore-map-lead { margin: var(--space-2) 0 var(--space-4); font-size: 14px; }
+.explore-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
+.explore-crumbs li + li::before { content: '›'; color: var(--text-muted); padding: 0 2px; }
+.crumb { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-size: 18px; font-weight: 700; color: inherit; }
+.crumb[aria-current] { text-decoration: none; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-sm); }
+.ev-key { list-style: none; margin: var(--space-4) 0 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: 13px; }
+.ev-key li { display: flex; align-items: center; gap: var(--space-2); }
+.ev-key .ev-dot { width: 18px; height: 18px; border-width: 4px; }
+.ev-key .ev-x { width: 18px; height: 18px; border-width: 3px; border-radius: 5px; }

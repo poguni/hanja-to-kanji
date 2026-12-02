@@ -1,7 +1,8 @@
 // 음운 노선도 테마 전용 부품 (DESIGN 8.2). 네 부품 모두 두 테마가 같은 입력을 받는다.
-// TodayProgress(M1)·LevelProgress(M2-2)를 구현했고, ExploreView·Streak는 해당 단계(M3·M5)에서 추가한다.
+// TodayProgress(M1)·LevelProgress(M2-2)·ExploreView 규칙으로 보기(M3-2)를 구현했고,
+// 단어로 보기(M3-3)·Streak(M5)는 해당 단계에서 추가한다.
 
-import { h, ja } from '../../js/ui/dom.js';
+import { h, ja, mixed } from '../../js/ui/dom.js';
 import { t } from '../../js/ui/i18n.js';
 import { ruleBadge } from '../../js/ui/components/rule-badge.js';
 
@@ -55,4 +56,146 @@ export function LevelProgress({ levels }) {
         h('i', { class: 'lp-dot', 'aria-hidden': 'true' }),
         h('span', { class: 'lp-name num', 'aria-hidden': 'true' }, state === 'current' ? `${l.level} ${pct}%` : l.level));
     })));
+}
+
+const lineOf = (rule) => rule.line ?? (rule.group === 'ini' ? 'ini' : 'ref');
+const PAD = 24;
+const MOVE_MS = 280; // 역을 가운데로 옮기는 시간(DESIGN: 240~320ms)
+let lastDrawn = null; // 직전 그림의 역 위치 { center, pos: Map(한자 → {x, y}) } — 다시 배치할 때 미끄러지듯 옮기려고
+
+/**
+ * 탐색 그림 · 규칙으로 보기(규칙 노선도). 좌표는 js/core/layout-transit.js가 계산한다.
+ * 입력 {
+ *   layout: layoutRules() 결과, rules: rules.json,
+ *   nodes: { 한자: { ko, rep, state: unknown|learning|familiar|graduated, today } },
+ *   lineInfo: { 규칙ID: { hit, mine } } (백분율, mine은 기록이 없으면 null), href: (한자) => 해시
+ * }
+ * 데스크톱은 노선 최대 3개를 한 그림에, 스마트폰(640px 미만)은 노선 탭 + 세로 노선 하나(CSS로 전환).
+ */
+export function ExploreView({ layout, rules, nodes, lineInfo, href }) {
+  const { center, lines, bounds } = layout;
+  const ox = -bounds.x + PAD;
+  const oy = -bounds.y + PAD;
+  const W = bounds.w + PAD * 2;
+  const H = bounds.h + PAD * 2;
+  const STATE = { unknown: t('state.unknown'), learning: t('state.learning'), familiar: t('state.familiar'), graduated: t('state.graduated') };
+  const ruleLine = (id) => lineOf(rules[id]);
+  const badgesOf = (ids) => (ids.length ? h('span', { class: 'ev-badges' }, ids.map((id) => ruleBadge(rules[id]))) : null);
+  const tag = (n) => h('span', { class: 'ev-tag' }, n.today ? t('explore.todayStation') : t('node.interchange'));
+
+  // 직전 그림에서 옮겨 오는 거리. 처음 그리거나 '동작 줄이기'면 바로 그린다
+  const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prev = !reduce && lastDrawn && lastDrawn.center !== center && lastDrawn.pos.has(center) ? lastDrawn : null;
+  const moving = [];
+  const animate = (el, c, x, y) => {
+    if (!prev) return el;
+    const p = prev.pos.get(c); // 직전 그림에서 그 역이 있던 자리(직전 가운데 역 기준) → 새 자리로
+    if (p) el.style.transform = `translate(${p.x - x}px, ${p.y - y}px)`;
+    else el.style.opacity = '0'; // 새로 나타나는 역은 흐리게 시작
+    moving.push(el);
+    return el;
+  };
+
+  // ---- 데스크톱: 한 그림 ----
+  // SVG는 이름공간이 필요해 문자열로 만든다
+  const svg = h('div', {
+    class: 'ev-lines',
+    html: `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${lines.map((l) => `<line class="ev-line" data-line="${ruleLine(l.rule)}"`
+      + ` x1="${l.from.x + ox}" y1="${l.from.y + oy}" x2="${l.to.x + ox}" y2="${l.to.y + oy}"/>`).join('')}</svg>`,
+  });
+  if (prev) {
+    svg.style.opacity = '0';
+    moving.push(svg);
+  }
+
+  const station = (line, s) => {
+    const n = nodes[s.char];
+    const x0 = Math.min(s.x - 12, s.label.x);
+    const y0 = Math.min(s.y - 12, s.label.y);
+    const x1 = Math.max(s.x + 12, s.label.x + s.label.w);
+    const y1 = Math.max(s.y + 12, s.label.y + s.label.h);
+    const el = h('a', {
+      class: 'ev-st', href: href(s.char), 'data-c': s.char, 'data-line': ruleLine(line.rule), 'data-s': n.state,
+      'data-today': n.today ? '' : null, 'data-side': s.side,
+      style: `left:${x0 + ox}px;top:${y0 + oy}px;width:${x1 - x0}px;height:${y1 - y0}px`,
+      'aria-label': `${s.char} ${n.ko} ${n.rep ?? ''} · ${STATE[n.state]}`,
+    },
+    h('i', { class: 'ev-dot', style: `left:${s.x - 12 - x0}px;top:${s.y - 12 - y0}px`, 'aria-hidden': 'true' }),
+    h('span', { class: 'ev-lb', style: `left:${s.label.x - x0}px;top:${s.label.y - y0}px;width:${s.label.w}px`, 'aria-hidden': 'true' },
+      ja(s.char, { class: 'ev-char' }), h('span', { class: 'ev-read' }, `${n.ko} `, ja(n.rep ?? '')), badgesOf(s.badges)));
+    return animate(el, s.char, s.x, s.y);
+  };
+
+  const c = nodes[center];
+  const size = c.today ? 46 : 34;
+  const centerEl = h('div', { class: 'ev-center', 'data-c': center, 'data-today': c.today ? '' : null },
+    h('i', { class: 'ev-x', style: `left:${ox - size / 2}px;top:${oy - size / 2}px;width:${size}px;height:${size}px`, 'aria-hidden': 'true' }),
+    h('span', { class: 'ev-lb ev-lb-center', style: `left:${ox + 28}px;top:${oy - 74}px` },
+      ja(center, { class: 'ev-char' }), h('span', { class: 'ev-read' }, `${c.ko} `, ja(c.rep ?? '')), tag(c)));
+  animate(centerEl, center, 0, 0);
+
+  const canvas = h('div', { class: 'ev-canvas', style: `width:${W}px;height:${H}px` },
+    svg, lines.flatMap((l) => l.stations.map((s) => station(l, s))), centerEl);
+
+  // 노선 이름표: 배지 · 규칙 이름(→ 규칙 카드) · 적중률 · 내 정답률
+  const legend = h('ul', { class: 'ev-legend' }, lines.map((l) => {
+    const info = lineInfo[l.rule];
+    return h('li', { 'data-rule': l.rule },
+      ruleBadge(rules[l.rule]),
+      h('a', { class: 'ev-rule-link', href: `#/rules/${l.rule}` }, mixed(rules[l.rule].name)),
+      h('span', { class: 'ev-rule-stat muted' }, t('rules.hitShort', { pct: info.hit }), ' · ',
+        info.mine === null ? t('explore.mineNone') : t('rules.mineShort', { pct: info.mine })));
+  }));
+
+  // ---- 스마트폰: 노선 탭 + 세로 노선 하나 ----
+  const panel = h('ol', { class: 'ev-v', id: 'ev-v-panel', role: 'tabpanel' });
+  const tabs = h('div', { class: 'ev-tabs', role: 'tablist', 'aria-label': t('explore.lineTabs') });
+  const row = (line, char, isCenter = false) => {
+    const n = nodes[char];
+    const others = isCenter ? lines.map((l) => l.rule).filter((id) => id !== line.rule) : line.stations.find((s) => s.char === char).badges;
+    const body = [
+      h('i', { class: isCenter ? 'ev-x' : 'ev-dot', 'aria-hidden': 'true' }),
+      ja(char, { class: 'ev-char' }),
+      h('span', { class: 'ev-read' }, `${n.ko} → `, ja(n.rep ?? ''), isCenter ? [' ', tag(n)] : null),
+      badgesOf(others),
+      h('span', { class: 'ev-v-state muted' }, STATE[n.state]),
+    ];
+    return h('li', { 'data-c': char, 'data-s': n.state, 'data-today': n.today ? '' : null, 'data-center': isCenter ? '' : null },
+      isCenter ? h('div', { class: 'ev-v-row' }, body) : h('a', { class: 'ev-v-row', href: href(char) }, body));
+  };
+  const showLine = (i) => {
+    const line = lines[i];
+    // 위(− 쪽 먼 역) → 가운데 → 아래(+ 쪽 먼 역)
+    const minus = line.stations.filter((s) => s.side < 0).reverse();
+    const plus = line.stations.filter((s) => s.side > 0);
+    panel.dataset.line = ruleLine(line.rule);
+    panel.setAttribute('aria-label', rules[line.rule].name);
+    panel.replaceChildren(...minus.map((s) => row(line, s.char)), row(line, center, true), ...plus.map((s) => row(line, s.char)));
+    for (const [j, b] of [...tabs.children].entries()) b.setAttribute('aria-selected', String(j === i));
+  };
+  tabs.append(...lines.map((l, i) => h('button', {
+    type: 'button', role: 'tab', class: 'ev-tab', 'data-line': ruleLine(l.rule), 'aria-controls': 'ev-v-panel', onclick: () => showLine(i),
+  }, ruleBadge(rules[l.rule]), h('span', {}, mixed(rules[l.rule].name)))));
+  if (lines.length) showLine(0);
+
+  // 다음 그림을 위해 위치를 기억하고, 옮겨 오는 역은 다음 프레임에 제자리로
+  lastDrawn = { center, pos: new Map([[center, { x: 0, y: 0 }], ...lines.flatMap((l) => l.stations.map((s) => [s.char, { x: s.x, y: s.y }]))]) };
+  if (moving.length) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      for (const el of moving) {
+        el.style.transition = `transform ${MOVE_MS}ms ease-out, opacity ${MOVE_MS}ms ease-out`;
+        el.style.transform = '';
+        el.style.opacity = '';
+      }
+    }));
+  }
+
+  // 그림이 상자보다 넓으면(640~1023px) 가운데 역이 보이게 스크롤한다
+  const scroll = h('div', { class: 'ev-scroll' }, canvas);
+  requestAnimationFrame(() => { scroll.scrollLeft = ox - scroll.clientWidth / 2; });
+
+  return h('div', { class: 'explore-view', 'data-view': 'rules' },
+    lines.length
+      ? [scroll, tabs, panel, legend]
+      : h('p', { class: 'muted' }, mixed(t('explore.noLines', { char: center }))));
 }
