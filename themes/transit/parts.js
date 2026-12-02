@@ -1,6 +1,6 @@
 // 음운 노선도 테마 전용 부품 (DESIGN 8.2). 네 부품 모두 두 테마가 같은 입력을 받는다.
-// TodayProgress(M1)·LevelProgress(M2-2)·ExploreView 규칙으로 보기(M3-2)를 구현했고,
-// 단어로 보기(M3-3)·Streak(M5)는 해당 단계에서 추가한다.
+// TodayProgress(M1)·LevelProgress(M2-2)·ExploreView(규칙 노선도 M3-2·단어 노선 M3-3)를 구현했고,
+// Streak(M5)는 해당 단계에서 추가한다.
 
 import { h, ja, mixed } from '../../js/ui/dom.js';
 import { t } from '../../js/ui/i18n.js';
@@ -60,6 +60,7 @@ export function LevelProgress({ levels }) {
 
 const lineOf = (rule) => rule.line ?? (rule.group === 'ini' ? 'ini' : 'ref');
 const PAD = 24;
+const START_PX = 96; // 단어 노선의 출발역 칸
 const MOVE_MS = 280; // 역을 가운데로 옮기는 시간(DESIGN: 240~320ms)
 let lastDrawn = null; // 직전 그림의 역 위치 { center, pos: Map(한자 → {x, y}) } — 다시 배치할 때 미끄러지듯 옮기려고
 
@@ -72,7 +73,7 @@ let lastDrawn = null; // 직전 그림의 역 위치 { center, pos: Map(한자 �
  * }
  * 데스크톱은 노선 최대 3개를 한 그림에, 스마트폰(640px 미만)은 노선 탭 + 세로 노선 하나(CSS로 전환).
  */
-export function ExploreView({ layout, rules, nodes, lineInfo, href }) {
+function ruleView({ layout, rules, nodes, lineInfo, href }) {
   const { center, lines, bounds } = layout;
   const ox = -bounds.x + PAD;
   const oy = -bounds.y + PAD;
@@ -198,4 +199,69 @@ export function ExploreView({ layout, rules, nodes, lineInfo, href }) {
     lines.length
       ? [scroll, tabs, panel, legend]
       : h('p', { class: 'muted' }, mixed(t('explore.noLines', { char: center }))));
+}
+
+/**
+ * 탐색 그림 · 단어로 보기(단어 노선). 좌표는 js/core/layout-transit.js의 layoutWords가 계산한다.
+ * 출발역(96px 검정 칸 + 노란 테두리)에서 가지마다: 단어(알약) → 다른 한자(원) → 대표 단어(2단계, 회색 점선).
+ * 노선 색은 --text(규칙 색을 쓰지 않음). 단어를 누르면 펼치거나 접고(onToggle), 한자를 누르면 그 역에서 다시 출발(href).
+ * 입력 { layout, nodes: { id: 한자 { ko, rep, state } | 단어 { r, ko, state, good, ff } }, family(음부 점선 켜기), href(한자, 단어), onToggle(단어) }
+ */
+function wordView({ layout, nodes, family, href, onToggle }) {
+  const { center, branches, bounds } = layout;
+  const ox = -bounds.x + PAD;
+  const oy = -bounds.y + PAD;
+  const W = bounds.w + PAD * 2;
+  const H = bounds.h + PAD * 2;
+  const STATE = { unknown: t('state.unknown'), learning: t('state.learning'), familiar: t('state.familiar'), graduated: t('state.graduated') };
+  const pos = new Map([[center, { x: 0, y: 0 }], ...branches.flatMap((b) => b.nodes.map((n) => [n.id, n]))]);
+
+  // 선: 출발역 → 단어 → 한자 … (대표 단어로 가는 마지막 구간은 회색) · 음부 가족은 점선
+  const seg = (a, b, cls) => `<line class="${cls}" x1="${a.x + ox}" y1="${a.y + oy}" x2="${b.x + ox}" y2="${b.y + oy}"/>`;
+  const lines = branches.flatMap((b) => b.nodes.map((n, i) => seg(i ? b.nodes[i - 1] : { x: 0, y: 0 }, n, n.kind === 'word2' ? 'ev-wline ev-wline-2' : 'ev-wline')));
+  const fam = family ? layout.family.map(([a, b]) => seg(pos.get(a), pos.get(b), 'ev-fam')) : [];
+  const svg = h('div', {
+    class: 'ev-lines',
+    html: `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${fam.join('')}${lines.join('')}</svg>`,
+  });
+
+  const place = (n, w, top, bottom) => `left:${n.x - w / 2 + ox}px;top:${n.y - top + oy}px;width:${w}px;height:${top + bottom}px`;
+  const node = (b, n) => {
+    const info = nodes[n.id];
+    if (n.kind === 'kanji') {
+      return h('a', {
+        class: 'ev-k', href: href(n.id, b.word), 'data-id': n.id, 'data-s': info.state, 'data-level': n.level,
+        style: place(n, 80, 20, 42), 'aria-label': `${n.id} ${info.ko} ${info.rep ?? ''} · ${STATE[info.state]}`,
+      }, ja(n.id, { class: 'ev-circle', 'aria-hidden': 'true' }),
+      h('span', { class: 'ev-wlb', 'aria-hidden': 'true' }, `${info.ko} `, ja(info.rep ?? '')));
+    }
+    const body = [ja(n.id, { class: 'ev-pill' }), ja(info.r, { class: 'ev-wlb' })];
+    const attrs = {
+      'data-id': n.id, 'data-s': info.state, 'data-level': n.level, 'data-good': info.good ? '' : null, 'data-ff': info.ff ? '' : null,
+      style: place(n, 120, 20, 44),
+    };
+    if (n.kind === 'word2') return h('div', { class: 'ev-w ev-w2', ...attrs }, body);
+    const open = b.nodes.length > 1;
+    return h('button', {
+      type: 'button', class: 'ev-w', ...attrs, 'aria-expanded': String(open),
+      'aria-label': `${n.id} ${info.r} ${info.ko} · ${STATE[info.state]}${info.good ? ` · ${t('explore.goodWordKey')}` : ''}${info.ff ? ` · ${t('explore.falseKey')}` : ''} · ${open ? t('explore.collapse') : t('explore.expand')}`,
+      onclick: () => onToggle(n.id),
+    }, body);
+  };
+
+  const start = h('div', {
+    class: 'ev-start', 'data-id': center,
+    style: `left:${ox - START_PX / 2}px;top:${oy - START_PX / 2}px;width:${START_PX}px;height:${START_PX}px`,
+  }, ja(center, { class: 'ev-start-char' }), h('span', { class: 'ev-start-tag' }, t('explore.start')));
+
+  const canvas = h('div', { class: 'ev-canvas', style: `width:${W}px;height:${H}px` },
+    svg, start, branches.flatMap((b) => b.nodes.map((n) => node(b, n))));
+  const scroll = h('div', { class: 'ev-scroll ev-scroll-words' }, canvas);
+  requestAnimationFrame(() => { scroll.scrollLeft = ox - scroll.clientWidth / 2; });
+  return h('div', { class: 'explore-view', 'data-view': 'words' }, scroll);
+}
+
+/** 탐색 그림: view 'rules'(규칙 노선도) | 'words'(단어 노선) */
+export function ExploreView(input) {
+  return input.view === 'words' ? wordView(input) : ruleView(input);
 }

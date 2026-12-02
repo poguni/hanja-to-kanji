@@ -323,3 +323,18 @@ body:has(.session) { padding-bottom: 0; }
 .ev-key li { display: flex; align-items: center; gap: var(--space-2); }
 .ev-key .ev-dot { width: 18px; height: 18px; border-width: 4px; }
 .ev-key .ev-x { width: 18px; height: 18px; border-width: 3px; border-radius: 5px; }
+
+/* 단어 노선: 필터 · 더 보기 · 범례 */
+.explore-map-head .view-toggle { margin-right: auto; }
+.ev-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-4); margin-bottom: var(--space-3); font-size: 14px; }
+.ev-filter { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; cursor: pointer; }
+.ev-filter input[type="checkbox"] { width: 20px; height: 20px; margin: 0; }
+.ev-filter select { min-height: 44px; padding: 0 var(--space-2); font: inherit; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
+.ev-more { margin-top: var(--space-3); }
+.crumb-word { font-size: 15px; font-weight: 400; color: var(--text-muted); min-width: 0; }
+.ev-pill-key { display: inline-block; width: 30px; height: 18px; box-sizing: border-box; border-radius: 999px; background: var(--surface); border: 3px solid var(--text); }
+.ev-pill-key:is([data-s="familiar"]) { background: var(--text); }
+.ev-pill-key[data-s="unknown"] { border-style: dotted; }
+.ev-pill-key[data-good] { box-shadow: 0 0 0 3px var(--accent); border-style: solid; }
+.ev-pill-key[data-ff] { border: 3px solid var(--warn-line); background: var(--warn-bg); }
+.ev-level2-key { display: inline-block; width: 30px; height: 6px; border-radius: 3px; background: var(--line-dim); }

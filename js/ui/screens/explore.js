@@ -1,5 +1,5 @@
-// 탐색 (PRD F4): 규칙 노선도(M3-2) + 검색 결과 + 한자 상세(역 정보). 단어 노선은 M3-3에서 보기 전환으로 붙인다.
-// #/explore?q=학 → 검색 결과, #/explore?k=港&path=生,学 → 규칙 노선도·역 정보(path는 지나온 역, 브레드크럼).
+// 탐색 (PRD F4): 탐색 그림(규칙 노선도·단어 노선) + 검색 결과 + 한자 상세(역 정보).
+// #/explore?q=학 → 검색 결과, #/explore?k=生&path=港,空港&view=words → 그림·역 정보(path는 지나온 역·단어, 브레드크럼).
 // 배치: 데스크톱은 오른쪽 1/3 패널, 스마트폰은 탭 바 위 하단 시트(요약 + "정보 열기"로 펼침).
 
 import { h, ja, mixed } from '../dom.js';
@@ -11,7 +11,7 @@ import { recommendWords } from '../../core/recommend.js';
 import { wordMeaning } from '../../core/questions.js';
 import { toHiragana } from '../../core/kana.js';
 import { addToStudyList } from '../../core/storage.js';
-import { layoutRules } from '../../core/layout-transit.js';
+import { layoutRules, layoutWords, wordBranches } from '../../core/layout-transit.js';
 import { hitRate, myAccuracy } from '../../core/rules.js';
 import { now } from '../../core/clock.js';
 import { studyDay } from '../../core/srs.js';
@@ -19,6 +19,7 @@ import { infoBoard } from '../components/info-board.js';
 import { primaryButton } from '../components/button.js';
 import { searchBox } from '../components/search-box.js';
 import { sheet } from '../components/sheet.js';
+import { viewToggle } from '../components/view-toggle.js';
 import { ttsButton } from '../components/tts-button.js';
 import { speechText } from '../../tts.js';
 import { loadCore, loadData } from '../data.js';
@@ -26,6 +27,7 @@ import { screenHead } from './shell.js';
 
 const WORDS_SHOWN = 20; // 이 한자가 들어간 단어(PRD F4: 1단계 이웃 최대 20개)
 const BOARD_WORDS = 3;
+const GOOD_WORDS = 3; // '배우기 좋은 단어' 표시: 추천 점수(F8) 상위 몇 개만(전부 표시하면 구별이 안 됨)
 const PATH_MAX = 8; // 브레드크럼에 남기는 지나온 역 수
 
 export function exploreScreen(ctx) {
@@ -57,9 +59,9 @@ function draw(root, data, { route, parts, storage, tts }) {
     actions: h('div', { class: 'explore-search' }, searchBox({ value: q, onSubmit: (v) => { if (v) location.hash = go({ q: v }); } })),
   });
 
-  const path = (route.query.path ?? '').split(',').filter((c) => c in kanji && c !== k).slice(-PATH_MAX);
+  const path = (route.query.path ?? '').split(',').filter((c) => (c in kanji || c in words) && c !== k).slice(-PATH_MAX);
   const main = h('div', { class: 'col-main' },
-    k ? ruleMap(k, path, data, { parts, storage, go }) : null,
+    k ? mapCard(k, path, data, { parts, storage, route }) : null,
     found ? results(q, found, data, go) : null,
     k ? wordList(k, data, storage, tts) : null,
     !found && !k ? guide(go) : null);
@@ -70,16 +72,19 @@ function draw(root, data, { route, parts, storage, tts }) {
   root.replaceChildren(head, h('div', { class: 'screen-body' }, main, side));
 }
 
-/** 한자별 학습 상태(그 한자 카드 중 가장 높은 단계) */
-function stateFinder(cards) {
+/** 학습 상태(그 한자·단어 카드 중 가장 높은 단계). kind: 'k' 한자 카드, 'w' 단어 카드 */
+function stateFinder(cards, kind = 'k') {
   const stage = {};
   for (const [id, c] of Object.entries(cards)) {
-    if (!id.startsWith('k:')) continue;
-    const char = id.split(':')[1];
-    stage[char] = Math.max(stage[char] ?? -1, c.stage);
+    if (!id.startsWith(`${kind}:`)) continue;
+    const key = id.split(':')[1];
+    stage[key] = Math.max(stage[key] ?? -1, c.stage);
   }
-  return (char) => stateOf(stage[char]);
+  return (key) => stateOf(stage[key]);
 }
+
+/** 카드가 있는 한자(아는 한자) */
+const knownKanji = (cards) => new Set(Object.keys(cards).filter((id) => id.startsWith('k:')).map((id) => id.split(':')[1]));
 
 /** 오늘 세션에서 배우는 새 한자 */
 function todayNew(storage) {
@@ -88,34 +93,125 @@ function todayNew(storage) {
   return new Set(s.items.filter((i) => i.kind === 'new').map((i) => i.card.split(':')[1]));
 }
 
-/** 규칙 노선도: 브레드크럼 + 그림(테마 부품 ExploreView). 역을 누르면 그 역을 가운데로 다시 그린다 */
-function ruleMap(center, path, { kanji, rules }, { parts, storage, go }) {
-  const layout = layoutRules({ center, kanji, rules });
-  const state = stateFinder(storage.read('cards'));
-  const today = todayNew(storage);
-  const log = storage.read('log');
-  const chars = [center, ...layout.lines.flatMap((l) => l.stations.map((s) => s.char))];
-  const nodes = Object.fromEntries(chars.map((c) => [c, { ko: kanji[c].ko[0], rep: kanji[c].rep, state: state(c), today: today.has(c) }]));
-  const lineInfo = Object.fromEntries(layout.lines.map((l) => {
-    const mine = myAccuracy(log, l.rule);
-    return [l.rule, { hit: hitRate(rules[l.rule]), mine: mine.total ? Math.floor((mine.ok / mine.total) * 100) : null }];
-  }));
+const LEVELS = [0, 5, 4, 3, 2]; // 0: 전체, 3: N3까지(N5·N4·N3)
+
+/**
+ * 탐색 그림 카드: 보기 전환(규칙으로 보기·단어로 보기) · 지나온 역 · 그림(테마 부품 ExploreView).
+ * 보기와 단어 필터는 해시(view·lv·known·good·fam)에 담아 새로 고침·뒤로 가기 뒤에도 유지하고,
+ * 바꿀 때는 주소만 고쳐(replaceState) 이 카드만 다시 그린다(화면 맨 위로 튀지 않게).
+ */
+function mapCard(center, path, data, { parts, storage, route }) {
+  const { kanji, rules, words } = data;
+  const st = {
+    view: route.query.view === 'words' ? 'words' : 'rules',
+    lv: LEVELS.includes(Number(route.query.lv)) ? Number(route.query.lv) : 0,
+    known: route.query.known === '1',
+    good: route.query.good === '1',
+    fam: route.query.fam !== '0',
+  };
+  const keep = () => ({ view: st.view === 'words' ? 'words' : null, lv: st.lv || null, known: st.known ? 1 : null, good: st.good ? 1 : null, fam: st.fam ? null : 0 });
+  const nav = (query) => buildHash('explore', [], { ...query, ...keep() });
   const trail = [...path, center];
-  const crumbs = h('nav', { class: 'explore-crumbs', 'aria-label': t('explore.crumbs') },
+  const cards = storage.read('cards');
+  const state = stateFinder(cards);
+  const card = h('section', { class: 'card explore-map', 'data-view': st.view });
+  let page = 0;
+  let expanded = [];
+
+  const set = (patch) => {
+    Object.assign(st, patch);
+    history.replaceState(null, '', nav({ k: center, path: path.join(',') }));
+    paint();
+  };
+  const crumbs = () => h('nav', { class: 'explore-crumbs', 'aria-label': t('explore.crumbs') },
     h('ol', {}, trail.map((c, i) => h('li', {}, i === trail.length - 1
       ? h('span', { class: 'crumb', 'aria-current': 'page', lang: 'ja' }, c)
-      : h('a', { class: 'crumb', href: go({ k: c, path: trail.slice(0, i).join(',') }), lang: 'ja' }, c)))));
-  return h('section', { class: 'card explore-map' },
-    h('div', { class: 'explore-map-head' },
-      h('h2', { class: 'card-title' }, t('view.rules')),
-      path.length ? crumbs : null),
-    h('p', { class: 'muted explore-map-lead' }, mixed(t('explore.mapLead', { char: center, n: layout.lines.length }))),
-    parts.ExploreView({ layout, rules, nodes, lineInfo, href: (c) => go({ k: c, path: trail.slice(-PATH_MAX).join(',') }) }),
-    h('ul', { class: 'ev-key muted' },
-      h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'familiar', 'aria-hidden': 'true' }), t('explore.keyFamiliar')),
-      h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'learning', 'aria-hidden': 'true' }), t('explore.keyLearning')),
-      h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'unknown', 'aria-hidden': 'true' }), t('explore.keyUnknown')),
-      h('li', {}, h('i', { class: 'ev-x', 'aria-hidden': 'true' }), t('node.interchange'))));
+      : c in kanji
+        ? h('a', { class: 'crumb', href: nav({ k: c, path: trail.slice(0, i).join(',') }), lang: 'ja' }, c)
+        : h('span', { class: 'crumb crumb-word', lang: 'ja' }, c)))));
+
+  function ruleBody() {
+    const layout = layoutRules({ center, kanji, rules });
+    const today = todayNew(storage);
+    const log = storage.read('log');
+    const chars = [center, ...layout.lines.flatMap((l) => l.stations.map((s) => s.char))];
+    const nodes = Object.fromEntries(chars.map((c) => [c, { ko: kanji[c].ko[0], rep: kanji[c].rep, state: state(c), today: today.has(c) }]));
+    const lineInfo = Object.fromEntries(layout.lines.map((l) => {
+      const mine = myAccuracy(log, l.rule);
+      return [l.rule, { hit: hitRate(rules[l.rule]), mine: mine.total ? Math.floor((mine.ok / mine.total) * 100) : null }];
+    }));
+    return [
+      h('p', { class: 'muted explore-map-lead' }, mixed(t('explore.mapLead', { char: center, n: layout.lines.length }))),
+      parts.ExploreView({ view: 'rules', layout, rules, nodes, lineInfo, href: (c) => nav({ k: c, path: trail.slice(-PATH_MAX).join(',') }) }),
+      h('ul', { class: 'ev-key muted' },
+        h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'familiar', 'aria-hidden': 'true' }), t('explore.keyFamiliar')),
+        h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'learning', 'aria-hidden': 'true' }), t('explore.keyLearning')),
+        h('li', {}, h('i', { class: 'ev-dot', 'data-s': 'unknown', 'aria-hidden': 'true' }), t('explore.keyUnknown')),
+        h('li', {}, h('i', { class: 'ev-x', 'aria-hidden': 'true' }), t('node.interchange'))),
+    ];
+  }
+
+  function wordBody() {
+    const known = knownKanji(cards);
+    const wordState = stateFinder(cards, 'w');
+    const good = recommendWords({ char: center, words, kanji, known, limit: GOOD_WORDS });
+    const branchWords = wordBranches({ center, kanji, words, known, good, filter: { level: st.lv, known: st.known, good: st.good } });
+    const layout = layoutWords({ center, kanji, words, branchWords, page, expanded });
+    expanded = layout.expanded;
+    // 그림의 노드 정보: 한자는 { ko, rep, state }, 단어는 { r, ko, state, good, ff }
+    const kanjiInfo = (c) => ({ ko: kanji[c].ko[0], rep: kanji[c].rep, state: state(c) });
+    const wordInfo = (w) => ({ r: words[w].r, ko: wordMeaning(words[w], 'ko') ?? '', state: wordState(w), good: good.includes(w), ff: Boolean(words[w].ff) });
+    const nodes = { [center]: kanjiInfo(center) };
+    for (const b of layout.branches) for (const n of b.nodes) nodes[n.id] = n.kind === 'kanji' ? kanjiInfo(n.id) : wordInfo(n.id);
+
+    const check = (key, label) => h('label', { class: 'ev-filter' },
+      h('input', { type: 'checkbox', checked: st[key], onchange: (e) => { page = 0; set({ [key]: e.target.checked }); } }), h('span', {}, label));
+    const LEVEL_LABEL = { 0: t('explore.levelAll'), 5: t('explore.levelN5'), 4: t('explore.levelN4'), 3: t('explore.levelN3'), 2: t('explore.levelN2') };
+    const filters = h('div', { class: 'ev-filters' },
+      h('label', { class: 'ev-filter' }, h('span', {}, t('explore.level')),
+        h('select', { onchange: (e) => { page = 0; set({ lv: Number(e.target.value) }); } },
+          LEVELS.map((lv) => h('option', { value: String(lv), selected: lv === st.lv }, LEVEL_LABEL[lv])))),
+      check('known', t('explore.knownOnly')),
+      check('good', t('explore.goodOnly')),
+      check('fam', t('explore.familyLines')));
+    const more = layout.pages > 1
+      ? h('button', { type: 'button', class: 'btn btn-secondary ev-more', onclick: () => { page = (layout.page + 1) % layout.pages; expanded = []; paint(); } },
+        t('explore.moreWords', { page: layout.page + 1, pages: layout.pages }))
+      : null;
+    return [
+      h('p', { class: 'muted explore-map-lead' }, mixed(t('explore.wordsLead', { char: center }))),
+      filters,
+      branchWords.length
+        ? parts.ExploreView({
+          view: 'words', layout, nodes, family: st.fam,
+          href: (c, word) => nav({ k: c, path: [...trail, word].slice(-PATH_MAX).join(',') }),
+          onToggle: (w) => {
+            expanded = expanded.includes(w) ? expanded.filter((x) => x !== w) : [...expanded, w];
+            paint();
+          },
+        })
+        : h('p', { class: 'muted', role: 'status' }, t('explore.noBranch')),
+      more,
+      h('ul', { class: 'ev-key muted' },
+        h('li', {}, h('i', { class: 'ev-pill-key', 'data-s': 'familiar', 'aria-hidden': 'true' }), t('explore.keyKnownWord')),
+        h('li', {}, h('i', { class: 'ev-pill-key', 'data-s': 'learning', 'aria-hidden': 'true' }), t('state.learning')),
+        h('li', {}, h('i', { class: 'ev-pill-key', 'data-s': 'unknown', 'aria-hidden': 'true' }), t('explore.keyUnknown')),
+        h('li', {}, h('i', { class: 'ev-pill-key', 'data-s': 'unknown', 'data-good': '', 'aria-hidden': 'true' }), t('explore.goodWordKey')),
+        h('li', {}, h('i', { class: 'ev-pill-key', 'data-s': 'unknown', 'data-ff': '', 'aria-hidden': 'true' }), t('explore.falseKey')),
+        h('li', {}, h('i', { class: 'ev-level2-key', 'aria-hidden': 'true' }), t('explore.level2Key'))),
+    ];
+  }
+
+  function paint() {
+    card.dataset.view = st.view;
+    const head = h('div', { class: 'explore-map-head' },
+      h('h2', { class: 'card-title' }, st.view === 'words' ? t('view.words') : t('view.rules')),
+      viewToggle({ value: st.view, onChange: (v) => { if (v !== st.view) set({ view: v }); } }),
+      path.length ? crumbs() : null);
+    card.replaceChildren(head, ...(st.view === 'words' ? wordBody() : ruleBody()).filter(Boolean));
+  }
+  paint();
+  return card;
 }
 
 /** 처음 들어왔을 때: 검색 예시 */
@@ -150,7 +246,7 @@ function results(q, found, { kanji, words }, go) {
 function startWords(char, { kanji, words }, storage) {
   const cards = Object.keys(storage.read('cards'));
   const known = new Set(cards.filter((id) => id.startsWith('k:')).map((id) => id.split(':')[1]));
-  const good = recommendWords({ char, words, kanji, known, limit: WORDS_SHOWN });
+  const good = recommendWords({ char, words, kanji, known, limit: GOOD_WORDS });
   const rest = Object.keys(words).filter((w) => w.includes(char) && !good.includes(w))
     .sort((a, b) => (words[a].freq ?? Infinity) - (words[b].freq ?? Infinity));
   return { good, list: [...good, ...rest].slice(0, WORDS_SHOWN) };
