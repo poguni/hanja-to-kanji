@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { openStore, exportData, importData } from '../../js/core/storage.js';
 import {
-  addFalseFriendCards, checkFalseFriend, cleanFalseFriend, FF_TYPES, mergeFalseFriends, removeUserFalseFriend, saveUserFalseFriend,
+  addFalseFriendCards, checkFalseFriend, cleanFalseFriend, FF_TYPES, mergeFalseFriends, removeUserFalseFriend, saveUserFalseFriend, sentenceQuiz,
 } from '../../js/core/falsefriends.js';
+import { seededRandom } from '../../js/core/random.js';
 
 const load = async (name) => JSON.parse(await readFile(new URL(`../../data/${name}.json`, import.meta.url), 'utf8'));
 const [{ f: curated }, { w: words }] = await Promise.all([load('falsefriends'), load('words')]);
@@ -71,4 +72,29 @@ test('한꺼번에 SRS 추가: 뜻 카드로 넣고, 이미 있는 카드·단�
   const cards = store.read('cards');
   for (const w of r.added) assert.equal(cards[`w:${w}:meaning`].stage, 0);
   assert.equal(cards[`w:${inWords[0].w}:meaning`].stage, 3); // 있던 카드는 그대로
+});
+
+test('착각 문장 퀴즈: 문장 문제가 있는 항목만, 보기 4개에 한국어 직역 뜻이 반드시 있고 정답 위치가 맞다 (F16)', () => {
+  const q = (w) => ({ s: `お茶は${w}です。`, ok: `${w} 정답`, lit: `${w} 직역`, o: [`${w} 오답1`, `${w} 오답2`] });
+  const list = [
+    { w: '結構', r: 'けっこう', ja: '됐어요', koFalse: '결구', q: [q('結構')] },
+    { w: '勉強', r: 'べんきょう', ja: '공부', koFalse: '면강', q: [q('勉強'), q('勉強2')] },
+    { w: '内緒', r: 'ないしょ', ja: '비밀', koFalse: '내서', src: 'user' }, // 사용자 항목: 문장 문제 없음
+  ];
+  const all = sentenceQuiz(list, seededRandom(7));
+  assert.equal(all.length, 3);
+  for (const x of all) {
+    assert.equal(x.choices.length, 4);
+    assert.equal(new Set(x.choices.map((c) => c.text)).size, 4);
+    assert.equal(x.choices[x.answer].wrongType, null);
+    assert.ok(x.choices[x.answer].text.endsWith('정답'));
+    assert.equal(x.choices.filter((c) => c.wrongType === 'falsefriend').length, 1);
+    assert.ok(x.sentence.includes(x.w.slice(0, 2)));
+  }
+  assert.equal(sentenceQuiz(list, seededRandom(7), 2).length, 2);
+  // 같은 씨앗이면 같은 순서·보기(새로 고침해도 재현)
+  assert.deepEqual(sentenceQuiz(list, seededRandom(7)), all);
+  // 정답 위치가 한쪽에 몰리지 않는다
+  const spots = new Set(Array.from({ length: 30 }, (_, i) => sentenceQuiz(list, seededRandom(i), 1)[0].answer));
+  assert.ok(spots.size >= 3);
 });

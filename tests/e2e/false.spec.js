@@ -141,3 +141,74 @@ test('주의 어휘 화면: 가로 스크롤 없음, 44px, lang="ja", 스크립�
   await auditPage(page);
   expect(errors).toEqual([]);
 });
+
+// ── 착각 문장 퀴즈 (PRD F16, 구현 계획 M5-2) ──
+
+test('착각 문장 퀴즈: 목록에서 들어가 10문제를 숫자키·Enter로 끝까지 풀고, 다시 풀 수 있다', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/#/false');
+  const card = page.locator('.false-quiz-card');
+  await expect(card).toContainText('문장 33개 중 10문제');
+  await card.getByRole('link', { name: '퀴즈 풀기' }).click();
+  await expect(page).toHaveURL(/#\/false\/quiz$/);
+  await expect(page.locator('main h1')).toHaveText('착각 문장 퀴즈');
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.locator('.ffq .session-count')).toHaveText(`${i}/10`);
+    await expect(page.locator('.choice:not([disabled])')).toHaveCount(4);
+    await page.keyboard.press('2');
+    await expect(page.locator('.ffq-explain')).toBeVisible();
+    await page.keyboard.press('Enter');
+  }
+  await expect(page.locator('.ffq-score')).toHaveText(/^10문제 중 \d+문제를 맞혔어요\.$/);
+  await page.getByRole('button', { name: '다시 풀기' }).click();
+  await expect(page.locator('.ffq .session-count')).toHaveText('1/10');
+  await page.getByRole('link', { name: '주의 어휘 목록으로' }).click();
+  await expect(page.locator('.false-item').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('착각 문장 퀴즈: 보기에 한국어 직역 뜻이 꼭 있고, 고르면 착각이라고 알려 주며 직역 뜻과 실제 뜻을 나란히 보여 준다', async ({ page }) => {
+  const { f } = await getJson(page, 'falsefriends');
+  await page.goto('/#/false/quiz');
+  const w = await page.locator('.ffq-board').getAttribute('data-w');
+  const q = f.find((x) => x.w === w).q[0];
+  await expect(page.locator('.ffq-sentence')).toHaveText(q.s);
+  await expect(page.locator('.ffq-sentence')).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('.ffq-word')).toHaveText(w);
+  const texts = await page.locator('.choice-text').allTextContents();
+  expect(texts.sort()).toEqual([q.ok, q.lit, ...q.o].sort());
+  await page.locator('.choice', { hasText: q.lit }).click();
+  await expect(page.locator('.choice[data-state="correct"]')).toContainText(q.ok);
+  await expect(page.locator('.choice[data-state="wrong"] .choice-tag')).toHaveText('한국어 직역 뜻');
+  const explain = page.locator('.ffq-explain');
+  await expect(explain).toContainText('틀렸어요');
+  await expect(explain.locator('.explain-warn')).toContainText('직역한 보기');
+  const ff = f.find((x) => x.w === w);
+  await expect(explain.locator('dd').nth(0)).toHaveText(ff.ja);
+  await expect(explain.locator('dd').nth(1)).toHaveText(ff.koFalse);
+  await auditPage(page);
+});
+
+test('착각 문장 퀴즈: 맞히면 경고 없이 해설, 주의 어휘 목록에 문장 문제가 없으면 안내', async ({ page }) => {
+  const { f } = await getJson(page, 'falsefriends');
+  await page.goto('/#/false/quiz');
+  const w = await page.locator('.ffq-board').getAttribute('data-w');
+  await page.locator('.choice', { hasText: f.find((x) => x.w === w).q[0].ok }).click();
+  await expect(page.locator('.ffq-explain')).toContainText('맞았어요');
+  await expect(page.locator('.ffq-explain .explain-warn')).toHaveCount(0);
+  await auditPage(page);
+  // 데이터에 문장 문제가 하나도 없을 때
+  await page.route('**/data/falsefriends.json', async (route) => {
+    const res = await route.fetch();
+    const body = await res.json();
+    await route.fulfill({ response: res, json: { ...body, f: body.f.map((x) => ({ ...x, q: [] })) } });
+  });
+  await page.goto('/#/today');
+  await page.reload();
+  await page.goto('/#/false');
+  await expect(page.locator('.false-item').first()).toBeVisible();
+  await expect(page.locator('.false-quiz-card')).toHaveCount(0);
+  await page.goto('/#/false/quiz');
+  await expect(page.getByText('문장 문제가 있는 항목이 없어요.')).toBeVisible();
+});

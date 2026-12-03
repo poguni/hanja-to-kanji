@@ -108,6 +108,34 @@ def test_falsefriends_at_least_50_with_false_meaning_and_example(data):
         assert all(c in k for c in KANJI_RE.findall(f["ex"])), f["w"]  # 예문 한자는 상용한자
 
 
+def test_risk3_falsefriends_all_have_sentence_quiz(data):
+    """F16 수용 기준: 위험도 ★3 항목은 모두 착각 문장 문제가 1개 이상"""
+    _, ff, _, k = data
+    risk3 = [f for f in ff if f["risk"] == 3]
+    assert risk3
+    assert all(f["q"] for f in risk3), [f["w"] for f in risk3 if not f["q"]]
+    for f in ff:
+        for q in f["q"]:
+            choices = [q["ok"], q["lit"], *q["o"]]
+            assert f["w"] in q["s"], f["w"]  # 문장에 그 단어
+            assert len(q["o"]) == 2 and len(set(choices)) == 4 and all(choices), f["w"]  # 보기 4개(직역 뜻 1 + 오답 2)
+            assert all(c in k for c in KANJI_RE.findall(q["s"])), f["w"]  # 문장 한자는 상용한자
+
+
+def test_falsefriend_quiz_loader_rejects_bad_rows(tmp_path):
+    head = "word\tsentence\tok\tliteral\tother1\tother2\tstatus\n"
+    bad = {
+        "주의 어휘에 없는": "学校\t学校へ行く。\t학교에 간다.\t직역\t가\t나\tdraft\n",
+        "문장에 단어가 없음": "結構\tお茶です。\t됐어요.\t결구\t가\t나\tdraft\n",
+        "겹침": "結構\tお茶は結構です。\t됐어요.\t됐어요.\t가\t나\tdraft\n",
+    }
+    for msg, row in bad.items():
+        path = tmp_path / "q.tsv"
+        path.write_text(head + row, encoding="utf-8")
+        with pytest.raises(ValueError, match=msg):
+            korean.load_falsefriend_quiz(path, {"結構"})
+
+
 def test_falsefriend_flag_on_words(data):
     w, ff, *_ = data
     flagged = {x for x, v in w.items() if v["ff"]}

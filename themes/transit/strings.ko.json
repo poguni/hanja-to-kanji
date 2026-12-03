@@ -463,5 +463,20 @@
   "log.masteredNote": "날마다 마지막으로 답한 때의 정복(익숙함 이상) 한자 수예요. 이 기능을 넣은 뒤부터 기록돼요.",
   "log.masteredFew": "이틀 이상 학습하면 추이가 그려져요.",
   "log.heatTitle": "1년 운행 기록",
-  "streak.label": "연속 운행"
+  "streak.label": "연속 운행",
+
+  "false.quizTitle": "착각 문장 퀴즈",
+  "false.quizLead": "주의 어휘가 들어간 문장을 바르게 옮긴 것을 고르세요. 한국어 한자어 뜻으로 읽으면 틀려요.",
+  "false.quizIntro": "문장 {n}개 중 {size}문제를 섞어서 내요. 보기에는 한국어 한자어 뜻으로 직역한 번역이 꼭 하나 있어요.",
+  "false.quizStart": "퀴즈 풀기",
+  "false.quizPrompt": "이 문장의 뜻은?",
+  "false.quizCount": "{i}/{n}",
+  "false.quizRight": "맞았어요",
+  "false.quizWrong": "틀렸어요",
+  "false.quizFell": "한국어 한자어 뜻으로 직역한 보기를 골랐어요. 가장 흔한 착각이에요.",
+  "false.quizFinish": "결과 보기",
+  "false.quizResult": "{n}문제 중 {ok}문제를 맞혔어요.",
+  "false.quizAgain": "다시 풀기",
+  "false.quizBack": "주의 어휘 목록으로",
+  "false.quizNone": "문장 문제가 있는 항목이 없어요."
 }

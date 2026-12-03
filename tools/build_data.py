@@ -105,11 +105,13 @@ def main() -> int:
         w["ko"] = korean.resolve(m["ko"], word, kanji_table) if m else None
         w["koSt"] = m["status"] if m else None
         w["ff"] = word in ff_words
+    ff_quiz = korean.load_falsefriend_quiz(ROOT / "tools" / "falsefriends_quiz.tsv", ff_words)
     for f in ff_list:
         f["inWords"] = f["w"] in word_table
+        f["q"] = ff_quiz.get(f["w"], [])
     with_ko = sum(1 for w in word_table.values() if w["ko"])
     print(f"   한국어 뜻 {with_ko}/{len(word_table)}개 (검수 완료 {sum(1 for w in word_table.values() if w['koSt'] == 'ok')}개)")
-    print(f"   주의 어휘 {len(ff_list)}개 (단어 목록에 있음 {sum(f['inWords'] for f in ff_list)}개)")
+    print(f"   주의 어휘 {len(ff_list)}개 (단어 목록에 있음 {sum(f['inWords'] for f in ff_list)}개), 착각 문장 문제 {sum(len(f['q']) for f in ff_list)}개")
 
     indices = sentences.load_indices(RAW / "tatoeba-jpn_indices.tar.bz2")
     sentence_table = sentences.pick_sentences(

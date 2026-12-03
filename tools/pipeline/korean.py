@@ -75,3 +75,21 @@ def load_falsefriends(path: Path) -> list[dict]:
                 "risk": int(r["risk"]), "ex": r["ex"], "exKo": r["exKo"], "st": r["status"],
             })
     return out
+
+
+def load_falsefriend_quiz(path: Path, ff_words: set[str]) -> dict[str, list[dict]]:
+    """tools/falsefriends_quiz.tsv → {단어: [{s, ok, lit, o: [오답 2개], st}]} (착각 문장 퀴즈, PRD F16)"""
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t")
+        out: dict[str, list[dict]] = {}
+        for r in rows:
+            w = r["word"]
+            choices = [r["ok"], r["literal"], r["other1"], r["other2"]]
+            if w not in ff_words:
+                raise ValueError(f"착각 문장 퀴즈: 주의 어휘에 없는 단어 {w}")
+            if w not in r["sentence"]:
+                raise ValueError(f"착각 문장 퀴즈: 문장에 단어가 없음 {w}")
+            if not all(choices) or len(set(choices)) != 4:
+                raise ValueError(f"착각 문장 퀴즈: 보기 4개가 비었거나 겹침 {w}")
+            out.setdefault(w, []).append({"s": r["sentence"], "ok": r["ok"], "lit": r["literal"], "o": [r["other1"], r["other2"]], "st": r["status"]})
+    return out

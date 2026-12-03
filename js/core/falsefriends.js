@@ -4,6 +4,7 @@
 
 import { newCard } from './srs.js';
 import { toHiragana } from './kana.js';
+import { shuffle } from './random.js';
 
 export const FF_TYPES = ['diff', 'broad', 'nuance', 'nokr']; // 뜻이 완전히 다름 · 넓거나 좁음 · 뉘앙스 · 한국어에 없는 조합
 
@@ -71,4 +72,23 @@ export function addFalseFriendCards(store, list, words, at) {
   }
   store.write('cards', cards);
   return out;
+}
+
+export const QUIZ_SIZE = 10;
+
+/**
+ * 착각 문장 퀴즈(PRD F16): 문장 문제가 있는 항목에서 size개를 뽑는다(사용자가 추가한 항목은 문장 문제가 없어 빠진다).
+ * 보기 4개 = 바른 번역 + 한국어 직역 뜻으로 옮긴 번역(반드시, wrongType 'falsefriend') + 다른 오답 2개('meaning'), 순서는 섞는다.
+ * @returns {{ w, r, ja, koFalse, sentence, choices: { text, wrongType }[], answer }[]}
+ */
+export function sentenceQuiz(list, rand = Math.random, size = QUIZ_SIZE) {
+  const pool = list.flatMap((f) => (f.q ?? []).map((q) => ({ f, q })));
+  return shuffle(pool, rand).slice(0, size).map(({ f, q }) => {
+    const choices = shuffle([
+      { text: q.ok, wrongType: null },
+      { text: q.lit, wrongType: 'falsefriend' },
+      ...q.o.map((text) => ({ text, wrongType: 'meaning' })),
+    ], rand);
+    return { w: f.w, r: f.r, ja: f.ja, koFalse: f.koFalse, sentence: q.s, choices, answer: choices.findIndex((c) => c.text === q.ok) };
+  });
 }

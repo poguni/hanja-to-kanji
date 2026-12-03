@@ -497,3 +497,21 @@ body:has(.session) { padding-bottom: 0; }
   .log-table { font-size: 13px; }
   .log-table th, .log-table td { padding-left: var(--space-1); padding-right: var(--space-1); }
 }
+
+/* ── 착각 문장 퀴즈 (PRD F16, M5-2) ── */
+.ffq { display: flex; flex-direction: column; gap: var(--space-4); max-width: 720px; }
+.ffq-body { padding: 22px var(--space-5); display: flex; align-items: center; gap: var(--space-3); }
+.ffq-sentence { flex: 1; min-width: 0; font-size: 26px; line-height: 1.5; overflow-wrap: anywhere; }
+.ffq-word { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.ffq .choice-text { font-size: 16px; font-weight: 500; line-height: 1.4; text-align: left; }
+.ffq-head { margin: 0 0 var(--space-2); }
+.ffq-explain .false-meanings { margin: 0; }
+.ffq-explain .explain-warn { margin-top: var(--space-3); }
+.ffq-score { font-size: 20px; font-weight: 700; }
+.ffq-back, .false-quiz-card .btn { align-self: flex-start; }
+.ffq-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 700; }
+.false-quiz-card .btn { margin-top: var(--space-3); text-decoration: none; }
+@media (max-width: 639px) {
+  .ffq-body { padding: var(--space-4); }
+  .ffq-sentence { font-size: 22px; }
+}
