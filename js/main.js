@@ -39,6 +39,8 @@ async function boot() {
     window.scrollTo(0, y);
   });
   loadCore().then(() => setTimeout(preloadRest, 0), () => {});
+  // 오프라인 학습(구현 계획 M4-6): 앱·데이터 파일을 캐시해 두는 서비스 워커
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 boot();
