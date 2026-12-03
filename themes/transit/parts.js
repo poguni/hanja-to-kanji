@@ -1,10 +1,27 @@
 // 음운 노선도 테마 전용 부품 (DESIGN 8.2). 네 부품 모두 두 테마가 같은 입력을 받는다.
-// TodayProgress(M1)·LevelProgress(M2-2)·ExploreView(규칙 노선도 M3-2·단어 노선 M3-3)를 구현했고,
-// Streak(M5)는 해당 단계에서 추가한다.
+// TodayProgress(M1)·LevelProgress(M2-2)·ExploreView(규칙 노선도 M3-2·단어 노선 M3-3)·Streak(M5-1).
 
 import { h, ja, mixed } from '../../js/ui/dom.js';
 import { t } from '../../js/ui/i18n.js';
 import { ruleBadge } from '../../js/ui/components/rule-badge.js';
+
+// 연속 학습 문구 '연속 {n}일째 운행'을 숫자 앞뒤로 나눈다(숫자만 강조)
+const around = (n) => t('streak', { n: '\u0000' }).split('\u0000');
+const DAY_STATE = () => ({ done: t('streak.done'), rest: t('streak.rest'), miss: t('streak.miss'), today: t('streak.today') });
+
+/**
+ * 연속 학습: '연속 23일째 운행' + 최근 7일 운행 점(학습함 꽉 찬 점 · 쉬기권 반 점 · 빠뜨림 회색 · 오늘 아직 노란 테두리).
+ * 입력 { days, last7: [{ day, state: 'done'|'rest'|'miss'|'today', label }] }
+ */
+export function Streak({ days, last7 }) {
+  const [before, after] = around(days);
+  const STATE = DAY_STATE();
+  return h('section', { class: 'streak', 'aria-label': t('streak.label') },
+    h('p', { class: 'streak-text' }, before, h('b', { class: 'num streak-n' }, String(days)), after),
+    h('ol', { class: 'streak-days', 'aria-label': t('streak.last7') }, last7.map((d) => h('li', { class: 'streak-day', 'data-state': d.state },
+      h('i', { class: 'streak-dot', 'aria-hidden': 'true' }),
+      h('span', { class: 'visually-hidden' }, `${d.label} ${STATE[d.state]}`)))));
+}
 
 /**
  * 오늘의 진행: 정차역 타임라인(출발 → 복습 → 새 역들 → 도착).

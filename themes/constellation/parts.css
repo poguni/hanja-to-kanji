@@ -175,3 +175,22 @@
   .cs-lring { width: 52px; height: 52px; }
   .cs-lring > span { width: 40px; height: 40px; font-size: 11px; }
 }
+
+/* ── Streak: 연속 관측 + 달의 위상 7개 (DESIGN 8.2) ── */
+.cs-streak-label { display: block; font-size: 12px; color: var(--text-muted); }
+.cs-streak .streak-n { margin: 0; }
+.cs-streak-unit { margin-left: var(--space-1); font-size: 14px; }
+.cs-moons { gap: 6px; }
+.cs-moon { width: 18px; height: 18px; }
+.cs-moons [data-state="done"] .cs-moon { background: var(--accent); }
+.cs-moons [data-state="rest"] .cs-moon { background: var(--accent); opacity: .35; }
+.cs-moons [data-state="miss"] .cs-moon { border: 1.5px solid var(--unknown-line); }
+.cs-moons [data-state="today"] .cs-moon { border: 1.5px dashed var(--accent); }
+/* 날마다 차오르는 위상: 그림자(바탕색)로 달의 한쪽을 가린다 */
+.cs-moons [data-phase="0"] .cs-moon { box-shadow: inset -7px 0 0 var(--surface); }
+.cs-moons [data-phase="1"] .cs-moon { box-shadow: inset -4px 0 0 var(--surface); }
+.cs-moons [data-phase="2"] .cs-moon { box-shadow: inset -2px 0 0 var(--surface); }
+.cs-moons [data-phase="4"] .cs-moon { box-shadow: inset 2px 0 0 var(--surface); }
+.cs-moons [data-phase="5"] .cs-moon { box-shadow: inset 4px 0 0 var(--surface); }
+.cs-moons [data-phase="6"] .cs-moon { box-shadow: inset 7px 0 0 var(--surface); }
+.mastered-chart polyline { stroke: var(--accent); }

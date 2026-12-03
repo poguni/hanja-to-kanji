@@ -122,6 +122,26 @@ function orbitView({ layout, rules, nodes, lineInfo, href }) {
 // ---- 탐색 그림 · 단어로 보기(별자리) — vis-network(지연 로드) ----
 // 배치는 노선도와 같은 layoutWords 결과를 시작 위치로 쓰고, 물리 계산으로 별자리처럼 풀어 놓은 뒤 멈춘다.
 // 캔버스에는 키보드로 닿을 수 없으므로, 같은 별을 아래 '별 목록'에 단추·링크로 함께 둔다(누르면 같은 동작).
+// 연속 학습 문구 '연속 {n}일째 운행'을 숫자 앞뒤로 나눈다(숫자만 강조)
+const around = (n) => t('streak', { n: '\u0000' }).split('\u0000');
+const DAY_STATE = () => ({ done: t('streak.done'), rest: t('streak.rest'), miss: t('streak.miss'), today: t('streak.today') });
+
+/**
+ * 연속 학습: '연속 관측' + 큰 숫자 + 최근 7일 달의 위상(DESIGN 8.2). 날마다 위상이 차오르고, 오늘 아직 안 했으면 점선 달.
+ * 학습함은 금색 달, 쉬기권은 흐린 달, 빠뜨린 날은 테두리만. 입력은 노선도와 같다.
+ */
+export function Streak({ days, last7 }) {
+  const [before, after] = around(days);
+  const STATE = DAY_STATE();
+  return h('section', { class: 'streak cs-streak', 'aria-label': t('streak.label') },
+    h('p', { class: 'streak-text' },
+      h('span', { class: 'cs-streak-label' }, before.trim()), ' ',
+      h('b', { class: 'num streak-n' }, String(days)), h('span', { class: 'cs-streak-unit' }, after)),
+    h('ol', { class: 'streak-days cs-moons', 'aria-label': t('streak.last7') }, last7.map((d, i) => h('li', { class: 'streak-day', 'data-state': d.state, 'data-phase': String(i) },
+      h('i', { class: 'streak-dot cs-moon', 'aria-hidden': 'true' }),
+      h('span', { class: 'visually-hidden' }, `${d.label} ${STATE[d.state]}`)))));
+}
+
 export const GLOW_LIMIT = 40; // 스마트폰에서 별이 이보다 많으면 빛(그림자)을 끈다 (DESIGN 3.3)
 export const glowOn = (phone, stars) => !(phone && stars > GLOW_LIMIT);
 const VIS_SRC = new URL('../../vendor/vis-network/vis-network.min.js', import.meta.url).href;

@@ -171,3 +171,13 @@
   position: absolute; top: -12px; right: 6px; padding: 1px 6px; border-radius: var(--radius-sm);
   background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; line-height: 1.4;
 }
+
+/* ── Streak: 연속 n일째 운행 + 운행 점 7개 (DESIGN 8.2) ── */
+.streak-days { position: relative; }
+.streak-days::before { content: ''; position: absolute; left: 8px; right: 8px; top: 7px; height: 2px; background: var(--line); }
+.streak-day { position: relative; }
+.streak-dot { background: var(--surface); border: var(--border-strong) solid var(--line-dim); }
+.streak-day[data-state="done"] .streak-dot { background: var(--text); border-color: var(--text); }
+.streak-day[data-state="rest"] .streak-dot { background: linear-gradient(90deg, var(--text) 50%, var(--surface) 50%); border-color: var(--text); }
+.streak-day[data-state="miss"] .streak-dot { background: var(--line-soft); border-color: var(--line); }
+.streak-day[data-state="today"] .streak-dot { background: var(--accent); border-color: var(--text); }

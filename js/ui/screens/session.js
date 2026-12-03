@@ -13,6 +13,8 @@ import { canResume, currentItem, recordAnswer, startSession } from '../../core/s
 import { focusCards, isWordRule } from '../../core/rules.js';
 import { combineFocusCards, combineIndex } from '../../core/combine.js';
 import { weakWeights } from '../../core/weakness.js';
+import { MASTERED_STAGE } from '../../core/mastery.js';
+import { streakOf } from '../../core/streak.js';
 import { buildQuestion, canReadQuiz, createQuizData, explainReading, kanjiMeaning, parseCardId, seedOf, wordMeaning } from '../../core/questions.js';
 import { recommendWords } from '../../core/recommend.js';
 import { knownSibling } from '../../core/family.js';
@@ -237,6 +239,7 @@ function run(root, data, storage, tts, focusId) {
       daily[state.day] = {
         reviews: d.reviews + (item.kind === 'review' ? 1 : 0), new: d.new + (item.kind === 'review' ? 0 : 1),
         correct: d.correct + (ok ? 1 : 0), minutes: Math.round((d.minutes + ms / 60000) * 10) / 10,
+        mastered: Object.entries(cards).filter(([id, c]) => id.startsWith('k:') && c.stage >= MASTERED_STAGE).length, // 누적 정복 추이(F15)
       };
       storage.write('daily', daily);
     }
@@ -301,7 +304,8 @@ function run(root, data, storage, tts, focusId) {
           stat(t('result.score'), h('span', { class: 'num' }, `${ok}/${firsts.length}`)),
           stat(t('result.minutes'), t('result.minutesValue', { n: minutes })),
           learned.length ? stat(t('result.newKanji'), ja(learned.join(' '))) : null,
-          addedWords.length ? stat(t('result.words'), ja(addedWords.join(' '))) : null))
+          addedWords.length ? stat(t('result.words'), ja(addedWords.join(' '))) : null,
+          focus ? null : stat(t('result.streak'), t('streak', { n: streakOf(storage.read('daily')).days }))))
           : h('section', { class: 'card' }, h('p', {}, t('today.done'))),
         h('div', { class: 'session-actions' }, primaryButton({ label: t(focus ? 'result.backRule' : 'result.home'), onClick: () => { location.hash = exitHash; } })))));
     onDigit = null;

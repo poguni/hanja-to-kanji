@@ -15,6 +15,7 @@ import { screenHead } from './shell.js';
 import { skipPlacement } from './placement.js';
 import { weakest } from './rules.js';
 import { setTheme } from './settings.js';
+import { streakInput } from './log.js';
 
 /**
  * 저장된 카드·설정으로 오늘 할 일을 만든다(학습 세션도 이 계획으로 시작).
@@ -101,8 +102,12 @@ function draw(root, data, { parts, storage }) {
       primaryButton({ label: t('theme.offerYes'), arrow: false, onClick: () => setTheme(storage, 'constellation') }),
       secondaryButton({ label: t('theme.offerNo'), onClick: dismiss }))) : null;
 
+  const streak = streakInput(storage); // 연속 학습일 (PRD F15)
   const side = [
     offer,
+    streak.studied ? h('section', { class: 'card today-streak' },
+      parts.Streak(streak),
+      h('a', { class: 'today-streak-link', href: buildHash('log') }, t('streak.open'))) : null,
     vm.catchUp ? warnCard({ title: t('today.catchUp'), body: t('today.catchUpBody', { n: vm.overdue, cap: reviewCap }) }) : null,
     newKanji.length ? h('section', { class: 'card today-new' },
       h('h2', { class: 'card-title' }, t('kanji.new')),

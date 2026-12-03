@@ -451,3 +451,49 @@ body:has(.session) { padding-bottom: 0; }
 .explore-ex-toggle { margin-left: auto; flex-shrink: 0; min-width: 44px; justify-content: center; }
 .explore-word .tts-btn + .explore-ex-toggle { margin-left: 0; }
 .explore-examples-box { flex: 0 0 100%; box-sizing: border-box; min-width: 0; padding: var(--space-2) var(--space-3); background: var(--bg); border-radius: var(--radius-sm); }
+
+/* ── 연속 학습·기록 (PRD F15, M5-1). 점·달 모양은 테마 parts.css ── */
+.streak { display: flex; flex-direction: column; gap: var(--space-3); }
+.streak-text { margin: 0; font-size: 15px; }
+.streak-n { font-size: 30px; font-weight: 700; margin: 0 2px; }
+.streak-days { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2); }
+.streak-day { display: flex; }
+.streak-dot { display: block; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; }
+.card > .streak-rest { margin-top: var(--space-3); font-size: 13px; line-height: 1.6; }
+.today-streak { display: flex; flex-direction: column; gap: var(--space-2); }
+.today-streak-link { display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; color: var(--text); font-weight: 700; }
+
+.heat-map { overflow-x: auto; }
+.heat-map svg { display: block; width: 100%; height: auto; }
+.heat-map text { font-family: var(--font-num); font-size: 9px; fill: var(--text-muted); }
+.heat-cell[data-level="0"] { fill: var(--heat-0); }
+.heat-cell[data-level="1"] { fill: var(--heat-1); }
+.heat-cell[data-level="2"] { fill: var(--heat-2); }
+.heat-cell[data-level="3"] { fill: var(--heat-3); }
+.heat-cell[data-level="4"] { fill: var(--heat-4); }
+.heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-1); margin: var(--space-3) 0 0; font-size: 12px; }
+.heat-key { width: 11px; height: 11px; border-radius: 2px; }
+.heat-key[data-level="0"] { background: var(--heat-0); }
+.heat-key[data-level="1"] { background: var(--heat-1); }
+.heat-key[data-level="2"] { background: var(--heat-2); }
+.heat-key[data-level="3"] { background: var(--heat-3); }
+.heat-key[data-level="4"] { background: var(--heat-4); }
+
+.log-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.log-table th { text-align: left; font-weight: 400; color: var(--text-muted); padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--line); }
+.log-table thead th { font-size: 12px; }
+.log-table tbody th { color: var(--text); white-space: nowrap; }
+.log-table td { text-align: right; padding: var(--space-2); border-bottom: 1px solid var(--line-soft); }
+.log-table thead th:not(:first-child) { text-align: right; }
+.log-table tr[data-empty] th, .log-table tr[data-empty] td { color: var(--text-muted); }
+
+.log-mastered-now { margin: 0 0 var(--space-3); font-size: 26px; font-weight: 700; }
+.mastered-chart svg { display: block; width: 100%; height: 120px; }
+.mastered-chart polyline { fill: none; stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.log-mastered .muted { margin-top: var(--space-3); font-size: 13px; }
+
+@media (max-width: 639px) {
+  .heat-map svg { width: 640px; } /* 칸 11px 그대로: 가로로 넘겨 본다 */
+  .log-table { font-size: 13px; }
+  .log-table th, .log-table td { padding-left: var(--space-1); padding-right: var(--space-1); }
+}

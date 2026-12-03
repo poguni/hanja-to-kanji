@@ -1,8 +1,5 @@
-// 화면 목록. 아직 만들지 않은 화면은 제목과 "다음 단계에서 열려요" 안내만 보여 준다(구현 계획 M2-2 이후).
+// 화면 목록(라우트 이름 → 화면 함수).
 
-import { h } from '../dom.js';
-import { t } from '../i18n.js';
-import { screenHead } from './shell.js';
 import { devScreen } from './dev.js';
 import { todayScreen } from './today.js';
 import { sessionScreen } from './session.js';
@@ -12,13 +9,7 @@ import { mapScreen } from './map.js';
 import { rulesScreen } from './rules.js';
 import { exploreScreen } from './explore.js';
 import { falseScreen } from './false.js';
-
-function upcoming(titleKey) {
-  return () => h('div', { class: 'screen' },
-    screenHead({ title: t(titleKey) }),
-    h('div', { class: 'screen-body' },
-      h('div', { class: 'col-main' }, h('section', { class: 'card' }, h('p', { class: 'muted' }, t('screen.soon'))))));
-}
+import { logScreen } from './log.js';
 
 export const SCREENS = {
   today: todayScreen,
@@ -28,7 +19,7 @@ export const SCREENS = {
   rules: rulesScreen,
   map: mapScreen,
   false: falseScreen,
-  log: upcoming('nav.log'),
+  log: logScreen,
   settings: settingsScreen,
   dev: devScreen,
 };

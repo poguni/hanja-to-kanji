@@ -34,6 +34,13 @@
   --line-dim: #B8BEC8;
   --on-line: #FFFFFF;
 
+  /* 히트맵(F15): 하루 문항 수 0 · 1~9 · 10~19 · 20~39 · 40+ */
+  --heat-0: #ECECE6;
+  --heat-1: #FFE7A0;
+  --heat-2: #FFC93C;
+  --heat-3: #8A6A12;
+  --heat-4: #121417;
+
   /* 3.4 간격·모서리·그림자 */
   --space-1: 4px;
   --space-2: 8px;
