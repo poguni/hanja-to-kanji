@@ -90,11 +90,14 @@ main:focus { outline: none; }
 .card > p + p { margin-top: var(--space-2); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
 
-.link-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.link-list { list-style: none; margin: 0; display: flex; flex-direction: column; }
+.link-list:not(.card) { padding: 0; } /* 카드 모양 링크 목록은 카드의 안쪽 여백을 그대로 쓴다 */
 .link-list a {
   display: flex; align-items: center; min-height: 48px; font-weight: 700; text-decoration: none;
   border-bottom: 1px solid var(--line-soft);
 }
+.link-list.card { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.link-list.card li:last-child a { border-bottom: 0; }
 
 /* ---- 하단 탭 바 (640px 미만) ---- */
 .tabbar { display: none; }

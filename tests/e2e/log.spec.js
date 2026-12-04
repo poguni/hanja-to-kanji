@@ -107,3 +107,14 @@ test('세션을 마치면 결과에 연속 학습일, 일별 요약에 그때의
   const mastered = Object.values(cards).filter((c) => c.stage >= 5).length; // 익숙함(5단계) 이상
   expect(Object.values(daily)[0].mastered).toBe(mastered);
 });
+
+test('카드 모양 링크(약점 한자 · 규칙 약점 보기)의 글자가 카드 왼쪽 끝에 붙지 않는다', async ({ page }) => {
+  await seed(page, { placement: { done: true } });
+  for (const route of ['log', 'rules']) {
+    await page.goto(`/#/${route}`);
+    const card = page.locator('.link-list.card').first();
+    await expect(card).toBeVisible();
+    const [c, a] = [await card.boundingBox(), await card.locator('a').first().boundingBox()];
+    expect(a.x - c.x, route).toBeGreaterThanOrEqual(16);
+  }
+});
