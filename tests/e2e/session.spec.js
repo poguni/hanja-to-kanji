@@ -20,13 +20,32 @@ const store = (page, key) => page.evaluate((k) => JSON.parse(localStorage.getIte
 const board = (page) => page.locator('.quiz-board');
 const openChoices = (page) => page.locator('.choice:not([disabled])');
 
+/**
+ * 세션 화면 하나를 키 하나로 넘긴다. 결과 화면이면 false.
+ * 누르기 전에는 화면이 다 그려졌는지(보기가 열림, 또는 주 버튼에 포커스), 누른 뒤에는 화면이 바뀌었는지 기다린다.
+ * 기다리지 않으면 부하가 클 때 그리기 전에 눌러 헛누름이 생긴다(집중 퀴즈 E2E가 가끔 실패하던 원인과 같음).
+ * pick: 고를 보기 번호(0부터)
+ */
+async function advance(page, pick = async () => 0) {
+  const result = page.locator('.session-result');
+  const focused = page.locator('.btn-primary:focus');
+  await expect(openChoices(page).or(result).or(focused).first()).toBeVisible();
+  if (await result.isVisible()) return false;
+  if (await openChoices(page).count()) {
+    await page.keyboard.press(String((await pick()) + 1));
+    await expect(page.locator('.quiz-explain')).toBeVisible();
+  } else {
+    const before = await focused.elementHandle();
+    await page.keyboard.press('Enter');
+    await expect.poll(() => before.evaluate((el) => !el.isConnected)).toBe(true); // 화면을 새로 그림
+  }
+  return true;
+}
+
 test('숫자키(보기)와 Enter(다음)만으로 세션 하나를 끝까지 푼다', async ({ page, T }) => {
   await setup(page, { cards: reviewCards('一二'), newPerDay: 1 });
   await expect(board(page)).toBeVisible();
-  for (let i = 0; i < 40; i++) {
-    if (await page.locator('.session-result').isVisible()) break;
-    await page.keyboard.press((await openChoices(page).count()) ? '1' : 'Enter');
-  }
+  for (let i = 0; i < 40 && await advance(page); i++);
   await expect(page.locator('.session-result')).toBeVisible();
   const session = await store(page, 'h2k.session');
   expect(session.items.some((i) => i.kind === 'new')).toBe(true); // 새 한자 소개도 Enter로 지나감
@@ -48,8 +67,9 @@ test('답한 뒤 해설이 100ms 이내에 보인다', async ({ page, T }) => {
 test('세션 중간에 새로 고침하면 같은 문제(같은 보기)부터 이어진다, 홈에는 이어서 타기', async ({ page, T }) => {
   await setup(page, { cards: reviewCards('一二三') });
   await expect(openChoices(page)).toHaveCount(4);
-  await page.keyboard.press('1');
-  await page.keyboard.press('Enter');
+  await advance(page); // 답하기
+  await advance(page); // 다음 문제로
+  await expect(openChoices(page)).toHaveCount(4);
   const card = await board(page).getAttribute('data-card');
   const choices = await page.locator('.choice-text').allTextContents();
   await page.reload();
@@ -70,13 +90,12 @@ test('틀린 카드는 세션 끝에 한 번 더 나오고, 저장된 단계는 
   await page.keyboard.press('Enter');
 
   // 남은 문제: 두 번째 카드는 정답으로, 첫 카드의 재출제도 정답으로
-  for (let i = 0; i < 10 && !(await page.locator('.session-result').isVisible()); i++) {
-    if (!(await openChoices(page).count())) { await page.keyboard.press('Enter'); continue; }
+  const pick = async () => {
     const card = await board(page).getAttribute('data-card');
     if (card === first) await expect(page.locator('.quiz-kind')).toHaveText('다시 한 번');
-    const idx = card === first ? correct : 0;
-    await page.keyboard.press(String(idx + 1));
-  }
+    return card === first ? correct : 0;
+  };
+  for (let i = 0; i < 10 && await advance(page, pick); i++);
   await expect(page.locator('.session-result')).toBeVisible();
 
   const cards = await store(page, 'h2k.cards');
@@ -91,6 +110,7 @@ test('응답 기록에 card·ok·ms·hint·rules·wrongType이 모두 저장된�
   await page.getByRole('button', { name: '힌트 · 한국 한자음' }).click();
   await expect(page.locator('.quiz-ko')).toContainText('학');
   await page.keyboard.press('2');
+  await expect(page.locator('.quiz-explain')).toBeVisible(); // 답이 저장된 뒤 읽는다
   const [entry] = await store(page, 'h2k.log');
   for (const key of ['card', 'ok', 'ms', 'hint', 'rules', 'wrongType']) expect(entry, key).toHaveProperty(key);
   expect(entry).toMatchObject({ card: 'k:学:on', hint: true, rules: ['fin_k', 'ini_h_k'] });
@@ -120,18 +140,16 @@ test('세션의 모든 단계(소개·문제·해설·결과)에서 가로 스�
   await page.getByRole('button', { name: '힌트 · 한국 한자음' }).click();
   await page.getByRole('button', { name: '힌트 · 규칙' }).click();
   await auditPage(page); // 문제 + 힌트 2단계
-  await page.keyboard.press('1');
+  await advance(page);
   await auditPage(page); // 해설
-  await page.keyboard.press('Enter');
+  await advance(page);
   await expect(page.locator('.intro-rules')).toBeVisible();
   await auditPage(page); // 새 한자 소개
-  await page.keyboard.press('Enter');
-  await page.keyboard.press('1');
+  await advance(page); // 소개 → 읽기 추측
+  await advance(page); // 답하기
   await expect(page.locator('.board')).toBeVisible();
   await auditPage(page); // 새 한자 정보판
-  for (let i = 0; i < 30 && !(await page.locator('.session-result').isVisible()); i++) {
-    await page.keyboard.press((await openChoices(page).count()) ? '1' : 'Enter');
-  }
+  for (let i = 0; i < 30 && await advance(page); i++);
   await expect(page.locator('.session-result')).toBeVisible();
   await auditPage(page); // 결과
   expect(errors).toEqual([]);
