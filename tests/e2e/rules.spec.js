@@ -27,17 +27,21 @@ test('집중 퀴즈: 10문항 모두 그 규칙대로 읽히는 한자이고, �
   await page.goto('/#/rules/fin_k');
   await page.getByRole('button', { name: T('rules.focus') }).click();
   const seen = [];
-  for (let i = 0; i < 40 && !(await page.locator('.session-result').isVisible()); i++) {
-    if (await page.locator('.choice:not([disabled])').count()) {
-      const id = await page.locator('.quiz-board').getAttribute('data-card');
-      if (!seen.includes(id)) seen.push(id);
-      await expect(page.locator('.quiz-kind')).toHaveText(new RegExp(`${T('quiz.kindFocus')}|${T('quiz.kindRetry')}`));
-      await page.keyboard.press('1');
-    } else {
-      await page.keyboard.press('Enter');
-    }
+  const result = page.locator('.session-result');
+  const open = page.locator('.choice:not([disabled])');
+  // 키를 누를 때마다 화면이 바뀐 것을 기다린 뒤 다음 키를 누른다. 기다리지 않으면 부하가 클 때 그리기 전에 눌러
+  // 헛누름이 생기고, 10문항 + 재출제 최대 10문항(키 40번)에 여유가 없어 가끔 결과 화면 전에 끝났다.
+  for (let i = 0; i < 20; i++) { // 문항은 첫 출제 10 + 재출제 최대 10
+    await expect(open.first().or(result)).toBeVisible();
+    if (await result.isVisible()) break;
+    const id = await page.locator('.quiz-board').getAttribute('data-card');
+    if (!seen.includes(id)) seen.push(id);
+    await expect(page.locator('.quiz-kind')).toHaveText(new RegExp(`${T('quiz.kindFocus')}|${T('quiz.kindRetry')}`));
+    await page.keyboard.press('1');
+    await expect(page.locator('.quiz-explain')).toBeVisible();
+    await page.keyboard.press('Enter');
   }
-  await expect(page.locator('.session-result')).toBeVisible();
+  await expect(result).toBeVisible();
   expect(seen).toHaveLength(10);
   for (const id of seen) {
     const c = id.split(':')[1];
