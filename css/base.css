@@ -56,6 +56,17 @@ main:focus { outline: none; }
 .topnav a:hover:not([aria-current]) { background: var(--surface-strong-2); }
 .topnav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 .topbar .search { min-width: 240px; }
+.topbar-settings {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 10px 14px;
+  border-radius: 8px; color: var(--text-on-strong-muted); text-decoration: none; font-size: 14px;
+}
+.topbar-settings:hover:not([aria-current]) { background: var(--surface-strong-2); color: var(--text-on-strong); }
+.topbar-settings[aria-current="page"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+/* 띠가 좁으면(1024~1399px) 메뉴가 두 줄로 밀리지 않게 톱니바퀴만 보인다. 글자는 화면 읽기용으로 남긴다 */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .topbar-settings { padding: 10px; }
+  .topbar-settings-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 
 /* ---- 화면 머리와 본문 ---- */
 .screen-head {

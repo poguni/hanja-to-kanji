@@ -11,6 +11,8 @@
   .topbar .search { order: 1; min-width: 0; }
   .topnav { order: 2; flex: none; flex-direction: column; gap: var(--space-1); }
   .topnav a { padding: 12px 14px; border-radius: var(--radius-md); }
+  .topbar-settings { order: 3; margin-top: auto; padding: 12px 14px; border-radius: var(--radius-md); }
+  .topbar-settings-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } /* 레일은 넓어 글자도 보인다 */
 }
 .brand-mark { border: 0; background: var(--accent); color: transparent; box-shadow: inset -10px -4px 0 0 var(--surface-strong), var(--button-glow); }
 

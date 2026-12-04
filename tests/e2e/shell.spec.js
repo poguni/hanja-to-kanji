@@ -59,6 +59,29 @@ test('스마트폰의 더보기에서 주의 어휘·운행 기록으로 갈 수
   await expect(page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link', { name: '더보기' })).toHaveAttribute('aria-current', 'page');
 });
 
+test('640px 이상에서는 메뉴와 떨어진 설정 링크로 설정 화면에 간다', async ({ page, T }, info) => {
+  test.skip(isMobile(page), '스마트폰은 더보기 탭');
+  for (const width of [1440, 1280, 800]) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, 'today');
+    const link = page.locator('.topbar').getByRole('link', { name: T('nav.settings') });
+    await expect(link).toBeVisible();
+    if (width >= 1280 && isTransit(info)) { // 설정 링크가 있어도 띠는 한 줄(76px)
+      expect(Math.round((await page.locator('.topbar').boundingBox()).height)).toBe(76);
+    }
+    await expect(page.getByRole('navigation', { name: '주 메뉴' }).getByRole('link', { name: T('nav.settings') })).toHaveCount(0);
+    if (width === 1440 && !isTransit(info)) { // 별자리 레일에서는 맨 아래
+      const [l, r] = [await link.boundingBox(), await page.locator('.topbar').boundingBox()];
+      expect(l.y + l.height).toBeGreaterThan(r.height - 80);
+    }
+    await link.click();
+    await expect(page).toHaveURL(/#\/settings$/);
+    await expect(page.locator('main h1')).toHaveText(T('nav.settings'));
+    await expect(link).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('navigation', { name: '주 메뉴' }).locator('[aria-current="page"]')).toHaveCount(0);
+  }
+});
+
 test('현재 메뉴 칸에 aria-current="page"가 하나만', async ({ page, T }) => {
   const nav = page.getByRole('navigation', { name: isMobile(page) ? '하단 메뉴' : '주 메뉴' });
   for (const [route, label] of [['explore', T('nav.explore')], ['map', T('nav.map')], ['today', T('nav.today')]]) {

@@ -29,6 +29,16 @@ export function topNav(route) {
     }, t(item.key))));
 }
 
+/** 640px 이상의 설정 링크: 학습 메뉴 6개와 떨어뜨려 띠 오른쪽 끝(별자리 레일은 맨 아래)에 둔다. 스마트폰은 탭 바의 '더보기' */
+export function settingsLink(route) {
+  return h('a', {
+    class: 'topbar-settings',
+    href: buildHash('settings'),
+    title: t('nav.settings'),
+    'aria-current': route === 'settings' ? 'page' : null,
+  }, h('span', { html: icon('settings') }), h('span', { class: 'topbar-settings-text' }, t('nav.settings')));
+}
+
 export function tabBar(route) {
   return h('nav', { class: 'tabbar', 'aria-label': t('nav.tabLabel') },
     TABS.map((item) => h('a', {

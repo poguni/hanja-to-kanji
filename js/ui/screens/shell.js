@@ -4,7 +4,7 @@ import { h } from '../dom.js';
 import { t } from '../i18n.js';
 import { buildHash } from '../router.js';
 import { searchBox } from '../components/search-box.js';
-import { tabBar, topNav } from '../components/tabbar.js';
+import { settingsLink, tabBar, topNav } from '../components/tabbar.js';
 
 function brand() {
   return h('a', { class: 'brand', href: buildHash('today') },
@@ -26,6 +26,7 @@ export function renderShell(root, route, screen) {
     h('header', { class: 'topbar' },
       brand(),
       topNav(route.name),
+      settingsLink(route.name),
       searchBox({ onSubmit: (q) => { if (q) location.hash = buildHash('explore', [], { q }); } })),
     main,
     tabBar(route.name));

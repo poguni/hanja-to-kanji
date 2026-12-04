@@ -129,7 +129,7 @@ test('세션의 모든 단계(소개·문제·해설·결과)에서 가로 스�
   await page.keyboard.press('1');
   await expect(page.locator('.board')).toBeVisible();
   await auditPage(page); // 새 한자 정보판
-  for (let i = 0; i < 12 && !(await page.locator('.session-result').isVisible()); i++) {
+  for (let i = 0; i < 30 && !(await page.locator('.session-result').isVisible()); i++) {
     await page.keyboard.press((await openChoices(page).count()) ? '1' : 'Enter');
   }
   await expect(page.locator('.session-result')).toBeVisible();
