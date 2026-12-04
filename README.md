@@ -1,6 +1,9 @@
 # 한자음으로 읽는 일본어 (Hanja to Kanji)
 
-한국 한자음을 실마리로 일본어 한자어의 음독을 추측하며 배우는 개인용 학습 웹 앱입니다.
+한국 사람이 이미 알고 있는 한자음으로 일본어 한자 읽기를 쉽게 익히는 학습 앱입니다. 일본 상용한자 2,136자 전부와 자주 쓰는 단어 8,000개를 다루고, '학(學)→가쿠'처럼 두 나라 한자음 사이의 규칙으로 읽기를 짐작하는 법을 알려 줍니다. 매일 조금씩 퀴즈를 풀면 잊을 때쯤 다시 복습시켜 주고, 한국어와 뜻이 달라 헷갈리는 단어 71개도 따로 모아 짚어 줍니다.
+
+A study app that helps Korean speakers read Japanese kanji by building on the Hanja sounds they already know. It covers all 2,136 everyday kanji taught in Japan and 8,000 common words, and shows the patterns that link the two languages' readings (學 is "hak" in Korean and "gaku" in Japanese) so you can guess new words. Short daily quizzes bring words back just before you'd forget them, and 71 tricky words that mean something different in Korean get their own practice.
+
 서버와 로그인 없이 GitHub Pages에서 동작하고, 학습 기록은 브라우저에만 저장됩니다.
 
 - 기획: [docs/prd-hanja-to-kanji.md](docs/prd-hanja-to-kanji.md)
