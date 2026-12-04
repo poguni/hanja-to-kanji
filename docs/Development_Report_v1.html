@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한자음으로 읽는 일본어 (Hanja to Kanji) 개발 보고서 (v1)</title>
+<style>
+  /* 말랑(cute) 테마 — Reading Diary 앱의 디자인 토큰에서 가져옴. 모든 개발 보고서가 같은 모양을 쓴다. */
+  :root {
+    --sidebar-w: 268px;
+    --bg: #FFF3EA; --surface: #FFFFFF; --surface-2: #FFF0F3;
+    --ink: #45303C; --ink-2: #86606F; --line: #F6D9E1;
+    --primary: #CF3D67; --primary-text: #C0365E; --focus: #C0365E;
+    --radius: 24px; --radius-sm: 16px;
+    --shadow: 0 4px 0 #F6DCCF;
+    --side-active-bg: #FFE3EA; --side-active-ink: #B8325A;
+    --brand-bg: #FFD3DE; --brand-ink: #B8325A;
+    --quote-bg: #E6F8F0; --quote-line: #BFEBD8; --quote-ink: #23453A;
+    --timer-bg: #FFE7A6; --timer-line: #F5D27A;
+    --font-display: "Gowun Dodum", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-ui: "Pretendard Variable", "Pretendard", -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font-ui); font-size: 15px; line-height: 1.7; color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(#F6D8C8 1.3px, transparent 1.6px); background-size: 22px 22px;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .layout { display: flex; min-height: 100vh; }
+
+  /* 왼쪽 패널: 둥근 흰 카드 + 알약 모양 메뉴 */
+  nav.sidebar {
+    position: sticky; top: 16px; align-self: flex-start; width: var(--sidebar-w); flex-shrink: 0;
+    height: calc(100vh - 32px); overflow-y: auto; margin: 16px 0 16px 16px; padding: 22px 14px;
+    background: var(--surface); border: 2px solid #F8DCE4; border-radius: 28px; box-shadow: 0 5px 0 #F6DCCF;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 4px; }
+  .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand-bg); color: var(--brand-ink); flex: none; }
+  .brand-mark svg { width: 22px; height: 22px; }
+  nav.sidebar h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.25; }
+  nav.sidebar h1 small { display: block; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+  nav.sidebar .meta { margin: 10px 8px 14px; padding: 6px 12px; border-radius: 999px; background: var(--timer-bg); font-size: 12px; font-weight: 700; color: #6A4A12; display: inline-block; transform: rotate(-1.5deg); }
+  nav.sidebar .links { display: flex; flex-direction: column; gap: 2px; }
+  nav.sidebar a {
+    display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 7px 12px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 600; color: var(--ink); text-decoration: none;
+  }
+  nav.sidebar a .num { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); color: var(--ink-2); font-size: 11.5px; font-weight: 800; flex: none; }
+  nav.sidebar a:hover { background: var(--surface-2); }
+  nav.sidebar a.active { background: var(--side-active-bg); color: var(--side-active-ink); }
+  nav.sidebar a.active .num { background: var(--primary); color: #fff; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .nav-toggle { display: none; }
+
+  /* 본문 */
+  main { flex: 1; min-width: 0; padding: 32px 40px 80px; max-width: 980px; }
+  .hero { position: relative; margin: 8px 0 32px; padding: 30px 32px 26px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .hero::before { content: ""; position: absolute; top: -12px; left: 50%; width: 120px; height: 26px; margin-left: -60px; background: rgba(255,190,210,.75); transform: rotate(-4deg); border-radius: 3px; }
+  .hero h1 { margin: 0 0 12px; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.3; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 4px 12px; border-radius: 999px; background: var(--quote-bg); border: 1.5px solid var(--quote-line); color: var(--quote-ink); font-size: 13px; font-weight: 700; }
+
+  main section.card { margin-bottom: 28px; padding: 26px 30px 22px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin-top: 24px; }
+  main h2 { margin: 0 0 14px; padding-bottom: 10px; font-family: var(--font-display); font-weight: 400; font-size: 23px; border-bottom: 2px dashed var(--line); }
+  main h3 { margin: 22px 0 8px; font-size: 16.5px; color: var(--primary-text); }
+  main p { margin: 10px 0; }
+  main ul, main ol { margin: 8px 0 12px; padding-left: 22px; }
+  main li { margin: 4px 0; }
+  main li::marker { color: var(--primary); }
+  main strong { color: var(--primary-text); }
+  .table-wrap { overflow-x: auto; margin: 12px 0; border: 2px solid var(--line); border-radius: var(--radius-sm); }
+  main table { border-collapse: collapse; width: 100%; }
+  main th, main td { padding: 9px 12px; font-size: 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  main th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+  main tr:last-child td { border-bottom: 0; }
+  main td + td, main th + th { border-left: 1px solid var(--line); }
+  main code { background: var(--quote-bg); color: var(--quote-ink); padding: 1px 6px; border-radius: 6px; font-size: 0.88em; }
+  main pre { background: #FFF8E1; border: 2px solid var(--timer-line); color: var(--ink); padding: 16px 18px; border-radius: var(--radius-sm); overflow-x: auto; line-height: 1.55; box-shadow: 0 4px 0 #EFC765; }
+  main pre code { background: none; color: inherit; padding: 0; font-size: 13px; }
+  .foot { text-align: center; color: var(--ink-2); font-size: 12.5px; }
+
+  @media (max-width: 860px) {
+    .layout { flex-direction: column; }
+    nav.sidebar { position: sticky; top: 0; z-index: 5; align-self: stretch; width: auto; height: auto; max-height: 100vh; margin: 0; padding: 10px 16px; border-radius: 0 0 24px 24px; border-top: 0; }
+    .brand { padding: 0; }
+    nav.sidebar .meta { display: none; }
+    .nav-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 44px; padding: 0 16px; border: 2px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink); font: 700 13.5px var(--font-ui); cursor: pointer; }
+    nav.sidebar .links { display: none; margin-top: 10px; }
+    nav.sidebar.open .links { display: flex; }
+    main { padding: 20px 16px 60px; }
+    .hero { padding: 24px 20px 20px; }
+    .hero h1 { font-size: 24px; }
+    main section.card { padding: 20px 18px 16px; scroll-margin-top: 80px; }
+  }
+  @media print {
+    body { background: #fff; }
+    nav.sidebar { display: none; }
+    main { max-width: none; padding: 0; }
+    main section.card, .hero { box-shadow: none; break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="목차">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+      </span>
+      <h1>한자음으로 읽는 일본어<small>Hanja to Kanji</small></h1>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">목차</button>
+    </div>
+    <div class="meta">개발 보고서 v1 · 2026-12-04</div>
+    <div class="links" id="navLinks">
+      <a href="#sec-1"><span class="num">1</span>개요</a>
+      <a href="#sec-2"><span class="num">2</span>목표 및 배경</a>
+      <a href="#sec-3"><span class="num">3</span>주요 기능</a>
+      <a href="#sec-4"><span class="num">4</span>기술 스택 및 아키텍처</a>
+      <a href="#sec-5"><span class="num">5</span>개발 과정 (타임라인)</a>
+      <a href="#sec-6"><span class="num">6</span>주요 의사결정과 이유</a>
+      <a href="#sec-7"><span class="num">7</span>문제 해결 기록</a>
+      <a href="#sec-8"><span class="num">8</span>보안/성능 고려사항</a>
+      <a href="#sec-9"><span class="num">9</span>테스트 및 검증</a>
+      <a href="#sec-10"><span class="num">10</span>배포</a>
+      <a href="#sec-11"><span class="num">11</span>알려진 한계</a>
+      <a href="#sec-12"><span class="num">12</span>향후 개선 아이디어 / 업데이트 계획</a>
+    </div>
+  </nav>
+  <main id="content">
+    <header class="hero">
+      <h1>한자음으로 읽는 일본어 (Hanja to Kanji) 개발 보고서 (v1)</h1>
+      <div class="chips"><span class="chip">작성일: 2026-12-04</span><span class="chip">버전: v1</span></div>
+    </header>
+    <section id="sec-1" class="card">
+      <h2>1. 개요</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>앱 이름</td><td>한자음으로 읽는 일본어 (Hanja to Kanji)</td></tr><tr><td>한 줄 소개</td><td>한국 사람이 이미 아는 한자음을 실마리로 일본어 한자 읽기(음독)를 짐작하며 익히는 학습 웹 앱</td></tr><tr><td>대상 사용자</td><td>개발자 본인(JLPT N1 보유, N5~N1 전체 복습 목적). 같은 고민을 가진 한국어 화자</td></tr><tr><td>학습 범위</td><td>일본 상용한자 2,136자 전부, 자주 쓰는 단어 8,000개, 한국어와 뜻이 다른 주의 어휘 71개, 예문 9,649문장</td></tr><tr><td>개발 기간</td><td>2026-11-30 ~ 2026-12-03 (구현), 2026-12-04 문서 정리</td></tr><tr><td>커밋 수</td><td>33개 (계획 문서 1, 기반·데이터 8, 기능 21, 문서 3)</td></tr><tr><td>배포 주소</td><td>https://poguni.github.io/hanja-to-kanji/</td></tr></tbody></table></div>
+<p>학습 기록은 브라우저 안에만 저장되고, 서버와 로그인이 없습니다. PC와 스마트폰에서 모두 쓰며, 한 번 열어 두면 인터넷 없이도 학습할 수 있습니다.</p>
+    </section>
+    <section id="sec-2" class="card">
+      <h2>2. 목표 및 배경</h2>
+<p>한국어 화자는 일본어 한자어의 상당수를 한국 한자음으로 이미 알고 있습니다. 學(학)은 がく, 石(석)은 せき처럼 한국 한자음과 일본 음독 사이에는 받침·초성·모음별로 꽤 규칙적인 대응이 있습니다. 그런데 보통의 일본어 교재는 이 대응을 체계적으로 알려 주지 않고, 한자 하나하나의 읽기를 외우게 합니다.</p>
+<p>이 앱의 핵심 가치는 다음 네 가지입니다.</p>
+<div class="table-wrap"><table><thead><tr><th>목표</th><th>이를 이루는 기능</th></tr></thead><tbody><tr><td>처음 보는 한자어의 읽기를 규칙으로 짐작</td><td>대응 규칙 카드와 적중률, 읽기 추측 퀴즈와 규칙 기반 오답 보기, 촉음화·연탁</td></tr><tr><td>같은 한자·같은 음부로 어휘를 그물처럼 넓힘</td><td>탐색(규칙으로 보기·단어로 보기), 음부 가족, 배우기 좋은 단어 추천</td></tr><tr><td>하루 5~10분으로 N5~N1 전체 복습</td><td>오늘의 학습, 간격 반복 복습(SRS), 수준 진단, JLPT 정복 지도</td></tr><tr><td>한국어와 뜻이 다른 한자어의 오용 방지</td><td>주의 어휘 목록, 착각 문장 퀴즈</td></tr></tbody></table></div>
+<p>규칙이 언제나 맞지는 않으므로, 앱은 규칙마다 실제 데이터로 계산한 적중률과 예외 목록을 솔직하게 보여 줍니다. 예를 들어 받침 ㄴ·ㅁ → ん은 100%(442/442), 받침 ㅂ → う는 82%(40/49)입니다.</p>
+    </section>
+    <section id="sec-3" class="card">
+      <h2>3. 주요 기능</h2>
+<p>PRD의 기능 F1~F19를 모두 구현했습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>우선순위</th><th>기능</th></tr></thead><tbody><tr><td>P0 (1차 버전)</td><td>F1 오늘의 학습, F2 수준 진단, F3 SRS 복습, F4 탐색(규칙 노선도·단어 노선), F5 음부 가족, F6 대응 규칙 카드, F7 읽기 추측 퀴즈, F8 추천 단어, F9 주의 어휘, F10 JLPT 정복 지도, F17 발음 듣기(TTS), F18 설정·내보내기·가져오기</td></tr><tr><td>P1 (2차 버전)</td><td>F11 규칙 약점 대시보드, F12 촉음화·연탁 카드, F13 신자체·정자체 비교, F14 예문 후리가나 자동 조절, F19 별자리 테마와 테마 전환, 오프라인 학습</td></tr><tr><td>P2 (다듬기)</td><td>F15 연속 학습일·히트맵, F16 착각 문장 퀴즈</td></tr></tbody></table></div>
+<h3>학습 흐름</h3>
+<ul><li><strong>오늘의 학습</strong>: "복습 n개 · 새 한자 m개 · 예상 k분"을 보여 주고, 승차하기를 누르면 세션이 시작됩니다. 밀린 복습이 많으면 새 한자를 줄이는 따라잡기 모드로 바뀝니다.</li><li><strong>새 한자 소개</strong>: 한자와 한국 한자음 → 규칙 카드 요약 → 읽기 추측 → 정답과 음독·훈독·뜻 → 같은 소리 가족 → 추천 단어 1~2개를 복습 카드로 추가합니다.</li><li><strong>읽기 추측 퀴즈</strong>: 4지선다이고 숫자키 1~4와 Enter로 끝까지 풀 수 있습니다. 오답 보기는 장음·촉음·탁음·끝소리·요음을 바꾼 "그럴듯한 틀린 읽기"로 만들고, 고른 오답의 유형을 기록합니다.</li><li><strong>해설</strong>: 학(ㄱ → く) + 교(ㅛ → ょう) → がっこう처럼 규칙으로 분해해 보여 주고, 예외면 예외라고 알려 줍니다.</li></ul>
+<h3>탐색과 정리</h3>
+<ul><li><strong>규칙으로 보기(노선도)</strong>: 고른 한자를 환승역으로 두고, 같은 규칙을 따르는 한자들을 노선으로 잇습니다. 역을 누르면 그 한자를 중심으로 다시 그립니다.</li><li><strong>단어로 보기</strong>: 한자에서 그 한자가 든 단어로 가지가 뻗고, 단어를 누르면 다른 한자와 대표 단어로 한 단계 더 펼쳐집니다.</li><li><strong>JLPT 정복 지도</strong>: 2,136칸을 급수별로 보여 주고, 모름·학습 중·익숙함·졸업·최근 틀림을 색뿐 아니라 모양으로도 구분합니다.</li><li><strong>검색</strong>: 한자, 단어, 가나, 한국 한자음('학'), 훈('배울'), 영어 뜻, 정자체(學 → 学)로 찾습니다.</li></ul>
+<h3>보조 기능</h3>
+<ul><li><strong>수준 진단</strong>: 급수당 15문항씩 적응형으로 풀어 이미 아는 한자를 건너뜁니다.</li><li><strong>규칙 약점</strong>: 규칙별 정답률·추세를 계산하고, 가장 약한 규칙을 "○호선 지연 안내"로 알려 줍니다.</li><li><strong>예문 후리가나</strong>: 아직 익숙하지 않은 한자에만 읽기를 달고, 아는 한자는 눌러서 3초 동안 엿볼 수 있습니다.</li><li><strong>두 가지 테마</strong>: 기본 "음운 노선도"와 어두운 "한자 별자리". 기능과 정보는 같고 은유와 그림만 다릅니다.</li><li><strong>기록 화면</strong>: 연속 학습일(주 1회 하루 쉬기권 자동 적용), 1년 히트맵, 14일 통계, 정복 한자 추이를 보여 줍니다.</li></ul>
+    </section>
+    <section id="sec-4" class="card">
+      <h2>4. 기술 스택 및 아키텍처</h2>
+<div class="table-wrap"><table><thead><tr><th>영역</th><th>선택</th><th>이유</th></tr></thead><tbody><tr><td>앱</td><td>바닐라 JavaScript ES 모듈, 빌드 도구 없음</td><td>개인용 정적 앱이라 빌드 과정 없이 저장소 그대로 배포하기 위해</td></tr><tr><td>배포</td><td>GitHub Pages (main 브랜치 루트)</td><td>서버·비용 없이 PC와 스마트폰에서 같은 주소로 열기 위해</td></tr><tr><td>저장</td><td>브라우저 localStorage(<code>h2k.*</code>), JSON 내보내기·가져오기</td><td>로그인 없이 기록을 기기 안에 두고, 기기 사이 이동은 파일로</td></tr><tr><td>오프라인</td><td>서비스 워커(네트워크 먼저, 3초 넘으면 캐시)</td><td>지하철처럼 끊기는 곳에서도 학습하기 위해</td></tr><tr><td>데이터 빌드</td><td>Python 3.14 + lxml, PyYAML</td><td>수십 MB 원본 사전을 미리 가공해 앱은 작은 JSON만 받게</td></tr><tr><td>그래프</td><td>노선도는 SVG 직접 그리기, 별자리는 vis-network 10.1.5(처음 열 때만 받음)</td><td>노선도는 고정 배치가 필요하고, 별자리만 물리 배치가 어울림</td></tr><tr><td>발음</td><td>브라우저 Web Speech API</td><td>음성 파일 없이 기기의 일본어 음성으로</td></tr><tr><td>테스트</td><td>pytest, node --test, Playwright, axe-core</td><td>데이터·로직·화면을 층마다 따로 검증</td></tr></tbody></table></div>
+<h3>구조</h3>
+<pre><code>[오프라인, Python]                         [브라우저, 바닐라 JS]
+원본 사전 (KANJIDIC2, JMdict 등)           index.html, 해시 라우터
+  → tools/build_data.py (파이프라인 ①~⑧)     ├─ js/core/   학습 로직 (DOM 없음, node 테스트)
+  → data/*.json 6개  ──── fetch ──────▶    ├─ js/ui/     화면·공통 부품 (한 벌)
+  → tools/out/ 규칙·음부 리포트              └─ themes/&lt;이름&gt;/  색 토큰·문구 표·전용 부품 4개
+                                            저장: localStorage, 오프라인: sw.js</code></pre>
+<ul><li><strong>데이터 파이프라인</strong>: ① 한자 → ②·③ 어휘와 단어별 읽기 분할 → ④ 음부 가족 → ⑤ 대응 규칙 판정과 적중률 → ⑦ 한국어 뜻·주의 어휘·예문·후리가나 → ⑧ 출력. 같은 입력이면 같은 바이트가 나오게 해서 데이터 변경을 git으로 추적합니다.</li><li><strong>학습 로직(<code>js/core/</code>, 21개 모듈)</strong>: SRS, 오답 보기 생성, 세션 큐, 규칙 판정, 배치 계산, 검색, 연속 학습일 등을 화면과 분리해 node로 바로 테스트합니다. 현재 시각은 <code>clock.js</code>로 주입해 테스트에서 고정합니다.</li><li><strong>테마 분리</strong>: 화면 코드는 색 토큰 이름과 문구 키만 씁니다. 테마는 <code>tokens.css</code>, <code>strings.ko.json</code>, <code>parts.js</code>, <code>parts.css</code>, <code>fonts.json</code> 다섯 파일 묶음이고, 테마마다 다른 부품은 TodayProgress, ExploreView, LevelProgress, Streak 네 개로 제한했습니다.</li><li><strong>데이터 크기</strong>: <code>kanji.json</code> 663KB, <code>words.json</code> 1.8MB, <code>sentences.json</code> 1.4MB 등. 첫 화면은 <code>kanji.json</code>과 <code>rules.json</code>만 기다리고, 나머지는 뒤에서 받거나 필요할 때 받습니다.</li></ul>
+<h3>원본 데이터</h3>
+<div class="table-wrap"><table><thead><tr><th>원본</th><th>쓰는 곳</th></tr></thead><tbody><tr><td>KANJIDIC2</td><td>상용한자 목록, 음독·훈독, 한국 한자음, 획수, 빈도</td></tr><tr><td>JMdict, JmdictFurigana</td><td>단어 목록, 단어별 한자 읽기 분할, 예문 후리가나</td></tr><tr><td>KanjiVG</td><td>음부(소리를 나타내는 부분) 추출</td></tr><tr><td>Unihan</td><td>신자체 ↔ 정자체 대응</td></tr><tr><td>libhangul hanja.txt</td><td>한국어 훈, 한국 한자음 대표음 결정</td></tr><tr><td>JLPT 급수 목록(비공식)</td><td>급수 분류 (앱에 "비공식 추정" 표시)</td></tr><tr><td>Tatoeba</td><td>일본어 예문과 한국어 번역</td></tr></tbody></table></div>
+    </section>
+    <section id="sec-5" class="card">
+      <h2>5. 개발 과정 (타임라인)</h2>
+<p>구현 계획서(<code>docs/Implementation Plan.md</code>)를 M0~M5 단계로 나누고, 한 단계를 한 커밋으로 진행했습니다. 단계마다 검증 기준을 먼저 정하고, 자동 테스트가 모두 통과한 뒤 커밋했습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>날짜</th><th>단계</th><th>내용</th></tr></thead><tbody><tr><td>11-30</td><td>계획</td><td>PRD v0.3과 디자인 가이드를 바탕으로 구현 계획 작성, 인터뷰로 어휘 수·테스트 도구·검수 방식 확정</td></tr><tr><td>11-30</td><td>기반</td><td>폴더 구조, 테스트 환경(pytest·node·Playwright 3개 너비)</td></tr><tr><td>11-30</td><td>M0 데이터</td><td>원본 내려받기, 상용한자, 어휘 8,000개와 읽기 분할, 대응 규칙 적중률, 음부 가족, 앱 데이터 첫 생성</td></tr><tr><td>11-30</td><td>M1-1~2</td><td>SRS·오답 보기·세션 큐 로직(테스트 먼저), 앱 뼈대와 노선도 테마 구조</td></tr><tr><td>12-01</td><td>M1-3~4</td><td>오늘의 학습 화면, 학습 세션과 읽기 추측 퀴즈</td></tr><tr><td>12-02</td><td>M1-5~7</td><td>발음 듣기, 설정과 내보내기·가져오기, GitHub Pages 배포와 배포 점검 테스트</td></tr><tr><td>12-02</td><td>M2</td><td>수준 진단, JLPT 정복 지도, 대응 규칙 카드와 규칙 집중 퀴즈</td></tr><tr><td>12-02</td><td>M3</td><td>한자 정보판과 검색, 규칙 노선도, 단어 노선, 음부 가족·추천 단어, 주의 어휘 (1차 버전 기능 완성)</td></tr><tr><td>12-03</td><td>M4</td><td>규칙 약점, 촉음화·연탁, 정자체 비교, 예문 후리가나, 별자리 테마, 오프라인 학습</td></tr><tr><td>12-03</td><td>M5-1~2</td><td>연속 학습일과 히트맵, 착각 문장 퀴즈</td></tr><tr><td>12-04</td><td>문서</td><td>README 소개글·준비·실행·폴더 안내 갱신, 이 보고서</td></tr></tbody></table></div>
+<p>커밋은 사용자가 직접 했고, Claude는 단계마다 커밋할 파일 목록과 한글 커밋 메시지(예: <code>feat: 착각 문장 퀴즈 구현</code>)를 제시했습니다.</p>
+    </section>
+    <section id="sec-6" class="card">
+      <h2>6. 주요 의사결정과 이유</h2>
+<h3>데이터</h3>
+<ul><li><strong>어휘는 8,000개, 오쿠리가나 없는 단어만</strong>: 상용한자로만 된 2자 이상 단어를 빈도순으로 골랐습니다. 음독 학습이 목적이라 送り仮名가 붙은 훈독 위주 단어는 뺐습니다.</li><li><strong>대표 음독은 "그 음독으로 쓰인 단어 수"로</strong>: 처음에는 PRD대로 최빈 단어 하나의 읽기를 썼는데, 作業 때문에 作의 대표 음독이 さ가 되는 식으로 흔들려서 바꿨습니다.</li><li><strong>한국 한자음 대표음은 한국어 쓰임 빈도로</strong>: 여러 음이 있는 한자는 libhangul 한자어에서 가장 많이 쓰인 음을 대표음으로 정했습니다. 일본어 음독에 맞춰 고르면 규칙 적중률이 부풀려지기 때문입니다.</li><li><strong>한국어 뜻과 주의 어휘는 Claude 초안 + 사용자 검수</strong>: 검수 전 항목은 <code>draft</code>로 두고 앱에 "미검수"로 표시합니다. 한국어 번역 예문은 Tatoeba에 있는 것만 씁니다.</li><li><strong>원본은 git에 넣지 않고 결과 JSON만 커밋</strong>: 원본이 약 74MB라서, 내려받기 스크립트가 URL·해시를 고정해 언제든 다시 받게 했습니다.</li></ul>
+<h3>학습 로직</h3>
+<ul><li><strong>SRS는 고정 간격 9단계</strong>: 정답이면 한 단계 올리고, 틀리면 낮은 단계는 1로, 높은 단계는 2단계 내립니다. 날짜 경계는 새벽 4시입니다. FSRS 전환은 실제 응답 기록이 쌓인 뒤 비교해서 정하기로 했습니다(M5-3).</li><li><strong>오답 보기는 한자 한 글자 읽기 안에서만 변형</strong>: 단어 전체에 변형을 적용했더니 そうだつう, きゃん처럼 한자음에 없는 보기가 나와서 범위를 좁혔습니다.</li><li><strong>집중 퀴즈와 착각 문장 퀴즈는 기록하지 않는 연습</strong>: 복습 일정과 연속 학습일을 흔들지 않게 SRS 카드를 바꾸지 않습니다.</li><li><strong>진단 결과는 단계 5로, 확인 문제는 흩어서</strong>: N1까지 아는 사용자라면 약 2,000자가 한꺼번에 복습으로 몰리지 않게 하루 10개 이하로 나눴습니다.</li><li><strong>하루 쉬기권은 자동 적용</strong>(사용자 결정): 따로 저장하지 않고 기록에서 다시 계산하므로, 기기 사이 병합을 해도 어긋나지 않습니다.</li></ul>
+<h3>화면과 테마</h3>
+<ul><li><strong>노선도는 고정 배치를 직접 계산</strong>: 가로·세로·대각선 노선 3개, 노선당 역 4~6개로 정하고, 상용한자 2,136자 전체로 배치를 돌려 역·이름표 겹침이 0건인 값을 골랐습니다.</li><li><strong>처음부터 테마 구조로</strong>: 1차 버전은 노선도 하나로 완성했지만, 처음부터 색과 문구를 토큰·문구 키로만 쓰게 해서 별자리 테마를 "파일 추가"로 붙였습니다. 두 테마의 문구 키 464개가 같은지 검사 스크립트가 확인합니다.</li><li><strong>색만으로 구분하지 않기</strong>: 정복 지도와 노선도의 상태를 꽉 참·테두리·점선 같은 모양으로도 구분하고, 별자리 캔버스는 키보드로 닿을 수 없어 같은 내용을 '별 목록' 단추로 함께 둡니다.</li><li><strong>서비스 워커는 네트워크 먼저</strong>: 배포할 때마다 "새 버전 받기" 안내가 필요 없게, 온라인이면 늘 새 파일을 쓰고 끊겼을 때만 캐시를 씁니다.</li></ul>
+    </section>
+    <section id="sec-7" class="card">
+      <h2>7. 문제 해결 기록</h2>
+<div class="table-wrap"><table><thead><tr><th>문제</th><th>원인</th><th>해결</th></tr></thead><tbody><tr><td>E2E가 가끔 연결 거부로 실패</td><td>기본 <code>python -m http.server</code>의 대기 연결이 5개뿐이라 ES 모듈 수십 개를 한꺼번에 받으면 거부됨</td><td>대기 열 128, <code>.js</code> MIME 고정한 <code>tools/serve.py</code>로 교체</td></tr><tr><td>병렬 E2E에서 <code>ERR_ADDRESS_IN_USE</code></td><td>요청마다 새 연결을 열어 Windows 임시 포트가 바닥남</td><td>개발 서버가 HTTP/1.1 keep-alive로 연결 재사용</td></tr><tr><td>첫 화면 3.4초</td><td>데이터·테마 파일을 JS 모듈을 다 받은 뒤에야 받기 시작</td><td><code>index.html</code>에서 <code>kanji.json</code>·<code>rules.json</code>·테마 파일을 미리 받기(preload) → 로컬 2.0초, 배포 주소 4G에서 1.2초</td></tr><tr><td>한자음에 없는 오답 보기</td><td>변형을 단어 전체에 적용</td><td>한자 한 글자 읽기 조각 안에서만 변형</td></tr><tr><td>새 카드를 힌트로 맞히면 끝없이 재출제</td><td>단계 0에 머묾</td><td>힌트 정답이어도 단계 1로 올리고 간격만 1.5배</td></tr><tr><td>노선도 '참고' 배지 대비 3.21:1</td><td>회색 배경에 흰 글자</td><td>axe 검사로 찾아 <code>--line-ref</code>를 <code>#646B75</code>(5.38:1)로 변경</td></tr><tr><td>반탁음화를 연탁으로 표시</td><td>결합 규칙 분류 누락</td><td>ひょう → ぴょう를 "반탁음화"로 바로잡음</td></tr><tr><td>정보판 예시 읽기에 <code>lang="ja"</code> 누락</td><td>일부 부품에서 빠짐</td><td>모든 화면을 검사하는 공통 점검(<code>auditPage</code>)을 세션 모든 단계에 적용해 찾음</td></tr><tr><td>스마트폰 히트맵 칸이 너무 작음</td><td>53주를 360px에 우겨 넣음</td><td>640px 그림을 가로로 넘겨 보게 하고, 처음에는 최근 쪽을 보여 줌</td></tr><tr><td>主人 퀴즈 문장이 두 뜻으로 읽힘</td><td>원래 예문이 '가게 주인'으로도 읽힘</td><td>남편으로만 읽히는 「うちの主人は料理が上手です。」로 새로 씀</td></tr><tr><td>Windows 콘솔에서 데이터 빌드 출력 오류</td><td>콘솔 인코딩 cp949</td><td><code>PYTHONIOENCODING=utf-8</code> 설정을 README에 안내</td></tr></tbody></table></div>
+    </section>
+    <section id="sec-8" class="card">
+      <h2>8. 보안/성능 고려사항</h2>
+<h3>개인정보와 보안</h3>
+<ul><li>서버, 로그인, 외부 전송이 없습니다. 학습 기록은 브라우저 localStorage에만 있고, 사용자가 내보낸 JSON 파일로만 기기 밖으로 나갑니다.</li><li>외부 CDN을 쓰지 않습니다. vis-network도 <code>vendor/</code>에 넣어 같은 주소에서 받습니다. 외부로 나가는 요청은 테마 글꼴(Google Fonts)뿐입니다.</li><li>가져오기는 미리 보기(카드 수·마지막 학습일)를 먼저 보여 주고, 덮어쓰기와 병합 중에서 고르게 합니다. 초기화는 두 번 확인합니다.</li></ul>
+<h3>성능</h3>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>기준</th><th>결과</th></tr></thead><tbody><tr><td>첫 화면</td><td>4G·캐시 없음에서 3초 이내</td><td>배포 주소에서 1.2초</td></tr><tr><td>답한 뒤 해설</td><td>100ms 이내</td><td>E2E 측정으로 통과</td></tr><tr><td>정복 지도 2,136칸</td><td>1초 이내</td><td>390px·CPU 4배 느리게 약 0.2초</td></tr><tr><td>단어 노선 스크롤</td><td>30fps 이상</td><td>헤드리스 측정 약 50fps</td></tr><tr><td>데이터 크기</td><td>전체 gzip 3MB 이하, 첫 로드 600KB 이하</td><td>pytest로 확인</td></tr><tr><td>별자리 빛 효과</td><td>스마트폰에서 별 40개 넘으면 끔</td><td>node 테스트로 확인</td></tr></tbody></table></div>
+    </section>
+    <section id="sec-9" class="card">
+      <h2>9. 테스트 및 검증</h2>
+<div class="table-wrap"><table><thead><tr><th>층</th><th>도구</th><th>개수</th><th>대상</th></tr></thead><tbody><tr><td>데이터</td><td>pytest</td><td>146</td><td>한자 수, 읽기 분할, 규칙 판정, 음부 가족, 주의 어휘, 예문 후리가나, 데이터 크기, 재현성</td></tr><tr><td>로직</td><td>node --test</td><td>174</td><td>SRS, 오답 보기, 세션 큐, 진단, 검색, 배치 겹침, 연속 학습일, 서비스 워커 파일 목록</td></tr><tr><td>화면</td><td>Playwright</td><td>765 통과 (화면 너비·테마 조건으로 건너뛴 39개 제외)</td><td>너비 3종(1440·390·360px) × 테마 2종 = 프로젝트 6개</td></tr><tr><td>배포</td><td>Playwright</td><td>9</td><td>배포 주소의 빠진 파일, 압축, 4G 첫 화면, 학습 한 문제, 출처 링크</td></tr><tr><td>문구·색</td><td><code>npm run check</code></td><td>문구 키 464개</td><td>두 테마 문구 키 일치, CSS·JS의 색 하드코딩 금지</td></tr></tbody></table></div>
+<ul><li><strong>모든 화면 공통 점검</strong>: 360px에서 가로 스크롤 없음, 누를 수 있는 요소 44×44px 이상, 일본어 글자에 <code>lang="ja"</code>, 숫자키로 퀴즈 풀기.</li><li><strong>접근성</strong>: axe-core로 두 테마의 주요 화면 9개에서 글자 대비 4.5:1 이상을 확인합니다.</li><li><strong>Python과 JS가 같은 로직</strong>: 한글·가나 분해와 결합 규칙 판정은 같은 케이스 표(<code>tests/fixtures/decompose_cases.json</code>)로 양쪽을 검사합니다.</li><li><strong>테스트가 정말 잡는지 확인</strong>: 오프라인 테스트는 서비스 워커를 막거나 버전 비교를 빼면 실패하는 것을 직접 확인했습니다.</li><li><strong>눈으로 확인</strong>: 화면이 있는 단계마다 두 테마의 PC·스마트폰 스크린숏을 찍어 확인했습니다.</li></ul>
+    </section>
+    <section id="sec-10" class="card">
+      <h2>10. 배포</h2>
+<ul><li><strong>방식</strong>: GitHub Pages, main 브랜치의 루트 폴더를 그대로 배포합니다. 빌드 과정이 없고, <code>.nojekyll</code>로 GitHub가 파일을 가공하지 않게 합니다.</li><li><strong>주소</strong>: https://poguni.github.io/hanja-to-kanji/</li><li><strong>점검</strong>: <code>BASE_URL</code>에 배포 주소를 넣고 <code>npm run test:deploy</code>를 실행합니다. 2026-12-02 점검에서 9개 모두 통과했습니다.</li><li><strong>업데이트</strong>: main에 push하면 1~2분 뒤 다시 배포됩니다. 서비스 워커가 네트워크를 먼저 쓰므로 사용자는 새로 고침만 하면 새 버전을 씁니다. 데이터 버전이 바뀌면 캐시 전체를 새로 받습니다.</li></ul>
+    </section>
+    <section id="sec-11" class="card">
+      <h2>11. 알려진 한계</h2>
+<ul><li><strong>한국어 단어 뜻은 상위 3,000개만, 모두 미검수</strong>: 8,000개 중 3,000개에만 한국어 뜻이 있고, 나머지는 영어 뜻으로 보입니다. 주의 어휘 71개와 착각 문장 퀴즈 33문제도 모두 검수 전입니다.</li><li><strong>JLPT 급수는 비공식 추정</strong>: 공식 급수표가 없어 공개 목록을 썼고, 단어 급수는 구성 한자 중 가장 높은 급수로 추정합니다.</li><li><strong>규칙 적중률이 낮은 규칙이 있음</strong>: 모음 규칙(67~100%)과 연탁(5%), ㅂ 받침 촉음화(35%)는 '참고 규칙'으로 두고 집중 연습·지연 안내에서 뺐습니다.</li><li><strong>기기 사이 자동 동기화 없음</strong>: PC와 스마트폰 사이는 JSON 파일을 직접 내보내고 가져와야 합니다.</li><li><strong>브라우저 저장 공간에 의존</strong>: 브라우저 데이터를 지우면 기록이 사라집니다. 이를 줄이려고 7일마다 백업 알림을 띄웁니다. 응답 기록은 연 1.5MB 정도로 추정해 localStorage 한도 안에 있습니다.</li><li><strong>발음은 기기 음성에 따라 다름</strong>: 일본어 음성이 없는 기기에서는 발음 버튼이 숨겨지고 설치 안내만 보입니다.</li><li><strong>오프라인에서는 기기 글꼴</strong>: Google Fonts는 캐시하지 않아 오프라인에서는 모양이 조금 달라집니다.</li><li><strong>예문에 한국어 번역이 적음</strong>: Tatoeba에 한국어 번역이 있는 문장만 번역을 보여 줍니다.</li><li><strong>고유명사 등 일부 한자는 후리가나 없음</strong>: 예문 한자의 99.0%에만 읽기가 붙었습니다.</li></ul>
+    </section>
+    <section id="sec-12" class="card">
+      <h2>12. 향후 개선 아이디어 / 업데이트 계획</h2>
+<h3>다음에 하면 좋을 것 (실사용과 검수)</h3>
+<ul><li><strong>실사용 확인</strong>: 일주일 사용 기록(<code>docs/feedback-m1.md</code>), 한 세션 10분 이내, PC → 스마트폰 기록 가져오기, 연속 학습일·히트맵이 맞게 쌓이는지</li><li><strong>실제 기기 확인</strong>: 스마트폰 발음 듣기(Android Chrome, iOS Safari), 배포 주소를 연 뒤 비행기 모드로 학습, 별자리 빛 효과와 단어 노선 스크롤 성능</li><li><strong>검수</strong>: 주의 어휘 71개, 착각 문장 퀴즈 33문제, 단어 뜻 상위 3,000개를 빈도순으로 검수해 <code>ok</code>로 바꾸기</li><li><strong>화면 확정</strong>: 시안 B·C와 나란히 비교, 노선당 역 수·간격 확정</li><li><strong>1차 버전 릴리스 커밋</strong>: 실사용 3일 이상 문제가 없으면 <code>release: 1차 버전(P0) 완성</code></li></ul>
+<h3>기록이 쌓이면</h3>
+<ul><li><strong>FSRS 전환 검토(M5-3)</strong>: 쌓인 응답 기록으로 지금의 고정 간격과 FSRS 예측을 비교하고, 맞히는 비율이 더 나은 쪽으로 정합니다.</li><li><strong>오답 보기 다듬기</strong>: 실제로 자주 고른 오답 유형 통계를 보고 변형 가중치를 조정합니다.</li><li><strong>규칙 적중률 재검토</strong>: 내 정답률이 계속 낮은 규칙은 해설 문구나 학습 순서를 바꿉니다.</li></ul>
+<h3>여유가 있으면</h3>
+<ul><li><strong>나머지 단어 5,000개의 한국어 뜻</strong>: 3,001위 이하 단어의 뜻 초안을 만들고 검수합니다.</li><li><strong>한자 뜻 문제 카드</strong>: 뜻 문제 로직은 있지만 카드를 만드는 곳이 없습니다. 대표 훈을 정리한 뒤 열 수 있습니다.</li><li><strong>착각 문장 퀴즈 늘리기</strong>: ★1 항목과 사용자가 추가한 주의 어휘에도 문장 문제를 붙입니다.</li><li><strong>저장 공간 대비</strong>: 기록이 4MB를 넘으면 IndexedDB로 옮기는 조건부 작업(계획서 8장)을 실제로 만들어 둡니다.</li><li><strong>오프라인 글꼴</strong>: 테마 글꼴을 직접 담아 오프라인에서도 같은 모양으로 보이게 합니다.</li></ul>
+<h3>아이디어 수준</h3>
+<ul><li><strong>훈독 학습 모드</strong>: 지금은 음독이 주 대상이고 훈독은 정보로만 보여 줍니다.</li><li><strong>직접 입력식 답안</strong>: 4지선다에 익숙해진 뒤 가나를 직접 입력하는 어려운 모드</li><li><strong>암호화한 클라우드 백업</strong>: 서버 없이 사용자의 클라우드 저장소로 백업 파일을 자동 저장</li><li><strong>다른 사용자용 공개</strong>: 한국어 화자 일본어 학습자를 위한 안내 화면과 첫 실행 튜토리얼</li></ul>
+    </section>
+    <p class="foot">한자음으로 읽는 일본어 · 개발 보고서 v1</p>
+  </main>
+</div>
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const toggle = document.getElementById('navToggle');
+  const links = document.querySelectorAll('nav.sidebar a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  const setActive = (id) => links.forEach(a => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) setActive(entry.target.id); });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach((el) => el && observer.observe(el));
+  // 모바일: 목차 접기·펼치기, 항목을 누르면 접는다
+  toggle.addEventListener('click', () => {
+    const open = sidebar.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  links.forEach(a => a.addEventListener('click', () => {
+    setActive(a.getAttribute('href').slice(1));
+    sidebar.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+  if (sections[0]) setActive(sections[0].id);
+</script>
+</body>
+</html>
