@@ -52,11 +52,11 @@ test('640~1023px에서도 메뉴는 위쪽', async ({ page, T }) => {
 test('스마트폰의 더보기에서 주의 어휘·운행 기록으로 갈 수 있다', async ({ page, T }) => {
   test.skip(!isMobile(page), '스마트폰 전용');
   await open(page, 'today');
-  await page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link', { name: '더보기' }).click();
+  await page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link', { name: T('nav.more') }).click();
   await expect(page).toHaveURL(/#\/settings$/);
   await page.getByRole('main').getByRole('link', { name: T('nav.false') }).click();
   await expect(page.locator('main h1')).toHaveText(T('nav.false'));
-  await expect(page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link', { name: '더보기' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link', { name: T('nav.more') })).toHaveAttribute('aria-current', 'page');
 });
 
 test('640px 이상에서는 메뉴와 떨어진 설정 링크로 설정 화면에 간다', async ({ page, T }, info) => {

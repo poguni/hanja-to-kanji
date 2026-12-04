@@ -72,8 +72,8 @@ test('가지가 8개를 넘으면 "더 보기"로 다음 단어 묶음을 보여
   await expect(page.locator('.ev-w:not(.ev-w2)')).toHaveCount(8);
   const first = await page.locator('.ev-w:not(.ev-w2)').evaluateAll((els) => els.map((e) => e.dataset.id));
   expect(first).toHaveLength(8);
-  await page.getByRole('button', { name: /다른 단어 더 보기 \(1\/\d\)/ }).click();
-  await expect(page.getByRole('button', { name: /다른 단어 더 보기 \(2\/\d\)/ })).toBeVisible();
+  await page.getByRole('button', { name: /다른 단어 더 보기\(1\/\d\)/ }).click();
+  await expect(page.getByRole('button', { name: /다른 단어 더 보기\(2\/\d\)/ })).toBeVisible();
   const second = await page.locator('.ev-w:not(.ev-w2)').evaluateAll((els) => els.map((e) => e.dataset.id));
   expect(second.some((w) => first.includes(w))).toBe(false);
 });
